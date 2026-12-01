@@ -316,12 +316,12 @@ function createAfternoonSkyDome() {
 // 4. MODULAR BLENDER CAMPUS INTEGRATION (GROUND & ALL BUILDINGS)
 // ============================================================================
 const BLENDER_CAMPUS_LAYOUT = {
-    ground:  { url: 'assets/site_ground.glb',       pos: [0, 0, 0],           rotY: 0 },
-    '4F':    { url: 'assets/bld4f_model.glb',       pos: [-22.5, 0.2, -42.2], rotY: Math.PI, floors: 4, focus: { radius: 36, theta: 0.42, phi: 1.10, target: [-22.5, 7.5, -42.2] }, pinPos: [-22.5, 17.5, -42.2] },
-    '2F':    { url: 'assets/bld2f_model.glb',       pos: [-13.4, 0.0, -14.8], rotY: 0,       floors: 2, focus: { radius: 44, theta: 0.35, phi: 1.10, target: [-13.4, 4.0, -14.8] }, pinPos: [-13.4, 11.2, -14.8] },
-    'TTM':   { url: 'assets/bld_ttm_model.glb',     pos: [22.0, 0.0, -47.0],  rotY: 0,       floors: 1, focus: { radius: 26, theta: 0.25, phi: 1.15, target: [23.5, 2.5, -47.5] },  pinPos: [22.0, 6.2, -47.0] },
-    carport: { url: 'assets/bld_carport_model.glb', pos: [26.6, 0.1, -15.25], rotY: 0 },
-    shrine:  { url: 'assets/bld_shrine_model.glb',  pos: [-40.35, 0.1, 3.55], rotY: 0 }
+    ground:  { url: 'assets/site_ground.glb?v=20261201v2',       pos: [0, 0, 0],           rotY: 0 },
+    '4F':    { url: 'assets/bld4f_model.glb?v=20261201v2',       pos: [-22.5, 0.2, -42.2], rotY: Math.PI, floors: 4, focus: { radius: 36, theta: 0.42, phi: 1.10, target: [-22.5, 7.5, -42.2] }, pinPos: [-22.5, 17.5, -42.2] },
+    '2F':    { url: 'assets/bld2f_model.glb?v=20261201v2',       pos: [-13.4, 0.0, -14.8], rotY: 0,       floors: 2, focus: { radius: 44, theta: 0.35, phi: 1.10, target: [-13.4, 4.0, -14.8] }, pinPos: [-13.4, 11.2, -14.8] },
+    'TTM':   { url: 'assets/bld_ttm_model.glb?v=20261201v2',     pos: [22.0, 0.0, -47.0],  rotY: 0,       floors: 1, focus: { radius: 26, theta: 0.25, phi: 1.15, target: [23.5, 2.5, -47.5] },  pinPos: [22.0, 6.2, -47.0] },
+    carport: { url: 'assets/bld_carport_model.glb?v=20261201v2', pos: [26.6, 0.1, -15.25], rotY: 0 },
+    shrine:  { url: 'assets/bld_shrine_model.glb?v=20261201v2',  pos: [-40.35, 0.1, 3.55], rotY: 0 }
 };
 
 function initSatelliteOverlayPlane() {

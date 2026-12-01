@@ -2,7 +2,7 @@
 // Shell (html/js/css/json) and snapshot API: network-first, cached copy when offline.
 // Fonts/images: cache-first. Bump VERSION to purge old caches.
 // Admin and other API routes are never cached.
-const VERSION = 'ssj3d-v20';
+const VERSION = 'ssj3d-v21';
 const SHELL = [
     './', 'index.html', 'js/app.js', 'manifest.webmanifest', 'favicon.ico', 'favicon-32x32.png', 'favicon.png', 'apple-touch-icon.png', 'assets/logo-moph.png', 'assets/dr-Narong3.png', 'data/snapshot.json',
     'vendor/app.css', 'vendor/fonts.css', 'vendor/three.min.js', 'vendor/GLTFLoader.js', 'vendor/fontawesome/css/all.min.css',
@@ -61,5 +61,5 @@ self.addEventListener('fetch', (e) => {
             }
             return res;
         })
-        .catch(() => caches.match(isPage ? 'index.html' : e.request).then(r => r || Response.error())));
+        .catch(() => caches.match(isPage ? 'index.html' : e.request, { ignoreSearch: true }).then(r => r || Response.error())));
 });
