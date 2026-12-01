@@ -637,8 +637,8 @@ const BLENDER_PROP_PLACEMENTS = [
     { type: 'streetlight', pos: [-16.0, 0.14, -55.8], rotY: Math.PI },
     { type: 'streetlight', pos: [-2.5, 0.14, -55.8],  rotY: Math.PI },
 
-    // Electrical Transformer & Utility Pole in NW corner behind 4F
-    { type: 'transformer', pos: [-39.5, 0.14, -54.3], rotY: 0 },
+    // Electrical Transformer & Utility Pole in NW corner behind 4F (broadside facing East; utility pole on North sidewalk)
+    { type: 'transformer', pos: [-42.6, 0.14, -53.6], rotY: Math.PI / 2 },
 
     // Large, Medium, Flowering & Topiary Trees on open lawns & perimeters (clear of all buildings & roads)
     { type: 'tree1', pos: [27.5, 0.19, 6.5],    rotY: 2.3,  scale: 0.9 },
