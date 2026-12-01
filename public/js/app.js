@@ -42,37 +42,55 @@ const BUILDINGS_META = {
 
 let ROOMS_DB = [
     // --- ตึกหน้า 2 ชั้น (2F) ชั้น 1 ---
-    { id: 'R211', building: '2F', floor: 1, roomNo: '211', name: 'จุดประชาสัมพันธ์ & รับ-ส่งหนังสือราชการ', head: 'งานสารบรรณกลาง', phone: 'ต่อ 101', type: 'service', lx: -7.5, lz: 0, w: 6.8, d: 6.8, desc: 'จุดสอบถามข้อมูลผู้มาติดต่อราชการ รับเรื่องร้องเรียน และงานสารบรรณกลาง ตึกหน้าชั้น 1' },
-    { id: 'R212', building: '2F', floor: 1, roomNo: '212', name: 'กลุ่มงานบริหารทั่วไป (การเงินและบัญชี)', head: 'หัวหน้ากลุ่มงานบริหารทั่วไป', phone: 'ต่อ 102', type: 'admin', lx: 0.0, lz: 0, w: 6.8, d: 6.8, desc: 'งานการเงิน การบัญชี เบิกจ่ายงบประมาณ และค่าตอบแทนบุคลากร' },
-    { id: 'R213', building: '2F', floor: 1, roomNo: '213', name: 'งานพัสดุและบริหารสินทรัพย์', head: 'งานพัสดุกลาง', phone: 'ต่อ 103', type: 'admin', lx: 7.5, lz: 0, w: 6.8, d: 6.8, desc: 'งานจัดซื้อจัดจ้าง ครุภัณฑ์ และดูแลอาคารสถานที่' },
+    {"id":"R211","building":"2F","floor":1,"roomNo":"211","name":"จุดประชาสัมพันธ์ & รับ-ส่งหนังสือราชการ","head":"งานสารบรรณกลาง","phone":"ต่อ 101","type":"service","lx":-7.5,"lz":0,"w":6.8,"d":6.8,"desc":"จุดสอบถามข้อมูลผู้มาติดต่อราชการ รับเรื่องร้องเรียน และงานสารบรรณกลาง ตึกหน้าชั้น 1"},
+    {"id":"R212","building":"2F","floor":1,"roomNo":"212","name":"กลุ่มงานบริหารทั่วไป (การเงินและบัญชี)","head":"หัวหน้ากลุ่มงานบริหารทั่วไป","phone":"ต่อ 102","type":"admin","lx":0,"lz":0,"w":6.8,"d":6.8,"desc":"งานการเงิน การบัญชี เบิกจ่ายงบประมาณ และค่าตอบแทนบุคลากร"},
+    {"id":"R213","building":"2F","floor":1,"roomNo":"213","name":"งานพัสดุและบริหารสินทรัพย์","head":"งานพัสดุกลาง","phone":"ต่อ 103","type":"admin","lx":7.5,"lz":0,"w":6.8,"d":6.8,"desc":"งานจัดซื้อจัดจ้าง ครุภัณฑ์ และดูแลอาคารสถานที่"},
+    {"id":"R214","building":"2F","floor":1,"roomNo":"214","name":"ห้องปฏิบัติการตึกหน้า ปีกซ้าย ชั้น 1","head":"งานสนับสนุนบริหาร","phone":"ต่อ 104","type":"admin","lx":-21,"lz":3,"w":8,"d":8,"desc":"ห้องปฏิบัติงานตึกหน้า ชั้น 1 ปีกซ้าย (214)"},
 
-    // --- ตึกหน้า 2 ชั้น (2F) ชั้น 2 (เชื่อมสะพานทางเชื่อมชั้น 2) ---
-    { id: 'R221', building: '2F', floor: 2, roomNo: '221', name: 'กลุ่มงานสุขศึกษาและประชาสัมพันธ์', head: 'หัวหน้ากลุ่มงานสุขศึกษาฯ', phone: 'ต่อ 121', type: 'academic', lx: -7.5, lz: 0, w: 6.8, d: 6.8, desc: 'สื่อสารประชาสัมพันธ์ข้อมูลข่าวสารสุขภาพ และงานมวลชนสัมพันธ์' },
-    { id: 'R222', building: '2F', floor: 2, roomNo: '222', name: 'กลุ่มงานนิติการ (กฎหมายสาธารณสุข)', head: 'นิติกรชำนาญการ', phone: 'ต่อ 122', type: 'admin', lx: 0.0, lz: 0, w: 6.8, d: 6.8, desc: 'งานกฎหมายสาธารณสุข คำสั่งทางปกครอง และโถงทางเชื่อมไปตึก 4 ชั้น' },
-    { id: 'R223', building: '2F', floor: 2, roomNo: '223', name: 'ห้องประชุม TO BE NUMBER ONE & ตรวจสอบภายใน', head: 'ศูนย์เพื่อนใจ TO BE NUMBER ONE', phone: 'ต่อ 123', type: 'meeting', lx: 7.5, lz: 0, w: 6.8, d: 6.8, desc: 'ห้องประชุมโครงการทูบีนัมเบอร์วัน และหน่วยตรวจสอบภายใน' },
+    // --- ตึกหน้า 2 ชั้น (2F) ชั้น 2 (ห้องผู้บริหาร & เชื่อมสะพานทางเชื่อมชั้น 2) ---
+    {"id":"R221","building":"2F","floor":2,"roomNo":"221","name":"ห้องทำงานนายแพทย์สาธารณสุขจังหวัดมุกดาหาร","head":"นพ.ณรงค์ จันทร์แก้ว (นพ.สสจ.มุกดาหาร)","phone":"ต่อ 121","type":"executive","lx":-21,"lz":5,"w":10,"d":10,"desc":"ห้องปฏิบัติราชการ นายแพทย์สาธารณสุขจังหวัดมุกดาหาร (ตึกหน้า ชั้น 2 ปีกซ้าย)"},
+    {"id":"R222","building":"2F","floor":2,"roomNo":"222","name":"สำนักงานเลขานุการผู้บริหาร & ห้องรอง นพ.สสจ.","head":"หัวหน้าสำนักงานเลขานุการ","phone":"ต่อ 122","type":"executive","lx":0,"lz":0,"w":6.8,"d":6.8,"desc":"ประสานงานวาระผู้บริหาร และห้องทำงานรองนายแพทย์สาธารณสุขจังหวัด (ตึกหน้า ชั้น 2)"},
+    {"id":"R223","building":"2F","floor":2,"roomNo":"223","name":"โถงทางเชื่อมชั้น 2 & ห้องประชุมตึกหน้า","head":"อาคาร 1 (ตึกหน้า ชั้น 2)","phone":"ต่อ 123","type":"meeting","lx":7.5,"lz":0,"w":6.8,"d":6.8,"desc":"โถงทางเดินเชื่อมต่อไปยังตึกหลัง 4 ชั้น และห้องปฏิบัติการตึกหน้าชั้น 2"},
 
-    // --- ตึกหลัง 4 ชั้น (4F) ชั้น 1 (ฝั่งซ้ายใต้ถุนโล่งจอดรถตู้ / ฝั่งขวา OSSC & ประกันสุขภาพ) ---
-    { id: 'R411', building: '4F', floor: 1, roomNo: 'OSSC-1', name: 'ศูนย์บริการผลิตภัณฑ์สุขภาพเบ็ดเสร็จ (OSSC สสจ.มห)', head: 'กลุ่มงานคุ้มครองผู้บริโภคและเภสัชสาธารณสุข', phone: 'ต่อ 201', type: 'service', lx: 9.2, lz: -1.2, w: 5.8, d: 6.2, desc: 'One Stop Service Center ขออนุญาตผลิตภัณฑ์สุขภาพ อย. ร้านยา คลินิก สถานประกอบการเพื่อสุขภาพ (มีประตูทางเข้าด้านหลังพร้อมกันสาดขาว)' },
-    { id: 'R412', building: '4F', floor: 1, roomNo: '412', name: 'กลุ่มงานประกันสุขภาพ & ทันตสาธารณสุข', head: 'หัวหน้ากลุ่มงานประกันสุขภาพ', phone: 'ต่อ 202', type: 'service', lx: 4.5, lz: 1.2, w: 4.5, d: 6.2, desc: 'งานสิทธิหลักประกันสุขภาพแห่งชาติ (บัตรทอง 30 บาท) และงานทันตสาธารณสุข (ประตูบานเกล็ดขาวข้างบันไดไม้)' },
+    // --- ตึกหลัง 4 ชั้น (4F) ชั้น 1 (ตามแผนผังชั้น 1: 1A-1E) ---
+    {"id":"R411","building":"4F","floor":1,"roomNo":"1A (OSSC)","name":"ห้องประชาสัมพันธ์ & ศูนย์บริการ OSSC (ชั้น 1)","head":"งานประชาสัมพันธ์ / OSSC สสจ.มห","phone":"ต่อ 201","type":"service","lx":-6.2,"lz":3.6,"w":5.8,"d":5.5,"desc":"จุดประชาสัมพันธ์และศูนย์บริการผลิตภัณฑ์สุขภาพเบ็ดเสร็จ (OSSC) ชั้น 1 ตึก 4 ชั้น (1A)"},
+    {"id":"R412","building":"4F","floor":1,"roomNo":"1B","name":"บริเวณที่จอดรถ (ชั้น 1)","head":"จุดจอดรถราชการ สสจ.มุกดาหาร","phone":"","type":"service","lx":8.1,"lz":0.5,"w":12,"d":9.8,"desc":"พื้นที่จอดรถตู้ราชการและรถยนต์ชั้น 1 ใต้ถุนตึก 4 ชั้น (1B)"},
+    {"id":"R413","building":"4F","floor":1,"roomNo":"1C","name":"ห้องเครื่องไฟฟ้า","head":"งานซ่อมบำรุงอาคารสถานที่","phone":"","type":"admin","lx":-12.3,"lz":-3.9,"w":2.8,"d":3.2,"desc":"ห้องระบบไฟฟ้าหลัก ตึก 4 ชั้น ชั้น 1 (1C)"},
+    {"id":"R414","building":"4F","floor":1,"roomNo":"1D","name":"ห้องเก็บของ ชั้น 1","head":"งานพัสดุและอาคารสถานที่","phone":"","type":"admin","lx":-15.3,"lz":-3.9,"w":2.9,"d":3.2,"desc":"ห้องจัดเก็บวัสดุอุปกรณ์ ชั้น 1 ตึก 4 ชั้น (1D)"},
+    {"id":"R415","building":"4F","floor":1,"roomNo":"1E","name":"ห้องปั๊มน้ำ","head":"งานซ่อมบำรุงอาคารสถานที่","phone":"","type":"admin","lx":-16.2,"lz":1.5,"w":2.6,"d":2.7,"desc":"ห้องระบบปั๊มน้ำและระบบน้ำดับเพลิง ตึก 4 ชั้น ชั้น 1 (1E)"},
 
-    // --- ตึกหลัง 4 ชั้น (4F) ชั้น 2 (รับทางเชื่อมจากตึก 2F) ---
-    { id: 'R421', building: '4F', floor: 2, roomNo: '421', name: 'กลุ่มงานส่งเสริมสุขภาพ (แม่และเด็ก/ผู้สูงอายุ)', head: 'หัวหน้ากลุ่มงานส่งเสริมสุขภาพ', phone: 'ต่อ 221', type: 'academic', lx: -7.5, lz: 0, w: 7.2, d: 7.2, desc: 'งานอนามัยแม่และเด็ก วัยเรียน วัยทำงาน และคลินิกผู้สูงอายุ (ติดโถงทางเชื่อมชั้น 2)' },
-    { id: 'R422', building: '4F', floor: 2, roomNo: '422', name: 'กลุ่มงานควบคุมโรคติดต่อ & ระบาดวิทยา', head: 'หัวหน้ากลุ่มงานควบคุมโรคติดต่อ', phone: 'ต่อ 222', type: 'academic', lx: 0.5, lz: 0, w: 7.2, d: 7.2, desc: 'เฝ้าระวังป้องกันและควบคุมโรคติดต่อ โรคอุบัติใหม่ และงานระบาดวิทยา' },
-    { id: 'R423', building: '4F', floor: 2, roomNo: '423', name: 'กลุ่มงานควบคุมโรคไม่ติดต่อ สุขภาพจิตและยาเสพติด (NCDs)', head: 'หัวหน้ากลุ่มงาน NCDs', phone: 'ต่อ 223', type: 'academic', lx: 8.2, lz: 0, w: 6.8, d: 7.2, desc: 'งานป้องกันควบคุมโรคเบาหวาน ความดันโลหิตสูง สุขภาพจิต และบำบัดยาเสพติด' },
+    // --- ตึกหลัง 4 ชั้น (4F) ชั้น 2 (ตามแผนผังชั้น 2: 2A-2I) ---
+    {"id":"R421","building":"4F","floor":2,"roomNo":"2A","name":"กลุ่มงานประกันสุขภาพ","head":"หัวหน้ากลุ่มงานประกันสุขภาพ","phone":"ต่อ 202","type":"service","lx":-6.1,"lz":-3.1,"w":4,"d":5.1,"desc":"งานสิทธิหลักประกันสุขภาพแห่งชาติ (บัตรทอง 30 บาท) และกองทุนสุขภาพ (ตึก 4 ชั้น ชั้น 2 ห้อง 2A)"},
+    {"id":"R422","building":"4F","floor":2,"roomNo":"2B","name":"กลุ่มงานควบคุมโรคไม่ติดต่อ ยาเสพติดและสุขภาพจิต","head":"หัวหน้ากลุ่มงาน NCDs","phone":"ต่อ 203","type":"academic","lx":-1.8,"lz":-3.1,"w":4.1,"d":5.1,"desc":"งานป้องกันควบคุมโรคไม่ติดต่อ เบาหวาน ความดันโลหิตสูง สุขภาพจิต และยาเสพติด (ตึก 4 ชั้น ชั้น 2 ห้อง 2B)"},
+    {"id":"R423","building":"4F","floor":2,"roomNo":"2C","name":"กลุ่มงานพัฒนายุทธศาสตร์สาธารณสุข","head":"หัวหน้ากลุ่มงานพัฒนายุทธศาสตร์ฯ","phone":"ต่อ 204","type":"admin","lx":2.8,"lz":-3.1,"w":4.5,"d":5.1,"desc":"งานแผนงานยุทธศาสตร์สาธารณสุขจังหวัด และติดตามประเมินผล (ตึก 4 ชั้น ชั้น 2 ห้อง 2C)"},
+    {"id":"R424","building":"4F","floor":2,"roomNo":"2D","name":"กลุ่มงานคุ้มครองผู้บริโภคและเภสัชสาธารณสุข (OSSC)","head":"หัวหน้ากลุ่มงานคุ้มครองผู้บริโภคฯ","phone":"ต่อ 205","type":"service","lx":10,"lz":-3.1,"w":8.5,"d":5.1,"desc":"ขออนุญาตผลิตภัณฑ์สุขภาพ อย. ต่อใบอนุญาตร้านยา คลินิก และสถานประกอบการเพื่อสุขภาพ (ตึก 4 ชั้น ชั้น 2 ห้อง 2D)"},
+    {"id":"R425","building":"4F","floor":2,"roomNo":"2E","name":"ห้องประชุม 6 ภูสระดอกบัว","head":"ห้องประชุมชั้น 2","phone":"ต่อ 206","type":"meeting","lx":15.8,"lz":2,"w":4.2,"d":6.5,"desc":"ห้องประชุมย่อย ภูสระดอกบัว ตึก 4 ชั้น ชั้น 2 (2E)"},
+    {"id":"R426","building":"4F","floor":2,"roomNo":"2F","name":"ศูนย์คอมพิวเตอร์","head":"งานเทคโนโลยีสารสนเทศ","phone":"ต่อ 208","type":"digital","lx":11.2,"lz":3.6,"w":4.4,"d":4.5,"desc":"ศูนย์คอมพิวเตอร์และเครือข่ายสารสนเทศ สสจ.มุกดาหาร (ตึก 4 ชั้น ชั้น 2 ห้อง 2F)"},
+    {"id":"R427","building":"4F","floor":2,"roomNo":"2G","name":"กลุ่มงานสุขภาพดิจิทัล","head":"หัวหน้ากลุ่มงานสุขภาพดิจิทัล","phone":"ต่อ 207","type":"digital","lx":6.4,"lz":3.6,"w":4.4,"d":4.5,"desc":"งานระบบสารสนเทศและข้อมูลสุขภาพ (HDC) ให้คำปรึกษาด้านเทคโนโลยีสารสนเทศแก่หน่วยบริการ (ตึก 4 ชั้น ชั้น 2 ห้อง 2G)"},
+    {"id":"R428","building":"4F","floor":2,"roomNo":"2H","name":"ศูนย์ประสานงานระบบสุขภาพชายแดนและพัฒนาเศรษฐกิจพิเศษ","head":"ศูนย์สุขภาพชายแดน","phone":"ต่อ 209","type":"academic","lx":1.8,"lz":3.6,"w":4.4,"d":4.5,"desc":"งานประสานงานระบบสุขภาพชายแดนและเขตพัฒนาเศรษฐกิจพิเศษ (ตึก 4 ชั้น ชั้น 2 ห้อง 2H)"},
+    {"id":"R429","building":"4F","floor":2,"roomNo":"2I","name":"กลุ่มงานทันตสาธารณสุข","head":"หัวหน้ากลุ่มงานทันตสาธารณสุข","phone":"ต่อ 210","type":"service","lx":-4.5,"lz":3.6,"w":5.5,"d":4.5,"desc":"งานส่งเสริมป้องกันและบริการทันตสาธารณสุข (ตึก 4 ชั้น ชั้น 2 ห้อง 2I)"},
 
-    // --- ตึกหลัง 4 ชั้น (4F) ชั้น 3 (ชั้นผู้บริหาร & ยุทธศาสตร์) ---
-    { id: 'R431', building: '4F', floor: 3, roomNo: '431', name: 'ห้องทำงานนายแพทย์สาธารณสุขจังหวัดมุกดาหาร', head: 'นพ.ณรงค์ จันทร์แก้ว (นพ.สสจ.มุกดาหาร)', phone: 'ต่อ 301', type: 'executive', lx: -8.0, lz: 0, w: 6.5, d: 7.2, desc: 'ห้องปฏิบัติราชการ นายแพทย์สาธารณสุขจังหวัดมุกดาหาร' },
-    { id: 'R432', building: '4F', floor: 3, roomNo: '432', name: 'สำนักงานเลขานุการผู้บริหาร & ห้องรอง นพ.สสจ.', head: 'หัวหน้าสำนักงานเลขานุการ', phone: 'ต่อ 302', type: 'executive', lx: -1.0, lz: 0, w: 6.2, d: 7.2, desc: 'หน้าห้องผู้บริหาร ประสานงานวาระผู้บริหาร และห้องทำงานรองนายแพทย์สาธารณสุขจังหวัด' },
-    { id: 'R433', building: '4F', floor: 3, roomNo: '433', name: 'กลุ่มงานพัฒนายุทธศาสตร์ & ทรัพยากรบุคคล (HR)', head: 'หัวหน้ากลุ่มงานพัฒนายุทธศาสตร์ฯ', phone: 'ต่อ 303', type: 'admin', lx: 5.5, lz: 0, w: 5.5, d: 7.2, desc: 'งานแผนงานยุทธศาสตร์สาธารณสุขจังหวัด และการบริหารงานบุคคล (HR)' },
-    { id: 'R434', building: '4F', floor: 3, roomNo: '434', name: 'กลุ่มงานพัฒนาคุณภาพและรูปแบบบริการ (พรส.)', head: 'หัวหน้ากลุ่มงาน พรส.', phone: 'ต่อ 304', type: 'academic', lx: 10.5, lz: 0, w: 3.8, d: 7.2, desc: 'งานพัฒนาคุณภาพบริการ รพ.สต. และมาตรฐานระบบบริการสุขภาพ' },
+    // --- ตึกหลัง 4 ชั้น (4F) ชั้น 3 (ตามแผนผังชั้น 3: 3A-3I) ---
+    {"id":"R431","building":"4F","floor":3,"roomNo":"3A","name":"กลุ่มงานส่งเสริมสุขภาพ","head":"หัวหน้ากลุ่มงานส่งเสริมสุขภาพ","phone":"ต่อ 301","type":"academic","lx":-6.1,"lz":-3.1,"w":4,"d":5.1,"desc":"งานอนามัยแม่และเด็ก วัยเรียน วัยทำงาน และคลินิกผู้สูงอายุ (ตึก 4 ชั้น ชั้น 3 ห้อง 3A)"},
+    {"id":"R432","building":"4F","floor":3,"roomNo":"3B","name":"กลุ่มงานอนามัยสิ่งแวดล้อมและอาชีวอนามัย","head":"หัวหน้ากลุ่มงานอนามัยสิ่งแวดล้อมฯ","phone":"ต่อ 302","type":"academic","lx":-1.8,"lz":-3.1,"w":4.1,"d":5.1,"desc":"งานสุขาภิบาลอาหารและน้ำ ขยะติดเชื้อ และอาชีวอนามัย (ตึก 4 ชั้น ชั้น 3 ห้อง 3B)"},
+    {"id":"R433","building":"4F","floor":3,"roomNo":"3C","name":"กลุ่มงานบริหารทรัพยากรบุคคล","head":"หัวหน้ากลุ่มงานบริหารทรัพยากรบุคคล","phone":"ต่อ 303","type":"admin","lx":2.8,"lz":-3.1,"w":4.5,"d":5.1,"desc":"งานสรรหา บรรจุแต่งตั้ง ทะเบียนประวัติ และพัฒนาบุคลากร HR (ตึก 4 ชั้น ชั้น 3 ห้อง 3C)"},
+    {"id":"R434","building":"4F","floor":3,"roomNo":"3D","name":"กลุ่มงานควบคุมโรคติดต่อ (ห้อง 1)","head":"หัวหน้ากลุ่มงานควบคุมโรคติดต่อ","phone":"ต่อ 304","type":"academic","lx":10,"lz":-3.1,"w":5,"d":5.1,"desc":"เฝ้าระวังป้องกันและควบคุมโรคติดต่อ โรคอุบัติใหม่ และงานระบาดวิทยา (ตึก 4 ชั้น ชั้น 3 ห้อง 3D)"},
+    {"id":"R435","building":"4F","floor":3,"roomNo":"3E","name":"กลุ่มงานควบคุมโรคติดต่อ (ห้อง 2)","head":"งานควบคุมโรคติดต่อ","phone":"ต่อ 305","type":"academic","lx":15.8,"lz":-2.5,"w":4,"d":4.5,"desc":"ส่วนปฏิบัติการควบคุมโรคติดต่อและสอบสวนโรค (ตึก 4 ชั้น ชั้น 3 ห้อง 3E)"},
+    {"id":"R436","building":"4F","floor":3,"roomNo":"3F","name":"กลุ่มงานสุขศึกษาประชาสัมพันธ์ และ To Be Number One","head":"หัวหน้ากลุ่มงานสุขศึกษาประชาสัมพันธ์","phone":"ต่อ 306","type":"academic","lx":15.8,"lz":3.2,"w":4,"d":4.5,"desc":"สื่อสารประชาสัมพันธ์ข้อมูลข่าวสารสุขภาพ มวลชนสัมพันธ์ และโครงการ TO BE NUMBER ONE (ตึก 4 ชั้น ชั้น 3 ห้อง 3F)"},
+    {"id":"R437","building":"4F","floor":3,"roomNo":"3G","name":"ศูนย์ไกล่เกลี่ยข้อพิพาท","head":"ศูนย์ไกล่เกลี่ยข้อพิพาท สสจ.มห","phone":"ต่อ 307","type":"service","lx":10.5,"lz":3.6,"w":4.5,"d":4.5,"desc":"ศูนย์รับเรื่องร้องเรียนและไกล่เกลี่ยข้อพิพาทด้านบริการสาธารณสุข (ตึก 4 ชั้น ชั้น 3 ห้อง 3G)"},
+    {"id":"R438","building":"4F","floor":3,"roomNo":"3H","name":"กลุ่มงานพัฒนาคุณภาพและรูปแบบบริการ","head":"หัวหน้ากลุ่มงานพัฒนาคุณภาพฯ","phone":"ต่อ 308","type":"academic","lx":4.5,"lz":3.6,"w":5.5,"d":4.5,"desc":"งานพัฒนาคุณภาพบริการ รพ.สต. และมาตรฐานระบบบริการสุขภาพ (ตึก 4 ชั้น ชั้น 3 ห้อง 3H)"},
+    {"id":"R439","building":"4F","floor":3,"roomNo":"3I","name":"กลุ่มกฎหมาย","head":"นิติกรชำนาญการ","phone":"ต่อ 309","type":"admin","lx":-3.5,"lz":3.6,"w":6,"d":4.5,"desc":"งานกฎหมายสาธารณสุข คำสั่งทางปกครอง และนิติกรรมสัญญา (ตึก 4 ชั้น ชั้น 3 ห้อง 3I)"},
 
-    // --- ตึกหลัง 4 ชั้น (4F) ชั้น 4 (สุขภาพดิจิทัล Proxmox & ห้องประชุมใหญ่) ---
-    { id: 'R441', building: '4F', floor: 4, roomNo: '441', name: 'กลุ่มงานสุขภาพดิจิทัล', head: 'หัวหน้ากลุ่มงานสุขภาพดิจิทัล', phone: 'ต่อ 401', type: 'digital', lx: -7.5, lz: 0, w: 7.5, d: 7.2, desc: 'งานระบบสารสนเทศและข้อมูลสุขภาพ (HDC) ให้คำปรึกษาด้านเทคโนโลยีสารสนเทศแก่หน่วยบริการ' },
-    { id: 'R442', building: '4F', floor: 4, roomNo: '442', name: 'กลุ่มงานอนามัยสิ่งแวดล้อมและอาชีวอนามัย', head: 'หัวหน้ากลุ่มงานอนามัยสิ่งแวดล้อมฯ', phone: 'ต่อ 402', type: 'academic', lx: 0.5, lz: 0, w: 6.5, d: 7.2, desc: 'งานสุขาภิบาลอาหารและน้ำ ขยะติดเชื้อ และอาชีวอนามัย' },
-    { id: 'R443', building: '4F', floor: 4, roomNo: '443', name: 'ห้องประชุมใหญ่ ชั้น 4 (ห้องประชุมพญามุกดาหาร)', head: 'ความจุ 150 ที่นั่ง', phone: 'ต่อ 403', type: 'meeting', lx: 8.2, lz: 0, w: 7.2, d: 7.2, desc: 'ห้องประชุมใหญ่ประจำสำนักงานสาธารณสุขจังหวัดมุกดาหาร พร้อมระบบ Video Conference' },
+    // --- ตึกหลัง 4 ชั้น (4F) ชั้น 4 (ตามแผนผังชั้น 4: 4A-4F) ---
+    {"id":"R441","building":"4F","floor":4,"roomNo":"441 (4B)","name":"ศูนย์ปฏิบัติการภาวะฉุกเฉิน (EOC)","head":"ศูนย์ EOC สสจ.มุกดาหาร","phone":"ต่อ 402","type":"service","lx":14.5,"lz":0.5,"w":4.5,"d":8.5,"desc":"ศูนย์บัญชาการและติดตามสถานการณ์ภาวะฉุกเฉินทางสาธารณสุข (ตึก 4 ชั้น ชั้น 4 ห้อง 4B)"},
+    {"id":"R442","building":"4F","floor":4,"roomNo":"442 (4E)","name":"ห้องคอนโทรล","head":"งานโสตทัศนูปกรณ์","phone":"ต่อ 403","type":"digital","lx":-9.5,"lz":0.5,"w":3.2,"d":2.5,"desc":"ห้องควบคุมระบบเสียง ภาพ และ Video Conference ห้องประชุมวังเทียนเมฆ (ตึก 4 ชั้น ชั้น 4 ห้อง 4E)"},
+    {"id":"R443","building":"4F","floor":4,"roomNo":"4A","name":"ห้องประชุมวังเทียนเมฆ","head":"ความจุ 150 ที่นั่ง","phone":"ต่อ 401","type":"meeting","lx":3.5,"lz":-1.5,"w":12,"d":6.5,"desc":"ห้องประชุมใหญ่ประจำสำนักงานสาธารณสุขจังหวัดมุกดาหาร พร้อมระบบ Video Conference (ตึก 4 ชั้น ชั้น 4 ห้อง 4A)"},
+    {"id":"R444","building":"4F","floor":4,"roomNo":"4C","name":"ห้องเก็บของ ชั้น 4","head":"งานดูแลห้องประชุม","phone":"","type":"admin","lx":-9.5,"lz":-4.5,"w":3.2,"d":2.5,"desc":"ห้องจัดเก็บอุปกรณ์ห้องประชุม ชั้น 4 ตึก 4 ชั้น (4C)"},
+    {"id":"R445","building":"4F","floor":4,"roomNo":"4D","name":"ห้องครัว","head":"งานบริการห้องประชุม","phone":"","type":"service","lx":-9.5,"lz":-2,"w":3.2,"d":2.5,"desc":"ห้องจัดเตรียมอาหารว่างและเครื่องดื่มสำหรับการประชุม (ตึก 4 ชั้น ชั้น 4 ห้อง 4D)"},
+    {"id":"R446","building":"4F","floor":4,"roomNo":"4F","name":"ห้องวิทยากร","head":"งานบริการห้องประชุม","phone":"ต่อ 404","type":"meeting","lx":-9.5,"lz":3,"w":3.2,"d":2.5,"desc":"ห้องรับรองวิทยากรและผู้บริหารก่อนเข้าประชุม (ตึก 4 ชั้น ชั้น 4 ห้อง 4F)"},
 
     // --- คลินิกบริการแพทย์แผนไทย (TTM) ---
-    { id: 'RTTM1', building: 'TTM', floor: 1, roomNo: 'TTM-1', name: 'คลินิกบริการแพทย์แผนไทย @ สสจ.มุกดาหาร', head: 'กลุ่มงานการแพทย์แผนไทยและการแพทย์ทางเลือก', phone: 'ต่อ 501', type: 'service', lx: 0.0, lz: 0, w: 9.2, d: 5.0, desc: 'บริการตรวจรักษา นวดเพื่อสุขภาพ ประคบสมุนไพร อบไอน้ำสมุนไพร และจ่ายยาสมุนไพร (ติดทางออกด้านหลัง ถนนชาภูบาล)' }
+    {"id":"RTTM1","building":"TTM","floor":1,"roomNo":"TTM-1","name":"คลินิกบริการแพทย์แผนไทย @ สสจ.มุกดาหาร","head":"กลุ่มงานการแพทย์แผนไทยและการแพทย์ทางเลือก","phone":"ต่อ 501","type":"service","lx":-0.1,"lz":-0.1,"w":9.2,"d":5,"desc":"บริการตรวจรักษา นวดเพื่อสุขภาพ ประคบสมุนไพร อบไอน้ำสมุนไพร และจ่ายยาสมุนไพร"}
 ];
 
 const REAL_PHOTO_SPOTS = [
@@ -194,7 +212,7 @@ let currentFloorFilter = 'ALL';
 let currentBuildingFilter = 'ALL';
 let currentExteriorMode = 'realistic';
 let explodeFactor = 0;
-let selectedRoomId = 'R431';
+let selectedRoomId = 'R221';
 let isDaylightSky = true;
 
 // Smooth Spherical Orbit Camera State (Calibrated for Blender Campus Layout)
@@ -232,9 +250,11 @@ function init3DScene() {
     renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(w, h);
     const isMobileViewport = (window.innerWidth < 768) || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobileViewport ? 1.5 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileViewport ? 1.0 : 1.35));
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+    renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.needsUpdate = true;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
     container.appendChild(renderer.domElement);
@@ -252,7 +272,7 @@ function init3DScene() {
     sunLight.target.position.set(-10, 0, -25);
     scene.add(sunLight.target);
     sunLight.castShadow = true;
-    const shadowRes = isMobileViewport ? 1024 : 2048;
+    const shadowRes = isMobileViewport ? 512 : 1024;
     sunLight.shadow.mapSize.width = shadowRes;
     sunLight.shadow.mapSize.height = shadowRes;
     sunLight.shadow.bias = -0.0004;
@@ -342,26 +362,55 @@ function initSatelliteOverlayPlane() {
     scene.add(satellitePlane);
 }
 
+function refreshShadows() {
+    if (renderer && renderer.shadowMap) {
+        renderer.shadowMap.needsUpdate = true;
+    }
+}
+
 function mapBlenderNodeToRoomId(bldId, name) {
     if (bldId === '4F') {
-        if (name.includes('Prachasamphan_OSSC')) return 'R411';
-        if (name.includes('HealthInsurance') || name.includes('DentalHealth')) return 'R412';
-        if (name.includes('HealthPromo')) return 'R421';
-        if (name.includes('Communicable')) return 'R422';
-        if (name.includes('NCD_Control')) return 'R423';
-        if (name.includes('HR_Management') || name.includes('Strategy')) return 'R433';
-        if (name.includes('QualityService') || name.includes('Mediation')) return 'R434';
-        if (name.includes('HealthEd_PR') || name.includes('Legal')) return 'R432';
-        if (name.includes('DigitalHealth') || name.includes('ComputerCenter')) return 'R441';
-        if (name.includes('EnvOccHealth')) return 'R442';
-        if (name.includes('WangThianMekHall') || name.includes('EOC_Center')) return 'R443';
+        // ชั้น 1 (1A-1E)
+        if (name.includes('F1_A_Prachasamphan_OSSC')) return 'R411';
+        if (name.includes('F1_B_Parking')) return 'R412';
+        if (name.includes('F1_C_ElectricRoom')) return 'R413';
+        if (name.includes('F1_D_Storage')) return 'R414';
+        if (name.includes('F1_E_PumpRoom')) return 'R415';
+        // ชั้น 2 (2A-2I)
+        if (name.includes('F2_A_HealthInsurance')) return 'R421';
+        if (name.includes('F2_B_NCD_Control')) return 'R422';
+        if (name.includes('F2_C_Strategy')) return 'R423';
+        if (name.includes('F2_D_ConsumerProtect')) return 'R424';
+        if (name.includes('F2_E_MeetingRoom6')) return 'R425';
+        if (name.includes('F2_F_ComputerCenter')) return 'R426';
+        if (name.includes('F2_G_DigitalHealth')) return 'R427';
+        if (name.includes('F2_H_BorderHealth')) return 'R428';
+        if (name.includes('F2_I_DentalHealth')) return 'R429';
+        // ชั้น 3 (3A-3I)
+        if (name.includes('F3_A_HealthPromo')) return 'R431';
+        if (name.includes('F3_B_EnvOccHealth')) return 'R432';
+        if (name.includes('F3_C_HR_Management')) return 'R433';
+        if (name.includes('F3_D_Communicable1')) return 'R434';
+        if (name.includes('F3_E_Communicable2')) return 'R435';
+        if (name.includes('F3_F_HealthEd_PR')) return 'R436';
+        if (name.includes('F3_G_Mediation')) return 'R437';
+        if (name.includes('F3_H_QualityService')) return 'R438';
+        if (name.includes('F3_I_Legal')) return 'R439';
+        // ชั้น 4 (4A-4F)
+        if (name.includes('F4_B_EOC_Center')) return 'R441';
+        if (name.includes('F4_E_ControlRoom')) return 'R442';
+        if (name.includes('F4_A_WangThianMekHall')) return 'R443';
+        if (name.includes('F4_C_Storage')) return 'R444';
+        if (name.includes('F4_D_Kitchen')) return 'R445';
+        if (name.includes('F4_F_SpeakerRoom')) return 'R446';
     } else if (bldId === '2F') {
-        if (name.includes('F1_Center_Lobby') || name.includes('F1_LeftWing_Front')) return 'R211';
+        if (name.includes('F1_Center_Lobby')) return 'R211';
         if (name.includes('F1_Center_OfficeA') || name.includes('F1_Center_OfficeB')) return 'R212';
         if (name.includes('F1_Center_OfficeC') || name.includes('F1_RightWing_Hall')) return 'R213';
-        if (name.includes('F2_Center_OfficeA') || name.includes('F2_Center_OfficeB')) return 'R221';
-        if (name.includes('F2_Center_OfficeC') || name.includes('F2_Skybridge_Hall')) return 'R222';
-        if (name.includes('F2_Center_OfficeD') || name.includes('F2_LeftWing_Exec')) return 'R223';
+        if (name.includes('F1_LeftWing_Front')) return 'R214';
+        if (name.includes('F2_LeftWing_Exec')) return 'R221';
+        if (name.includes('F2_Center_OfficeA') || name.includes('F2_Center_OfficeB')) return 'R222';
+        if (name.includes('F2_Center_OfficeC') || name.includes('F2_Center_OfficeD') || name.includes('F2_Skybridge_Hall')) return 'R223';
     } else if (bldId === 'TTM') {
         if (name.startsWith('TC_')) return 'RTTM1';
     }
@@ -372,10 +421,13 @@ function configureBlenderMaterialsAndRooms(bldId, child) {
     const name = child.name || '';
     const targetRoomId = mapBlenderNodeToRoomId(bldId, name);
     const roomData = targetRoomId ? ROOMS_DB.find(r => r.id === targetRoomId) : null;
+    // Cast shadows only on exterior shell/roof/core, skip interior rooms/labels for GPU speed
+    const isExteriorCast = name.startsWith('Ext_') || name.includes('Roof') || name.includes('Awning') ||
+        name.startsWith('Core_') || name.startsWith('ThaiClinic_0') || name.startsWith('Restroom_0');
 
     child.traverse(obj => {
         if (!obj.isMesh) return;
-        obj.castShadow = true;
+        obj.castShadow = isExteriorCast;
         obj.receiveShadow = true;
         if (obj.material) {
             const mName = obj.material.name || '';
@@ -470,6 +522,8 @@ function loadStaticStructureGlb(key, cfg, loader) {
             if (!obj.isMesh) return;
             obj.castShadow = true;
             obj.receiveShadow = true;
+            obj.matrixAutoUpdate = false;
+            obj.updateMatrix();
             if (obj.material && (obj.material.name || '').includes('Glass')) {
                 obj.material.transparent = true;
                 obj.material.opacity = 0.45;
@@ -479,8 +533,11 @@ function loadStaticStructureGlb(key, cfg, loader) {
         });
         g.position.set(cfg.pos[0], cfg.pos[1], cfg.pos[2]);
         g.rotation.y = cfg.rotY || 0;
+        g.matrixAutoUpdate = false;
+        g.updateMatrix();
         scene.add(g);
         blenderBuildings[key] = { group: g, isStatic: true, loaded: true };
+        refreshShadows();
         requestRender();
         console.log(`[3D] Loaded Blender structure ${key}`);
     }, undefined, (err) => {
@@ -509,9 +566,14 @@ function loadBlenderCampusModels() {
             if (child.name && (child.name.startsWith('Guide_') || child.name.startsWith('Label_'))) {
                 child.visible = false;
             }
+            child.matrixAutoUpdate = false;
+            child.updateMatrix();
         });
+        siteGroundGroup.matrixAutoUpdate = false;
+        siteGroundGroup.updateMatrix();
         scene.add(siteGroundGroup);
         siteGroundLoaded = true;
+        refreshShadows();
         requestRender();
         console.log('[3D] Loaded site_ground.glb');
     }, undefined, (err) => {
@@ -530,25 +592,25 @@ function loadBlenderCampusModels() {
 }
 
 const BLENDER_PROP_TEMPLATES = {
-    flagpole:    { url: 'assets/prop_flagpole.glb?v=20261201v2',     keepXZOrigin: true },
-    signEntry:   { url: 'assets/prop_sign_entry.glb?v=20261201v2' },
-    signExit:    { url: 'assets/prop_sign_exit.glb?v=20261201v2' },
-    signDir:     { url: 'assets/prop_sign_dir.glb?v=20261201v2' },
-    signParking: { url: 'assets/prop_sign_parking.glb?v=20261201v2' },
-    signPwd:     { url: 'assets/prop_sign_pwd.glb?v=20261201v2' },
-    van:         { url: 'assets/prop_van.glb?v=20261201v2' },
-    sedan:       { url: 'assets/prop_sedan.glb?v=20261201v2' },
-    moto:        { url: 'assets/prop_moto.glb?v=20261201v2' },
-    streetlight: { url: 'assets/prop_streetlight.glb?v=20261201v2',  keepZOrigin: true },
-    tree1:       { url: 'assets/prop_tree1.glb?v=20261201v2' },
-    tree2:       { url: 'assets/prop_tree2.glb?v=20261201v2' },
-    tree3:       { url: 'assets/prop_tree3.glb?v=20261201v2' },
-    tree4:       { url: 'assets/prop_tree4.glb?v=20261201v2' },
-    shrub1:      { url: 'assets/prop_shrub1.glb?v=20261201v2' },
-    shrub2:      { url: 'assets/prop_shrub2.glb?v=20261201v2' },
-    shrub3:      { url: 'assets/prop_shrub3.glb?v=20261201v2' },
-    shrub4:      { url: 'assets/prop_shrub4.glb?v=20261201v2' },
-    shrub5:      { url: 'assets/prop_shrub5.glb?v=20261201v2' }
+    flagpole:    { url: 'assets/prop_flagpole.glb?v=20261201v2',     keepXZOrigin: true, castShadow: true },
+    signEntry:   { url: 'assets/prop_sign_entry.glb?v=20261201v2',   castShadow: false },
+    signExit:    { url: 'assets/prop_sign_exit.glb?v=20261201v2',    castShadow: false },
+    signDir:     { url: 'assets/prop_sign_dir.glb?v=20261201v2',     castShadow: false },
+    signParking: { url: 'assets/prop_sign_parking.glb?v=20261201v2', castShadow: false },
+    signPwd:     { url: 'assets/prop_sign_pwd.glb?v=20261201v2',     castShadow: false },
+    van:         { url: 'assets/prop_van.glb?v=20261201v2',          castShadow: true },
+    sedan:       { url: 'assets/prop_sedan.glb?v=20261201v2',        castShadow: true },
+    moto:        { url: 'assets/prop_moto.glb?v=20261201v2',         castShadow: true },
+    streetlight: { url: 'assets/prop_streetlight.glb?v=20261201v2',  keepZOrigin: true, castShadow: true },
+    tree1:       { url: 'assets/prop_tree1.glb?v=20261201v2',        castShadow: false },
+    tree2:       { url: 'assets/prop_tree2.glb?v=20261201v2',        castShadow: false },
+    tree3:       { url: 'assets/prop_tree3.glb?v=20261201v2',        castShadow: false },
+    tree4:       { url: 'assets/prop_tree4.glb?v=20261201v2',        castShadow: false },
+    shrub1:      { url: 'assets/prop_shrub1.glb?v=20261201v2',       castShadow: false },
+    shrub2:      { url: 'assets/prop_shrub2.glb?v=20261201v2',       castShadow: false },
+    shrub3:      { url: 'assets/prop_shrub3.glb?v=20261201v2',       castShadow: false },
+    shrub4:      { url: 'assets/prop_shrub4.glb?v=20261201v2',       castShadow: false },
+    shrub5:      { url: 'assets/prop_shrub5.glb?v=20261201v2',       castShadow: false }
 };
 
 const BLENDER_PROP_PLACEMENTS = [
@@ -640,14 +702,19 @@ function normalizePropTemplate(sceneRoot, cfg) {
     const offX = cfg.keepXZOrigin ? 0 : -center.x;
     const offY = -box.min.y;
     const offZ = (cfg.keepXZOrigin || cfg.keepZOrigin) ? 0 : -center.z;
+    const shouldCast = cfg.castShadow !== false;
 
     sceneRoot.traverse(obj => {
         if (!obj.isMesh) return;
-        obj.castShadow = true;
+        obj.castShadow = shouldCast;
         obj.receiveShadow = true;
+        obj.matrixAutoUpdate = false;
+        obj.updateMatrix();
     });
 
     sceneRoot.position.set(offX, offY, offZ);
+    sceneRoot.matrixAutoUpdate = false;
+    sceneRoot.updateMatrix();
     wrapper.add(sceneRoot);
     return wrapper;
 }
@@ -655,6 +722,8 @@ function normalizePropTemplate(sceneRoot, cfg) {
 function loadBlenderCampusProps(loader) {
     blenderPropsGroup = new THREE.Group();
     blenderPropsGroup.name = 'Blender_Campus_Props';
+    blenderPropsGroup.matrixAutoUpdate = false;
+    blenderPropsGroup.updateMatrix();
     scene.add(blenderPropsGroup);
 
     const byType = new Map();
@@ -673,8 +742,11 @@ function loadBlenderCampusProps(loader) {
                 clone.position.set(inst.pos[0], inst.pos[1], inst.pos[2]);
                 clone.rotation.y = inst.rotY || 0;
                 if (inst.scale) clone.scale.setScalar(inst.scale);
+                clone.matrixAutoUpdate = false;
+                clone.updateMatrix();
                 blenderPropsGroup.add(clone);
             });
+            if (cfg.castShadow !== false) refreshShadows();
             requestRender();
         }, undefined, (err) => {
             console.warn(`[3D] Failed to load prop ${cfg.url}:`, err);
@@ -707,6 +779,7 @@ function updateBlenderCampusVisibility() {
             entry.core.visible = true;
         }
     });
+    refreshShadows();
     if (typeof requestRender === 'function') requestRender();
 }
 
@@ -729,17 +802,19 @@ function buildHTMLPins() {
             </div>
         `;
         container.appendChild(el);
+        const pinVec = new THREE.Vector3();
         htmlPins.push({
             el,
             type: 'building',
             buildingId: bld.id,
+            _lx: -99999, _ly: -99999, _disp: '',
             getWorldPos: () => {
                 const cfg = BLENDER_CAMPUS_LAYOUT[bld.id];
                 if (cfg && cfg.pinPos) {
                     const yOff = (cfg.floors || bld.floors || 1) * explodeFactor * 2.5;
-                    return new THREE.Vector3(cfg.pinPos[0], cfg.pinPos[1] + yOff, cfg.pinPos[2]);
+                    return pinVec.set(cfg.pinPos[0], cfg.pinPos[1] + yOff, cfg.pinPos[2]);
                 }
-                return new THREE.Vector3(
+                return pinVec.set(
                     bld.centerX,
                     bld.floors * BASE_FLOOR_HEIGHT + (bld.floors - 1) * explodeFactor * 2.2 + 2.4,
                     bld.centerZ
@@ -748,57 +823,82 @@ function buildHTMLPins() {
         });
     });
 
-    // Executive Room Pin (Dr. Narong - R431)
+    // Executive Room Pin (Dr. Narong - R221 on 2F Floor 2 Left Wing)
     const execEl = document.createElement('div');
     execEl.className = 'pin-3d pin-executive';
     execEl.innerHTML = `
-        <div onclick="focusRoom3D('R431')" class="bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 p-1 pr-2.5 rounded-full shadow-2xl border-2 border-white flex items-center gap-1.5">
+        <div onclick="focusRoom3D('R221')" class="bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 p-1 pr-2.5 rounded-full shadow-2xl border-2 border-white flex items-center gap-1.5">
             <img src="assets/dr-Narong3.png" class="w-7 h-7 rounded-full object-cover object-top bg-white border border-amber-900"
                  onerror="this.onerror=null; this.src='assets/logo-moph.png'">
             <div class="leading-tight">
                 <div class="text-[10px] font-heading font-extrabold">นพ.ณรงค์ จันทร์แก้ว</div>
-                <div class="text-[9px] font-semibold">ห้องผู้บริหาร (ตึก 4F ชั้น 3)</div>
+                <div class="text-[9px] font-semibold">ห้องผู้บริหาร (ตึก 2F ชั้น 2)</div>
             </div>
         </div>
     `;
     container.appendChild(execEl);
+    const execVec = new THREE.Vector3();
     htmlPins.push({
         el: execEl,
         type: 'executive',
-        getWorldPos: () => new THREE.Vector3(-22.5, 12.2 + 2 * explodeFactor * 2.5, -39.0)
+        _lx: -99999, _ly: -99999, _disp: '',
+        getWorldPos: () => execVec.set(-34.8, 9.8 + explodeFactor * 2.5, -9.6)
     });
 }
 
 const _pinProj = new THREE.Vector3();
+const _gpsPinVec = new THREE.Vector3();
+let _gpsLastState = { x: -99999, y: -99999, disp: '' };
 function updateHTMLPinsPosition() {
     if (!camera || !renderer) return;
     const width = renderer.domElement.clientWidth;
     const height = renderer.domElement.clientHeight;
 
-    htmlPins.forEach(pin => {
+    for (let i = 0; i < htmlPins.length; i++) {
+        const pin = htmlPins[i];
         const proj = _pinProj.copy(pin.getWorldPos()).project(camera);
         if (proj.z > 1) {
-            pin.el.style.display = 'none';
-            return;
+            if (pin._disp !== 'none') {
+                pin._disp = 'none';
+                pin.el.style.display = 'none';
+            }
+            continue;
         }
-        const x = (proj.x * 0.5 + 0.5) * width;
-        const y = (-(proj.y * 0.5) + 0.5) * height;
-        pin.el.style.display = 'block';
-        pin.el.style.left = `${x}px`;
-        pin.el.style.top = `${y}px`;
-    });
+        const rx = Math.round((proj.x * 0.5 + 0.5) * width);
+        const ry = Math.round((-(proj.y * 0.5) + 0.5) * height);
+        if (pin._disp !== 'block') {
+            pin._disp = 'block';
+            pin.el.style.display = 'block';
+        }
+        if (pin._lx !== rx || pin._ly !== ry) {
+            pin._lx = rx;
+            pin._ly = ry;
+            pin.el.style.left = rx + 'px';
+            pin.el.style.top = ry + 'px';
+        }
+    }
 
     if (userGpsPinEl && userGpsBeacon && userGpsBeacon.visible) {
-        const v = new THREE.Vector3(userGpsBeacon.position.x, 1.8, userGpsBeacon.position.z);
-        const proj = _pinProj.copy(v).project(camera);
+        _gpsPinVec.set(userGpsBeacon.position.x, 1.8, userGpsBeacon.position.z);
+        const proj = _pinProj.copy(_gpsPinVec).project(camera);
         if (proj.z > 1) {
-            userGpsPinEl.style.display = 'none';
+            if (_gpsLastState.disp !== 'none') {
+                _gpsLastState.disp = 'none';
+                userGpsPinEl.style.display = 'none';
+            }
         } else {
-            userGpsPinEl.style.display = 'block';
-            const x = (proj.x * 0.5 + 0.5) * width;
-            const y = (-(proj.y * 0.5) + 0.5) * height;
-            userGpsPinEl.style.left = `${x}px`;
-            userGpsPinEl.style.top = `${y}px`;
+            const rx = Math.round((proj.x * 0.5 + 0.5) * width);
+            const ry = Math.round((-(proj.y * 0.5) + 0.5) * height);
+            if (_gpsLastState.disp !== 'block') {
+                _gpsLastState.disp = 'block';
+                userGpsPinEl.style.display = 'block';
+            }
+            if (_gpsLastState.x !== rx || _gpsLastState.y !== ry) {
+                _gpsLastState.x = rx;
+                _gpsLastState.y = ry;
+                userGpsPinEl.style.left = rx + 'px';
+                userGpsPinEl.style.top = ry + 'px';
+            }
         }
     }
 }
@@ -1189,17 +1289,22 @@ function focusRoom3D(roomId) {
 
     roomMeshes.forEach(m => {
         const isSel = m.userData.roomId === roomId;
-        if (m.material) {
-            m.material.emissive = new THREE.Color(isSel ? 0xffffff : 0x000000);
-            m.material.emissiveIntensity = isSel ? 0.35 : 0;
+        if (m.material && m.material.emissive) {
+            m.material.emissive.setHex(isSel ? 0x10b981 : 0x000000);
+            m.material.emissiveIntensity = isSel ? 0.45 : 0;
         }
     });
 
     const targetMesh = roomMeshMap[roomId];
     if (targetMesh) {
-        const wp = new THREE.Vector3();
-        new THREE.Box3().setFromObject(targetMesh).getCenter(wp);
-        camTargetState.target.copy(wp);
+        if (!targetMesh.userData._cachedCenter || targetMesh.userData._cachedExplode !== explodeFactor) {
+            const wp = new THREE.Vector3();
+            targetMesh.updateWorldMatrix(true, false);
+            new THREE.Box3().setFromObject(targetMesh).getCenter(wp);
+            targetMesh.userData._cachedCenter = wp;
+            targetMesh.userData._cachedExplode = explodeFactor;
+        }
+        camTargetState.target.copy(targetMesh.userData._cachedCenter);
         camTargetState.radius = 22;
         camTargetState.phi = 1.02;
     } else if (BLENDER_CAMPUS_LAYOUT[room.building]?.focus) {

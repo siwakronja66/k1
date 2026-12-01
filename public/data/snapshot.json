@@ -1,5 +1,5 @@
 {
-  "version": 20,
+  "version": 205,
   "buildings": [
     {
       "id": "2F",
@@ -10,8 +10,8 @@
       "floors": 2,
       "width": 24,
       "depth": 9.5,
-      "centerX": -1.5,
-      "centerZ": 8.5,
+      "centerX": -8.5,
+      "centerZ": 8,
       "rotY": 0,
       "color": "#0284c7"
     },
@@ -24,8 +24,8 @@
       "floors": 4,
       "width": 26,
       "depth": 10.5,
-      "centerX": -3.2,
-      "centerZ": -8.2,
+      "centerX": -3,
+      "centerZ": -8,
       "rotY": 0,
       "color": "#10b981"
     },
@@ -36,11 +36,11 @@
       "shortName": "คลินิกแพทย์แผนไทย",
       "shortNameEn": "Thai Medicine Clinic",
       "floors": 1,
-      "width": 11,
-      "depth": 6.5,
-      "centerX": 19.2,
-      "centerZ": -13.5,
-      "rotY": -0.32,
+      "width": 13,
+      "depth": 15,
+      "centerX": 20,
+      "centerZ": -14,
+      "rotY": -0.06,
       "color": "#2563eb"
     }
   ],
@@ -55,7 +55,7 @@
       "phone": "ต่อ 101",
       "type": "service",
       "desc": "จุดสอบถามข้อมูลผู้มาติดต่อราชการ รับเรื่องร้องเรียน และงานสารบรรณกลาง ตึกหน้าชั้น 1",
-      "nameEn": "Information desk & Central correspondence",
+      "nameEn": "Information Desk & Central Correspondence",
       "descEn": "",
       "lx": -7.5,
       "lz": 0,
@@ -97,33 +97,50 @@
       "d": 6.8
     },
     {
+      "id": "R214",
+      "building": "2F",
+      "floor": 1,
+      "roomNo": "214",
+      "name": "ห้องปฏิบัติการตึกหน้า ปีกซ้าย ชั้น 1",
+      "head": "งานสนับสนุนบริหาร",
+      "phone": "ต่อ 104",
+      "type": "admin",
+      "desc": "ห้องปฏิบัติงานตึกหน้า ชั้น 1 ปีกซ้าย (214)",
+      "nameEn": "Front Building Left Wing (1F)",
+      "descEn": "",
+      "lx": -21,
+      "lz": 3,
+      "w": 8,
+      "d": 8
+    },
+    {
       "id": "R221",
       "building": "2F",
       "floor": 2,
       "roomNo": "221",
-      "name": "กลุ่มงานสุขศึกษาและประชาสัมพันธ์",
-      "head": "หัวหน้ากลุ่มงานสุขศึกษาฯ",
+      "name": "ห้องทำงานนายแพทย์สาธารณสุขจังหวัดมุกดาหาร",
+      "head": "นพ.ณรงค์ จันทร์แก้ว (นพ.สสจ.มุกดาหาร)",
       "phone": "ต่อ 121",
-      "type": "academic",
-      "desc": "สื่อสารประชาสัมพันธ์ข้อมูลข่าวสารสุขภาพ และงานมวลชนสัมพันธ์",
-      "nameEn": "Health Education & Public Relations",
+      "type": "executive",
+      "desc": "ห้องปฏิบัติราชการ นายแพทย์สาธารณสุขจังหวัดมุกดาหาร (ตึกหน้า ชั้น 2 ปีกซ้าย)",
+      "nameEn": "Office of the Provincial Chief Medical Officer",
       "descEn": "",
-      "lx": -7.5,
-      "lz": 0,
-      "w": 6.8,
-      "d": 6.8
+      "lx": -21,
+      "lz": 5,
+      "w": 10,
+      "d": 10
     },
     {
       "id": "R222",
       "building": "2F",
       "floor": 2,
       "roomNo": "222",
-      "name": "กลุ่มงานนิติการ (กฎหมายสาธารณสุข)",
-      "head": "นิติกรชำนาญการ",
+      "name": "สำนักงานเลขานุการผู้บริหาร & ห้องรอง นพ.สสจ.",
+      "head": "หัวหน้าสำนักงานเลขานุการ",
       "phone": "ต่อ 122",
-      "type": "admin",
-      "desc": "งานกฎหมายสาธารณสุข คำสั่งทางปกครอง และโถงทางเชื่อมไปตึก 4 ชั้น",
-      "nameEn": "Legal Affairs (Public Health Law)",
+      "type": "executive",
+      "desc": "ประสานงานวาระผู้บริหาร และห้องทำงานรองนายแพทย์สาธารณสุขจังหวัด (ตึกหน้า ชั้น 2)",
+      "nameEn": "Executive Secretariat & Deputy Chief Medical Officers",
       "descEn": "",
       "lx": 0,
       "lz": 0,
@@ -135,12 +152,12 @@
       "building": "2F",
       "floor": 2,
       "roomNo": "223",
-      "name": "ห้องประชุม TO BE NUMBER ONE & ตรวจสอบภายใน",
-      "head": "ศูนย์เพื่อนใจ TO BE NUMBER ONE",
+      "name": "โถงทางเชื่อมชั้น 2 & ห้องประชุมตึกหน้า",
+      "head": "อาคาร 1 (ตึกหน้า ชั้น 2)",
       "phone": "ต่อ 123",
       "type": "meeting",
-      "desc": "ห้องประชุมโครงการทูบีนัมเบอร์วัน และหน่วยตรวจสอบภายใน",
-      "nameEn": "TO BE NUMBER ONE Meeting Room & Internal Audit",
+      "desc": "โถงทางเดินเชื่อมต่อไปยังตึกหลัง 4 ชั้น และห้องปฏิบัติการตึกหน้าชั้น 2",
+      "nameEn": "Floor-2 Skybridge Hall & Front Meeting Room",
       "descEn": "",
       "lx": 7.5,
       "lz": 0,
@@ -148,208 +165,497 @@
       "d": 6.8
     },
     {
-      "id": "R412",
-      "building": "4F",
-      "floor": 1,
-      "roomNo": "412",
-      "name": "กลุ่มงานประกันสุขภาพ & ทันตสาธารณสุข",
-      "head": "หัวหน้ากลุ่มงานประกันสุขภาพ",
-      "phone": "ต่อ 202",
-      "type": "service",
-      "desc": "งานสิทธิหลักประกันสุขภาพแห่งชาติ (บัตรทอง 30 บาท) และงานทันตสาธารณสุข (ประตูบานเกล็ดขาวข้างบันไดไม้)",
-      "nameEn": "Health Insurance & Dental Public Health",
-      "descEn": "",
-      "lx": 2.6,
-      "lz": 0.7,
-      "w": 4.5,
-      "d": 6.2
-    },
-    {
       "id": "R411",
       "building": "4F",
       "floor": 1,
-      "roomNo": "OSSC-1",
-      "name": "ศูนย์บริการผลิตภัณฑ์สุขภาพเบ็ดเสร็จ (OSSC สสจ.มห)",
-      "head": "กลุ่มงานคุ้มครองผู้บริโภคและเภสัชสาธารณสุข",
+      "roomNo": "1A (OSSC)",
+      "name": "ห้องประชาสัมพันธ์ & ศูนย์บริการ OSSC (ชั้น 1)",
+      "head": "งานประชาสัมพันธ์ / OSSC สสจ.มห",
       "phone": "ต่อ 201",
       "type": "service",
-      "desc": "One Stop Service Center ขออนุญาตผลิตภัณฑ์สุขภาพ อย. ร้านยา คลินิก สถานประกอบการเพื่อสุขภาพ (มีประตูทางเข้าด้านหลังพร้อมกันสาดขาว)",
-      "nameEn": "One Stop Service Center (Health Products, OSSC)",
+      "desc": "จุดประชาสัมพันธ์และศูนย์บริการผลิตภัณฑ์สุขภาพเบ็ดเสร็จ (OSSC) ชั้น 1 ตึก 4 ชั้น (1A)",
+      "nameEn": "Information Counter & OSSC One Stop Service",
       "descEn": "",
-      "lx": 9.2,
-      "lz": -1.2,
+      "lx": -6.2,
+      "lz": 3.6,
       "w": 5.8,
-      "d": 6.2
+      "d": 5.5
+    },
+    {
+      "id": "R412",
+      "building": "4F",
+      "floor": 1,
+      "roomNo": "1B",
+      "name": "บริเวณที่จอดรถ (ชั้น 1)",
+      "head": "จุดจอดรถราชการ สสจ.มุกดาหาร",
+      "phone": "",
+      "type": "service",
+      "desc": "พื้นที่จอดรถตู้ราชการและรถยนต์ชั้น 1 ใต้ถุนตึก 4 ชั้น (1B)",
+      "nameEn": "Ground Floor Parking Area (1B)",
+      "descEn": "",
+      "lx": 8.1,
+      "lz": 0.5,
+      "w": 12,
+      "d": 9.8
+    },
+    {
+      "id": "R413",
+      "building": "4F",
+      "floor": 1,
+      "roomNo": "1C",
+      "name": "ห้องเครื่องไฟฟ้า",
+      "head": "งานซ่อมบำรุงอาคารสถานที่",
+      "phone": "",
+      "type": "admin",
+      "desc": "ห้องระบบไฟฟ้าหลัก ตึก 4 ชั้น ชั้น 1 (1C)",
+      "nameEn": "Electrical Control Room (1C)",
+      "descEn": "",
+      "lx": -12.3,
+      "lz": -3.9,
+      "w": 2.8,
+      "d": 3.2
+    },
+    {
+      "id": "R414",
+      "building": "4F",
+      "floor": 1,
+      "roomNo": "1D",
+      "name": "ห้องเก็บของ ชั้น 1",
+      "head": "งานพัสดุและอาคารสถานที่",
+      "phone": "",
+      "type": "admin",
+      "desc": "ห้องจัดเก็บวัสดุอุปกรณ์ ชั้น 1 ตึก 4 ชั้น (1D)",
+      "nameEn": "Ground Storage Room (1D)",
+      "descEn": "",
+      "lx": -15.3,
+      "lz": -3.9,
+      "w": 2.9,
+      "d": 3.2
+    },
+    {
+      "id": "R415",
+      "building": "4F",
+      "floor": 1,
+      "roomNo": "1E",
+      "name": "ห้องปั๊มน้ำ",
+      "head": "งานซ่อมบำรุงอาคารสถานที่",
+      "phone": "",
+      "type": "admin",
+      "desc": "ห้องระบบปั๊มน้ำและระบบน้ำดับเพลิง ตึก 4 ชั้น ชั้น 1 (1E)",
+      "nameEn": "Water Pump Room (1E)",
+      "descEn": "",
+      "lx": -16.2,
+      "lz": 1.5,
+      "w": 2.6,
+      "d": 2.7
     },
     {
       "id": "R421",
       "building": "4F",
       "floor": 2,
-      "roomNo": "421",
-      "name": "กลุ่มงานส่งเสริมสุขภาพ (แม่และเด็ก/ผู้สูงอายุ)",
-      "head": "หัวหน้ากลุ่มงานส่งเสริมสุขภาพ",
-      "phone": "ต่อ 221",
-      "type": "academic",
-      "desc": "งานอนามัยแม่และเด็ก วัยเรียน วัยทำงาน และคลินิกผู้สูงอายุ (ติดโถงทางเชื่อมชั้น 2)",
-      "nameEn": "Health Promotion (Maternal-Child / Elderly)",
+      "roomNo": "2A",
+      "name": "กลุ่มงานประกันสุขภาพ",
+      "head": "หัวหน้ากลุ่มงานประกันสุขภาพ",
+      "phone": "ต่อ 202",
+      "type": "service",
+      "desc": "งานสิทธิหลักประกันสุขภาพแห่งชาติ (บัตรทอง 30 บาท) และกองทุนสุขภาพ (ตึก 4 ชั้น ชั้น 2 ห้อง 2A)",
+      "nameEn": "Health Insurance",
       "descEn": "",
-      "lx": -7.5,
-      "lz": 0,
-      "w": 7.2,
-      "d": 7.2
+      "lx": -6.1,
+      "lz": -3.1,
+      "w": 4,
+      "d": 5.1
     },
     {
       "id": "R422",
       "building": "4F",
       "floor": 2,
-      "roomNo": "422",
-      "name": "กลุ่มงานควบคุมโรคติดต่อ & ระบาดวิทยา",
-      "head": "หัวหน้ากลุ่มงานควบคุมโรคติดต่อ",
-      "phone": "ต่อ 222",
+      "roomNo": "2B",
+      "name": "กลุ่มงานควบคุมโรคไม่ติดต่อ ยาเสพติดและสุขภาพจิต",
+      "head": "หัวหน้ากลุ่มงาน NCDs",
+      "phone": "ต่อ 203",
       "type": "academic",
-      "desc": "เฝ้าระวังป้องกันและควบคุมโรคติดต่อ โรคอุบัติใหม่ และงานระบาดวิทยา",
-      "nameEn": "Communicable Disease Control & Epidemiology",
+      "desc": "งานป้องกันควบคุมโรคไม่ติดต่อ เบาหวาน ความดันโลหิตสูง สุขภาพจิต และยาเสพติด (ตึก 4 ชั้น ชั้น 2 ห้อง 2B)",
+      "nameEn": "NCDs, Mental Health & Substance Abuse",
       "descEn": "",
-      "lx": 0.1,
-      "lz": -0.9,
-      "w": 7.2,
-      "d": 7.2
+      "lx": -1.8,
+      "lz": -3.1,
+      "w": 4.1,
+      "d": 5.1
     },
     {
       "id": "R423",
       "building": "4F",
       "floor": 2,
-      "roomNo": "423",
-      "name": "กลุ่มงานควบคุมโรคไม่ติดต่อ สุขภาพจิตและยาเสพติด (NCDs)",
-      "head": "หัวหน้ากลุ่มงาน NCDs",
-      "phone": "ต่อ 223",
-      "type": "academic",
-      "desc": "งานป้องกันควบคุมโรคเบาหวาน ความดันโลหิตสูง สุขภาพจิต และบำบัดยาเสพติด",
-      "nameEn": "NCDs, Mental Health & Substance Abuse",
+      "roomNo": "2C",
+      "name": "กลุ่มงานพัฒนายุทธศาสตร์สาธารณสุข",
+      "head": "หัวหน้ากลุ่มงานพัฒนายุทธศาสตร์ฯ",
+      "phone": "ต่อ 204",
+      "type": "admin",
+      "desc": "งานแผนงานยุทธศาสตร์สาธารณสุขจังหวัด และติดตามประเมินผล (ตึก 4 ชั้น ชั้น 2 ห้อง 2C)",
+      "nameEn": "Strategy Development",
       "descEn": "",
-      "lx": 8.2,
-      "lz": 0,
-      "w": 6.8,
-      "d": 7.2
+      "lx": 2.8,
+      "lz": -3.1,
+      "w": 4.5,
+      "d": 5.1
+    },
+    {
+      "id": "R424",
+      "building": "4F",
+      "floor": 2,
+      "roomNo": "2D",
+      "name": "กลุ่มงานคุ้มครองผู้บริโภคและเภสัชสาธารณสุข (OSSC)",
+      "head": "หัวหน้ากลุ่มงานคุ้มครองผู้บริโภคฯ",
+      "phone": "ต่อ 205",
+      "type": "service",
+      "desc": "ขออนุญาตผลิตภัณฑ์สุขภาพ อย. ต่อใบอนุญาตร้านยา คลินิก และสถานประกอบการเพื่อสุขภาพ (ตึก 4 ชั้น ชั้น 2 ห้อง 2D)",
+      "nameEn": "Consumer Protection & Pharmacy (OSSC)",
+      "descEn": "",
+      "lx": 10,
+      "lz": -3.1,
+      "w": 8.5,
+      "d": 5.1
+    },
+    {
+      "id": "R425",
+      "building": "4F",
+      "floor": 2,
+      "roomNo": "2E",
+      "name": "ห้องประชุม 6 ภูสระดอกบัว",
+      "head": "ห้องประชุมชั้น 2",
+      "phone": "ต่อ 206",
+      "type": "meeting",
+      "desc": "ห้องประชุมย่อย ภูสระดอกบัว ตึก 4 ชั้น ชั้น 2 (2E)",
+      "nameEn": "Meeting Room 6 Phu Sa Dok Bua (2E)",
+      "descEn": "",
+      "lx": 15.8,
+      "lz": 2,
+      "w": 4.2,
+      "d": 6.5
+    },
+    {
+      "id": "R426",
+      "building": "4F",
+      "floor": 2,
+      "roomNo": "2F",
+      "name": "ศูนย์คอมพิวเตอร์",
+      "head": "งานเทคโนโลยีสารสนเทศ",
+      "phone": "ต่อ 208",
+      "type": "digital",
+      "desc": "ศูนย์คอมพิวเตอร์และเครือข่ายสารสนเทศ สสจ.มุกดาหาร (ตึก 4 ชั้น ชั้น 2 ห้อง 2F)",
+      "nameEn": "Computer Center (2F)",
+      "descEn": "",
+      "lx": 11.2,
+      "lz": 3.6,
+      "w": 4.4,
+      "d": 4.5
+    },
+    {
+      "id": "R427",
+      "building": "4F",
+      "floor": 2,
+      "roomNo": "2G",
+      "name": "กลุ่มงานสุขภาพดิจิทัล",
+      "head": "หัวหน้ากลุ่มงานสุขภาพดิจิทัล",
+      "phone": "ต่อ 207",
+      "type": "digital",
+      "desc": "งานระบบสารสนเทศและข้อมูลสุขภาพ (HDC) ให้คำปรึกษาด้านเทคโนโลยีสารสนเทศแก่หน่วยบริการ (ตึก 4 ชั้น ชั้น 2 ห้อง 2G)",
+      "nameEn": "Digital Health",
+      "descEn": "",
+      "lx": 6.4,
+      "lz": 3.6,
+      "w": 4.4,
+      "d": 4.5
+    },
+    {
+      "id": "R428",
+      "building": "4F",
+      "floor": 2,
+      "roomNo": "2H",
+      "name": "ศูนย์ประสานงานระบบสุขภาพชายแดนและพัฒนาเศรษฐกิจพิเศษ",
+      "head": "ศูนย์สุขภาพชายแดน",
+      "phone": "ต่อ 209",
+      "type": "academic",
+      "desc": "งานประสานงานระบบสุขภาพชายแดนและเขตพัฒนาเศรษฐกิจพิเศษ (ตึก 4 ชั้น ชั้น 2 ห้อง 2H)",
+      "nameEn": "Border Health & SEZ Coordination Center (2H)",
+      "descEn": "",
+      "lx": 1.8,
+      "lz": 3.6,
+      "w": 4.4,
+      "d": 4.5
+    },
+    {
+      "id": "R429",
+      "building": "4F",
+      "floor": 2,
+      "roomNo": "2I",
+      "name": "กลุ่มงานทันตสาธารณสุข",
+      "head": "หัวหน้ากลุ่มงานทันตสาธารณสุข",
+      "phone": "ต่อ 210",
+      "type": "service",
+      "desc": "งานส่งเสริมป้องกันและบริการทันตสาธารณสุข (ตึก 4 ชั้น ชั้น 2 ห้อง 2I)",
+      "nameEn": "Dental Public Health (2I)",
+      "descEn": "",
+      "lx": -4.5,
+      "lz": 3.6,
+      "w": 5.5,
+      "d": 4.5
     },
     {
       "id": "R431",
       "building": "4F",
       "floor": 3,
-      "roomNo": "431",
-      "name": "ห้องทำงานนายแพทย์สาธารณสุขจังหวัดมุกดาหาร",
-      "head": "นพ.ณรงค์ จันทร์แก้ว (นพ.สสจ.มุกดาหาร)",
+      "roomNo": "3A",
+      "name": "กลุ่มงานส่งเสริมสุขภาพ",
+      "head": "หัวหน้ากลุ่มงานส่งเสริมสุขภาพ",
       "phone": "ต่อ 301",
-      "type": "executive",
-      "desc": "ห้องปฏิบัติราชการ นายแพทย์สาธารณสุขจังหวัดมุกดาหาร",
-      "nameEn": "Office of the Provincial Chief Medical Officer",
+      "type": "academic",
+      "desc": "งานอนามัยแม่และเด็ก วัยเรียน วัยทำงาน และคลินิกผู้สูงอายุ (ตึก 4 ชั้น ชั้น 3 ห้อง 3A)",
+      "nameEn": "Health Promotion (Maternal-Child / Elderly)",
       "descEn": "",
-      "lx": -8,
-      "lz": 0,
-      "w": 6.5,
-      "d": 7.2
+      "lx": -6.1,
+      "lz": -3.1,
+      "w": 4,
+      "d": 5.1
     },
     {
       "id": "R432",
       "building": "4F",
       "floor": 3,
-      "roomNo": "432",
-      "name": "สำนักงานเลขานุการผู้บริหาร & ห้องรอง นพ.สสจ.",
-      "head": "หัวหน้าสำนักงานเลขานุการ",
+      "roomNo": "3B",
+      "name": "กลุ่มงานอนามัยสิ่งแวดล้อมและอาชีวอนามัย",
+      "head": "หัวหน้ากลุ่มงานอนามัยสิ่งแวดล้อมฯ",
       "phone": "ต่อ 302",
-      "type": "executive",
-      "desc": "หน้าห้องผู้บริหาร ประสานงานวาระผู้บริหาร และห้องทำงานรองนายแพทย์สาธารณสุขจังหวัด",
-      "nameEn": "Executive Secretariat & Deputy Chief Medical Officers",
+      "type": "academic",
+      "desc": "งานสุขาภิบาลอาหารและน้ำ ขยะติดเชื้อ และอาชีวอนามัย (ตึก 4 ชั้น ชั้น 3 ห้อง 3B)",
+      "nameEn": "Environmental & Occupational Health",
       "descEn": "",
-      "lx": -1,
-      "lz": 0,
-      "w": 6.2,
-      "d": 7.2
+      "lx": -1.8,
+      "lz": -3.1,
+      "w": 4.1,
+      "d": 5.1
     },
     {
       "id": "R433",
       "building": "4F",
       "floor": 3,
-      "roomNo": "433",
-      "name": "กลุ่มงานพัฒนายุทธศาสตร์ & ทรัพยากรบุคคล (HR)",
-      "head": "หัวหน้ากลุ่มงานพัฒนายุทธศาสตร์ฯ",
+      "roomNo": "3C",
+      "name": "กลุ่มงานบริหารทรัพยากรบุคคล",
+      "head": "หัวหน้ากลุ่มงานบริหารทรัพยากรบุคคล",
       "phone": "ต่อ 303",
       "type": "admin",
-      "desc": "งานแผนงานยุทธศาสตร์สาธารณสุขจังหวัด และการบริหารงานบุคคล (HR)",
-      "nameEn": "Strategy Development & Human Resources",
+      "desc": "งานสรรหา บรรจุแต่งตั้ง ทะเบียนประวัติ และพัฒนาบุคลากร HR (ตึก 4 ชั้น ชั้น 3 ห้อง 3C)",
+      "nameEn": "Human Resources Management (3C)",
       "descEn": "",
-      "lx": 5.5,
-      "lz": 0,
-      "w": 5.5,
-      "d": 7.2
+      "lx": 2.8,
+      "lz": -3.1,
+      "w": 4.5,
+      "d": 5.1
     },
     {
       "id": "R434",
       "building": "4F",
       "floor": 3,
-      "roomNo": "434",
-      "name": "กลุ่มงานพัฒนาคุณภาพและรูปแบบบริการ (พรส.)",
-      "head": "หัวหน้ากลุ่มงาน พรส.",
+      "roomNo": "3D",
+      "name": "กลุ่มงานควบคุมโรคติดต่อ (ห้อง 1)",
+      "head": "หัวหน้ากลุ่มงานควบคุมโรคติดต่อ",
       "phone": "ต่อ 304",
       "type": "academic",
-      "desc": "งานพัฒนาคุณภาพบริการ รพ.สต. และมาตรฐานระบบบริการสุขภาพ",
-      "nameEn": "Service Quality Development",
+      "desc": "เฝ้าระวังป้องกันและควบคุมโรคติดต่อ โรคอุบัติใหม่ และงานระบาดวิทยา (ตึก 4 ชั้น ชั้น 3 ห้อง 3D)",
+      "nameEn": "Communicable Disease Control (Room 1)",
+      "descEn": "",
+      "lx": 10,
+      "lz": -3.1,
+      "w": 5,
+      "d": 5.1
+    },
+    {
+      "id": "R435",
+      "building": "4F",
+      "floor": 3,
+      "roomNo": "3E",
+      "name": "กลุ่มงานควบคุมโรคติดต่อ (ห้อง 2)",
+      "head": "งานควบคุมโรคติดต่อ",
+      "phone": "ต่อ 305",
+      "type": "academic",
+      "desc": "ส่วนปฏิบัติการควบคุมโรคติดต่อและสอบสวนโรค (ตึก 4 ชั้น ชั้น 3 ห้อง 3E)",
+      "nameEn": "Communicable Disease Control (Room 2)",
+      "descEn": "",
+      "lx": 15.8,
+      "lz": -2.5,
+      "w": 4,
+      "d": 4.5
+    },
+    {
+      "id": "R436",
+      "building": "4F",
+      "floor": 3,
+      "roomNo": "3F",
+      "name": "กลุ่มงานสุขศึกษาประชาสัมพันธ์ และ To Be Number One",
+      "head": "หัวหน้ากลุ่มงานสุขศึกษาประชาสัมพันธ์",
+      "phone": "ต่อ 306",
+      "type": "academic",
+      "desc": "สื่อสารประชาสัมพันธ์ข้อมูลข่าวสารสุขภาพ มวลชนสัมพันธ์ และโครงการ TO BE NUMBER ONE (ตึก 4 ชั้น ชั้น 3 ห้อง 3F)",
+      "nameEn": "Health Education, PR & TO BE NUMBER ONE",
+      "descEn": "",
+      "lx": 15.8,
+      "lz": 3.2,
+      "w": 4,
+      "d": 4.5
+    },
+    {
+      "id": "R437",
+      "building": "4F",
+      "floor": 3,
+      "roomNo": "3G",
+      "name": "ศูนย์ไกล่เกลี่ยข้อพิพาท",
+      "head": "ศูนย์ไกล่เกลี่ยข้อพิพาท สสจ.มห",
+      "phone": "ต่อ 307",
+      "type": "service",
+      "desc": "ศูนย์รับเรื่องร้องเรียนและไกล่เกลี่ยข้อพิพาทด้านบริการสาธารณสุข (ตึก 4 ชั้น ชั้น 3 ห้อง 3G)",
+      "nameEn": "Mediation Center (3G)",
       "descEn": "",
       "lx": 10.5,
-      "lz": 0,
-      "w": 3.8,
-      "d": 7.2
+      "lz": 3.6,
+      "w": 4.5,
+      "d": 4.5
+    },
+    {
+      "id": "R438",
+      "building": "4F",
+      "floor": 3,
+      "roomNo": "3H",
+      "name": "กลุ่มงานพัฒนาคุณภาพและรูปแบบบริการ",
+      "head": "หัวหน้ากลุ่มงานพัฒนาคุณภาพฯ",
+      "phone": "ต่อ 308",
+      "type": "academic",
+      "desc": "งานพัฒนาคุณภาพบริการ รพ.สต. และมาตรฐานระบบบริการสุขภาพ (ตึก 4 ชั้น ชั้น 3 ห้อง 3H)",
+      "nameEn": "Service Quality Development",
+      "descEn": "",
+      "lx": 4.5,
+      "lz": 3.6,
+      "w": 5.5,
+      "d": 4.5
+    },
+    {
+      "id": "R439",
+      "building": "4F",
+      "floor": 3,
+      "roomNo": "3I",
+      "name": "กลุ่มกฎหมาย",
+      "head": "นิติกรชำนาญการ",
+      "phone": "ต่อ 309",
+      "type": "admin",
+      "desc": "งานกฎหมายสาธารณสุข คำสั่งทางปกครอง และนิติกรรมสัญญา (ตึก 4 ชั้น ชั้น 3 ห้อง 3I)",
+      "nameEn": "Legal Affairs",
+      "descEn": "",
+      "lx": -3.5,
+      "lz": 3.6,
+      "w": 6,
+      "d": 4.5
     },
     {
       "id": "R441",
       "building": "4F",
       "floor": 4,
-      "roomNo": "441",
-      "name": "กลุ่มงานสุขภาพดิจิทัล",
-      "head": "หัวหน้ากลุ่มงานสุขภาพดิจิทัล",
-      "phone": "ต่อ 401",
-      "type": "digital",
-      "desc": "งานระบบสารสนเทศและข้อมูลสุขภาพ (HDC) ให้คำปรึกษาด้านเทคโนโลยีสารสนเทศแก่หน่วยบริการ",
-      "nameEn": "Digital Health",
+      "roomNo": "441 (4B)",
+      "name": "ศูนย์ปฏิบัติการภาวะฉุกเฉิน (EOC)",
+      "head": "ศูนย์ EOC สสจ.มุกดาหาร",
+      "phone": "ต่อ 402",
+      "type": "service",
+      "desc": "ศูนย์บัญชาการและติดตามสถานการณ์ภาวะฉุกเฉินทางสาธารณสุข (ตึก 4 ชั้น ชั้น 4 ห้อง 4B)",
+      "nameEn": "Emergency Operations Center (EOC)",
       "descEn": "",
-      "lx": -8.6,
-      "lz": -3.1,
-      "w": 7.4,
-      "d": 3.1
+      "lx": 14.5,
+      "lz": 0.5,
+      "w": 4.5,
+      "d": 8.5
     },
     {
       "id": "R442",
       "building": "4F",
       "floor": 4,
-      "roomNo": "442",
-      "name": "กลุ่มงานอนามัยสิ่งแวดล้อมและอาชีวอนามัย",
-      "head": "หัวหน้ากลุ่มงานอนามัยสิ่งแวดล้อมฯ",
-      "phone": "ต่อ 402",
-      "type": "academic",
-      "desc": "งานสุขาภิบาลอาหารและน้ำ ขยะติดเชื้อ และอาชีวอนามัย",
-      "nameEn": "Environmental & Occupational Health",
+      "roomNo": "442 (4E)",
+      "name": "ห้องคอนโทรล",
+      "head": "งานโสตทัศนูปกรณ์",
+      "phone": "ต่อ 403",
+      "type": "digital",
+      "desc": "ห้องควบคุมระบบเสียง ภาพ และ Video Conference ห้องประชุมวังเทียนเมฆ (ตึก 4 ชั้น ชั้น 4 ห้อง 4E)",
+      "nameEn": "AV Control Room (4E)",
       "descEn": "",
-      "lx": -7.7,
-      "lz": 3,
-      "w": 9.3,
-      "d": 3.3
+      "lx": -9.5,
+      "lz": 0.5,
+      "w": 3.2,
+      "d": 2.5
     },
     {
       "id": "R443",
       "building": "4F",
       "floor": 4,
-      "roomNo": "443",
-      "name": "ห้องประชุมใหญ่ ชั้น 4 (ห้องประชุมพญามุกดาหาร)",
+      "roomNo": "4A",
+      "name": "ห้องประชุมวังเทียนเมฆ",
       "head": "ความจุ 150 ที่นั่ง",
-      "phone": "ต่อ 403",
+      "phone": "ต่อ 401",
       "type": "meeting",
-      "desc": "ห้องประชุมใหญ่ประจำสำนักงานสาธารณสุขจังหวัดมุกดาหาร พร้อมระบบ Video Conference",
-      "nameEn": "Main Meeting Room, 4th floor",
+      "desc": "ห้องประชุมใหญ่ประจำสำนักงานสาธารณสุขจังหวัดมุกดาหาร พร้อมระบบ Video Conference (ตึก 4 ชั้น ชั้น 4 ห้อง 4A)",
+      "nameEn": "Wang Thian Mek Meeting Hall",
       "descEn": "",
-      "lx": 8.6,
-      "lz": 0,
-      "w": 8.1,
-      "d": 9.8
+      "lx": 3.5,
+      "lz": -1.5,
+      "w": 12,
+      "d": 6.5
+    },
+    {
+      "id": "R444",
+      "building": "4F",
+      "floor": 4,
+      "roomNo": "4C",
+      "name": "ห้องเก็บของ ชั้น 4",
+      "head": "งานดูแลห้องประชุม",
+      "phone": "",
+      "type": "admin",
+      "desc": "ห้องจัดเก็บอุปกรณ์ห้องประชุม ชั้น 4 ตึก 4 ชั้น (4C)",
+      "nameEn": "4th Floor Storage Room (4C)",
+      "descEn": "",
+      "lx": -9.5,
+      "lz": -4.5,
+      "w": 3.2,
+      "d": 2.5
+    },
+    {
+      "id": "R445",
+      "building": "4F",
+      "floor": 4,
+      "roomNo": "4D",
+      "name": "ห้องครัว",
+      "head": "งานบริการห้องประชุม",
+      "phone": "",
+      "type": "service",
+      "desc": "ห้องจัดเตรียมอาหารว่างและเครื่องดื่มสำหรับการประชุม (ตึก 4 ชั้น ชั้น 4 ห้อง 4D)",
+      "nameEn": "Pantry & Kitchen (4D)",
+      "descEn": "",
+      "lx": -9.5,
+      "lz": -2,
+      "w": 3.2,
+      "d": 2.5
+    },
+    {
+      "id": "R446",
+      "building": "4F",
+      "floor": 4,
+      "roomNo": "4F",
+      "name": "ห้องวิทยากร",
+      "head": "งานบริการห้องประชุม",
+      "phone": "ต่อ 404",
+      "type": "meeting",
+      "desc": "ห้องรับรองวิทยากรและผู้บริหารก่อนเข้าประชุม (ตึก 4 ชั้น ชั้น 4 ห้อง 4F)",
+      "nameEn": "Speaker Lounge (4F)",
+      "descEn": "",
+      "lx": -9.5,
+      "lz": 3,
+      "w": 3.2,
+      "d": 2.5
     },
     {
       "id": "RTTM1",
@@ -360,27 +666,35 @@
       "head": "กลุ่มงานการแพทย์แผนไทยและการแพทย์ทางเลือก",
       "phone": "ต่อ 501",
       "type": "service",
-      "desc": "บริการตรวจรักษา นวดเพื่อสุขภาพ ประคบสมุนไพร อบไอน้ำสมุนไพร และจ่ายยาสมุนไพร (ติดทางออกด้านหลัง ถนนชาภูบาล)",
+      "desc": "บริการตรวจรักษา นวดเพื่อสุขภาพ ประคบสมุนไพร อบไอน้ำสมุนไพร และจ่ายยาสมุนไพร",
       "nameEn": "Thai Traditional Medicine Clinic",
       "descEn": "",
-      "lx": 0,
-      "lz": 0,
+      "lx": -0.1,
+      "lz": -0.1,
       "w": 9.2,
       "d": 5
     }
   ],
   "services": [
     {
+      "keyword": "กฎหมายสาธารณสุข / นิติการ",
+      "roomId": "R439"
+    },
+    {
       "keyword": "ขยะติดเชื้อ / สุขาภิบาลอาหาร",
-      "roomId": "R442"
+      "roomId": "R432"
     },
     {
       "keyword": "ขออนุญาตผลิตภัณฑ์สุขภาพ / อย.",
       "roomId": "R411"
     },
     {
+      "keyword": "ขออนุญาตผลิตภัณฑ์สุขภาพ / อย. / ร้านยา",
+      "roomId": "R424"
+    },
+    {
       "keyword": "ขออนุญาตเปิดคลินิก",
-      "roomId": "R411"
+      "roomId": "R424"
     },
     {
       "keyword": "จัดซื้อจัดจ้าง / พัสดุ",
@@ -392,7 +706,7 @@
     },
     {
       "keyword": "ทำฟัน / ทันตสาธารณสุข",
-      "roomId": "R412"
+      "roomId": "R429"
     },
     {
       "keyword": "นวดแผนไทย / สมุนไพร",
@@ -400,23 +714,39 @@
     },
     {
       "keyword": "บัตรทอง / สิทธิ 30 บาท",
-      "roomId": "R412"
+      "roomId": "R421"
     },
     {
-      "keyword": "ประชุม / ห้องประชุมใหญ่",
+      "keyword": "ประชุม / ห้องประชุมใหญ่ / วังเทียนเมฆ",
       "roomId": "R443"
     },
     {
       "keyword": "พบนายแพทย์สาธารณสุขจังหวัด",
-      "roomId": "R432"
+      "roomId": "R221"
+    },
+    {
+      "keyword": "พัฒนาคุณภาพบริการ / รพ.สต.",
+      "roomId": "R438"
+    },
+    {
+      "keyword": "ภาวะฉุกเฉิน / EOC",
+      "roomId": "R441"
+    },
+    {
+      "keyword": "ยุทธศาสตร์ / แผนงานสาธารณสุข",
+      "roomId": "R423"
     },
     {
       "keyword": "ร้องเรียนผลิตภัณฑ์ / โฆษณา",
-      "roomId": "R411"
+      "roomId": "R424"
     },
     {
       "keyword": "วัคซีน / โรคระบาด",
-      "roomId": "R422"
+      "roomId": "R434"
+    },
+    {
+      "keyword": "ศูนย์คอมพิวเตอร์ / เครือข่าย",
+      "roomId": "R426"
     },
     {
       "keyword": "ส่งหนังสือราชการ",
@@ -424,7 +754,7 @@
     },
     {
       "keyword": "สถานประกอบการเพื่อสุขภาพ / สปา / นวด",
-      "roomId": "R411"
+      "roomId": "R424"
     },
     {
       "keyword": "สมัครงาน / บุคลากร HR",
@@ -435,8 +765,28 @@
       "roomId": "R211"
     },
     {
+      "keyword": "สุขภาพชายแดน / เศรษฐกิจพิเศษ",
+      "roomId": "R428"
+    },
+    {
+      "keyword": "สุขภาพดิจิทัล / HDC / สารสนเทศ",
+      "roomId": "R427"
+    },
+    {
+      "keyword": "สุขศึกษา / ประชาสัมพันธ์ / To Be Number One",
+      "roomId": "R436"
+    },
+    {
+      "keyword": "ห้องประชุม 6 / ภูสระดอกบัว",
+      "roomId": "R425"
+    },
+    {
+      "keyword": "ห้องผู้บริหาร / เลขานุการ",
+      "roomId": "R222"
+    },
+    {
       "keyword": "เบาหวาน ความดัน / สุขภาพจิต / ยาเสพติด",
-      "roomId": "R423"
+      "roomId": "R422"
     },
     {
       "keyword": "เบิกจ่าย / การเงิน",
@@ -444,7 +794,11 @@
     },
     {
       "keyword": "แม่และเด็ก / ผู้สูงอายุ",
-      "roomId": "R421"
+      "roomId": "R431"
+    },
+    {
+      "keyword": "ไกล่เกลี่ยข้อพิพาท",
+      "roomId": "R437"
     }
   ],
   "nav": {
@@ -582,6 +936,17 @@
         "labelEn": ""
       },
       {
+        "id": "b4_f1_lift",
+        "buildingId": "4F",
+        "floor": 1,
+        "x": 7.5,
+        "y": 0.6,
+        "z": -3.6,
+        "kind": "elevator",
+        "label": "ลิฟต์ตึกหลัง ชั้น 1",
+        "labelEn": "rear building elevator (Floor 1)"
+      },
+      {
         "id": "b4_f1_s",
         "buildingId": "4F",
         "floor": 1,
@@ -624,6 +989,17 @@
         "kind": "corridor",
         "label": "ตึกหลัง ชั้น 2 ฝั่งตะวันออก",
         "labelEn": ""
+      },
+      {
+        "id": "b4_f2_lift",
+        "buildingId": "4F",
+        "floor": 2,
+        "x": 7.5,
+        "y": 4.2,
+        "z": -3.6,
+        "kind": "elevator",
+        "label": "ลิฟต์ตึกหลัง ชั้น 2",
+        "labelEn": "rear building elevator (Floor 2)"
       },
       {
         "id": "b4_f2_s",
@@ -670,6 +1046,17 @@
         "labelEn": ""
       },
       {
+        "id": "b4_f3_lift",
+        "buildingId": "4F",
+        "floor": 3,
+        "x": 7.5,
+        "y": 7.8,
+        "z": -3.6,
+        "kind": "elevator",
+        "label": "ลิฟต์ตึกหลัง ชั้น 3",
+        "labelEn": "rear building elevator (Floor 3)"
+      },
+      {
         "id": "b4_f3_s",
         "buildingId": "4F",
         "floor": 3,
@@ -714,50 +1101,6 @@
         "labelEn": ""
       },
       {
-        "id": "b4_f4_s",
-        "buildingId": "4F",
-        "floor": 4,
-        "x": -14.5,
-        "y": 11.4,
-        "z": -3.6,
-        "kind": "stair",
-        "label": "บันไดตึกหลัง ชั้น 4",
-        "labelEn": ""
-      },
-      {
-        "id": "b4_f1_lift",
-        "buildingId": "4F",
-        "floor": 1,
-        "x": 7.5,
-        "y": 0.6,
-        "z": -3.6,
-        "kind": "elevator",
-        "label": "ลิฟต์ตึกหลัง ชั้น 1",
-        "labelEn": "rear building elevator (Floor 1)"
-      },
-      {
-        "id": "b4_f2_lift",
-        "buildingId": "4F",
-        "floor": 2,
-        "x": 7.5,
-        "y": 4.2,
-        "z": -3.6,
-        "kind": "elevator",
-        "label": "ลิฟต์ตึกหลัง ชั้น 2",
-        "labelEn": "rear building elevator (Floor 2)"
-      },
-      {
-        "id": "b4_f3_lift",
-        "buildingId": "4F",
-        "floor": 3,
-        "x": 7.5,
-        "y": 7.8,
-        "z": -3.6,
-        "kind": "elevator",
-        "label": "ลิฟต์ตึกหลัง ชั้น 3",
-        "labelEn": "rear building elevator (Floor 3)"
-      },
-      {
         "id": "b4_f4_lift",
         "buildingId": "4F",
         "floor": 4,
@@ -767,6 +1110,17 @@
         "kind": "elevator",
         "label": "ลิฟต์ตึกหลัง ชั้น 4",
         "labelEn": "rear building elevator (Floor 4)"
+      },
+      {
+        "id": "b4_f4_s",
+        "buildingId": "4F",
+        "floor": 4,
+        "x": -14.5,
+        "y": 11.4,
+        "z": -3.6,
+        "kind": "stair",
+        "label": "บันไดตึกหลัง ชั้น 4",
+        "labelEn": ""
       },
       {
         "id": "b4_f4_w",
@@ -980,6 +1334,16 @@
         "accessible": true
       },
       {
+        "a": "b4_f1_e",
+        "b": "b4_f1_lift",
+        "accessible": true
+      },
+      {
+        "a": "b4_f1_lift",
+        "b": "b4_f2_lift",
+        "accessible": true
+      },
+      {
         "a": "b4_f1_s",
         "b": "b4_f1_w",
         "accessible": true
@@ -997,6 +1361,16 @@
       {
         "a": "b4_f2_c",
         "b": "b4_f2_e",
+        "accessible": true
+      },
+      {
+        "a": "b4_f2_e",
+        "b": "b4_f2_lift",
+        "accessible": true
+      },
+      {
+        "a": "b4_f2_lift",
+        "b": "b4_f3_lift",
         "accessible": true
       },
       {
@@ -1020,6 +1394,16 @@
         "accessible": true
       },
       {
+        "a": "b4_f3_e",
+        "b": "b4_f3_lift",
+        "accessible": true
+      },
+      {
+        "a": "b4_f3_lift",
+        "b": "b4_f4_lift",
+        "accessible": true
+      },
+      {
         "a": "b4_f3_s",
         "b": "b4_f3_w",
         "accessible": true
@@ -1040,37 +1424,7 @@
         "accessible": true
       },
       {
-        "a": "b4_f1_e",
-        "b": "b4_f1_lift",
-        "accessible": true
-      },
-      {
-        "a": "b4_f2_e",
-        "b": "b4_f2_lift",
-        "accessible": true
-      },
-      {
-        "a": "b4_f3_e",
-        "b": "b4_f3_lift",
-        "accessible": true
-      },
-      {
         "a": "b4_f4_e",
-        "b": "b4_f4_lift",
-        "accessible": true
-      },
-      {
-        "a": "b4_f1_lift",
-        "b": "b4_f2_lift",
-        "accessible": true
-      },
-      {
-        "a": "b4_f2_lift",
-        "b": "b4_f3_lift",
-        "accessible": true
-      },
-      {
-        "a": "b4_f3_lift",
         "b": "b4_f4_lift",
         "accessible": true
       },
@@ -1166,5 +1520,175 @@
       }
     ]
   },
-  "bookings": []
+  "bookings": [],
+  "photos": [
+    {
+      "photoKey": "spot_0",
+      "title": "จุดที่ 1: ตึก 4F เต็มตึก & ใต้ถุนจอดรถตู้",
+      "titleEn": "Spot 1: Building 4F facade",
+      "category": "spot",
+      "fileName": "20854.jpg",
+      "fileSize": 0,
+      "width": 0,
+      "height": 0,
+      "roomId": "R411",
+      "spotIndex": 0
+    },
+    {
+      "photoKey": "spot_1",
+      "title": "จุดที่ 2: ป้าย OSSC & ประตูรั้วสำนักงาน",
+      "titleEn": "Spot 2: OSSC Sign & Gate",
+      "category": "spot",
+      "fileName": "20863.jpg",
+      "fileSize": 0,
+      "width": 0,
+      "height": 0,
+      "roomId": "R411",
+      "spotIndex": 1
+    },
+    {
+      "photoKey": "spot_2",
+      "title": "จุดที่ 3: ซุ้ม OSSC & รั้วดื่มไม่ขับ",
+      "titleEn": "Spot 3: OSSC Canopy",
+      "category": "spot",
+      "fileName": "20855.jpg",
+      "fileSize": 0,
+      "width": 0,
+      "height": 0,
+      "roomId": "R411",
+      "spotIndex": 2
+    },
+    {
+      "photoKey": "spot_3",
+      "title": "จุดที่ 4: สะพานทางเชื่อมชั้น 2 & ป้ายเลี้ยว",
+      "titleEn": "Spot 4: Floor 2 Skybridge",
+      "category": "spot",
+      "fileName": "20847.jpg",
+      "fileSize": 0,
+      "width": 0,
+      "height": 0,
+      "roomId": "R222",
+      "spotIndex": 3
+    },
+    {
+      "photoKey": "spot_4",
+      "title": "จุดที่ 5: เสาเขียวตึก 4F & ทางเดินกลาง",
+      "titleEn": "Spot 5: 4F Green Columns",
+      "category": "spot",
+      "fileName": "20858.jpg",
+      "fileSize": 0,
+      "width": 0,
+      "height": 0,
+      "roomId": "R412",
+      "spotIndex": 4
+    },
+    {
+      "photoKey": "spot_5",
+      "title": "จุดที่ 6: ทางออกหลัง & ขวัญศิริฯ",
+      "titleEn": "Spot 6: Rear Exit Road",
+      "category": "spot",
+      "fileName": "20846.jpg",
+      "fileSize": 0,
+      "width": 0,
+      "height": 0,
+      "roomId": null,
+      "spotIndex": 5
+    },
+    {
+      "photoKey": "spot_6",
+      "title": "จุดที่ 7: หน้าต่าง 3 ช่อง & ประตูขาว",
+      "titleEn": "Spot 7: 4F Side Windows",
+      "category": "spot",
+      "fileName": "20261109_163722.jpg",
+      "fileSize": 0,
+      "width": 0,
+      "height": 0,
+      "roomId": "R412",
+      "spotIndex": 6
+    },
+    {
+      "photoKey": "spot_7",
+      "title": "จุดที่ 8: คลินิกบริการแพทย์แผนไทย",
+      "titleEn": "Spot 8: Thai Medicine Clinic",
+      "category": "spot",
+      "fileName": "20261109_163704.jpg",
+      "fileSize": 0,
+      "width": 0,
+      "height": 0,
+      "roomId": "RTTM1",
+      "spotIndex": 7
+    },
+    {
+      "photoKey": "spot_8",
+      "title": "จุดที่ 9: โฉมหน้าตึกหน้า 2 ชั้น & ซุ้มมุข",
+      "titleEn": "Spot 9: Front Building 2F Facade",
+      "category": "spot",
+      "fileName": "f122.jpg",
+      "fileSize": 0,
+      "width": 0,
+      "height": 0,
+      "roomId": "R211",
+      "spotIndex": 8
+    },
+    {
+      "photoKey": "spot_9",
+      "title": "จุดที่ 10: หอพระ & ลานจอดรถ",
+      "titleEn": "Spot 10: Shrine & Parking",
+      "category": "spot",
+      "fileName": "f12.jpg",
+      "fileSize": 0,
+      "width": 0,
+      "height": 0,
+      "roomId": null,
+      "spotIndex": 9
+    },
+    {
+      "photoKey": "spot_10",
+      "title": "จุดที่ 11: ปีกอาคาร & ม้านั่งสวน",
+      "titleEn": "Spot 11: West Wing & Garden Benches",
+      "category": "spot",
+      "fileName": "f1.jpg",
+      "fileSize": 0,
+      "width": 0,
+      "height": 0,
+      "roomId": "R213",
+      "spotIndex": 10
+    },
+    {
+      "photoKey": "satellite-4f",
+      "title": "ภาพถ่ายดาวเทียมบริเวณสำนักงาน",
+      "titleEn": "Satellite Campus Map",
+      "category": "satellite",
+      "fileName": "satellite-4f.jpg",
+      "fileSize": 0,
+      "width": 0,
+      "height": 0,
+      "roomId": null,
+      "spotIndex": null
+    },
+    {
+      "photoKey": "logo-moph",
+      "title": "ตรากระทรวงสาธารณสุข",
+      "titleEn": "Ministry of Public Health Logo",
+      "category": "system",
+      "fileName": "logo MOPH.png",
+      "fileSize": 0,
+      "width": 0,
+      "height": 0,
+      "roomId": null,
+      "spotIndex": null
+    },
+    {
+      "photoKey": "__custom__",
+      "title": "__custom__",
+      "titleEn": "",
+      "category": "room",
+      "fileName": "__custom__.png",
+      "fileSize": 264019,
+      "width": 1022,
+      "height": 264,
+      "roomId": "R443",
+      "spotIndex": null
+    }
+  ]
 }

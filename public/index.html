@@ -31,10 +31,8 @@
                 width: 20rem; /* 320px */
                 z-index: 30;
                 border-radius: 1.25rem; /* rounded-2xl */
-                background: rgba(15, 23, 42, 0.94);
-                backdrop-filter: blur(14px);
-                -webkit-backdrop-filter: blur(14px);
-                border: 1px solid rgba(255, 255, 255, 0.12);
+                background: rgba(15, 23, 42, 0.96);
+                border: 1px solid rgba(255, 255, 255, 0.14);
                 box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(16, 185, 129, 0.15);
                 overflow: hidden;
                 transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
@@ -212,7 +210,7 @@
     </style>
     <script src="vendor/three.min.js" defer></script>
     <script src="vendor/GLTFLoader.js" defer></script>
-    <script src="js/app.js?v=20261201c" defer></script>
+    <script src="js/app.js?v=20261201d" defer></script>
 </head>
 <body class="bg-slate-950 text-slate-100 h-screen flex flex-col overflow-hidden">
 
@@ -416,8 +414,8 @@
                             <h2 class="text-sm font-heading font-bold text-white truncate mt-0.5">นพ.ณรงค์ จันทร์แก้ว</h2>
                             <p class="text-[11px] text-emerald-300 truncate">นายแพทย์สาธารณสุขจังหวัดมุกดาหาร</p>
                             <div class="mt-1.5 flex items-center gap-1.5">
-                                <button onclick="focusRoom3D('R431')" class="text-[11px] font-heading font-medium bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded-lg shadow flex items-center gap-1 transition">
-                                    <i class="fa-solid fa-location-crosshairs"></i> ห้องผู้บริหาร (ตึก 4F ชั้น 3)
+                                <button onclick="focusRoom3D('R221')" class="text-[11px] font-heading font-medium bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded-lg shadow flex items-center gap-1 transition">
+                                    <i class="fa-solid fa-location-crosshairs"></i> ห้องผู้บริหาร (ตึก 2F ชั้น 2)
                                 </button>
                             </div>
                         </div>
@@ -426,7 +424,7 @@
 
                 <!-- Floating button to reopen left spots panel when collapsed -->
                 <button id="btn-expand-left-panel" type="button" onclick="toggleLeftPanel(true)"
-                        class="hidden btn-hidden bg-slate-900/95 hover:bg-slate-800 text-emerald-300 hover:text-white font-heading font-semibold text-xs px-3 py-2 rounded-xl shadow-2xl border border-emerald-500/40 cursor-pointer pointer-events-auto flex items-center gap-2 transition w-fit backdrop-blur-md"
+                        class="hidden btn-hidden bg-slate-900/95 hover:bg-slate-800 text-emerald-300 hover:text-white font-heading font-semibold text-xs px-3 py-2 rounded-xl shadow-2xl border border-emerald-500/40 cursor-pointer pointer-events-auto flex items-center gap-2 transition w-fit"
                         title="เปิดจุดเทียบภาพจริง & ทางเข้า-ออก">
                     <i class="fa-solid fa-camera-retro text-amber-400"></i>
                     <span>จุดเทียบภาพจริง 8 มุม</span>
