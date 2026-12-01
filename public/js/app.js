@@ -524,6 +524,162 @@ function loadBlenderCampusModels() {
     loadBuildingGlb('TTM', BLENDER_CAMPUS_LAYOUT['TTM'], loader);
     loadStaticStructureGlb('carport', BLENDER_CAMPUS_LAYOUT.carport, loader);
     loadStaticStructureGlb('shrine', BLENDER_CAMPUS_LAYOUT.shrine, loader);
+
+    // 3. Load Campus Environment Props (Flagpole, Signs, Vehicles, Streetlights, Trees, Shrubs)
+    loadBlenderCampusProps(loader);
+}
+
+const BLENDER_PROP_TEMPLATES = {
+    flagpole:    { url: 'assets/prop_flagpole.glb?v=20261201v2',     keepXZOrigin: true },
+    signEntry:   { url: 'assets/prop_sign_entry.glb?v=20261201v2' },
+    signExit:    { url: 'assets/prop_sign_exit.glb?v=20261201v2' },
+    signDir:     { url: 'assets/prop_sign_dir.glb?v=20261201v2' },
+    signParking: { url: 'assets/prop_sign_parking.glb?v=20261201v2' },
+    signPwd:     { url: 'assets/prop_sign_pwd.glb?v=20261201v2' },
+    van:         { url: 'assets/prop_van.glb?v=20261201v2' },
+    sedan:       { url: 'assets/prop_sedan.glb?v=20261201v2' },
+    moto:        { url: 'assets/prop_moto.glb?v=20261201v2' },
+    streetlight: { url: 'assets/prop_streetlight.glb?v=20261201v2',  keepZOrigin: true },
+    tree1:       { url: 'assets/prop_tree1.glb?v=20261201v2' },
+    tree2:       { url: 'assets/prop_tree2.glb?v=20261201v2' },
+    tree3:       { url: 'assets/prop_tree3.glb?v=20261201v2' },
+    tree4:       { url: 'assets/prop_tree4.glb?v=20261201v2' },
+    shrub1:      { url: 'assets/prop_shrub1.glb?v=20261201v2' },
+    shrub2:      { url: 'assets/prop_shrub2.glb?v=20261201v2' },
+    shrub3:      { url: 'assets/prop_shrub3.glb?v=20261201v2' },
+    shrub4:      { url: 'assets/prop_shrub4.glb?v=20261201v2' },
+    shrub5:      { url: 'assets/prop_shrub5.glb?v=20261201v2' }
+};
+
+const BLENDER_PROP_PLACEMENTS = [
+    // Flagpole on octagonal pedestal
+    { type: 'flagpole', pos: [0.0, 0.58, 0.0], rotY: 0 },
+
+    // Campus Signage (Gates, Directory Totem, Parking, PWD)
+    { type: 'signDir',     pos: [-13.3, 0.22, 5.6],   rotY: 0 },
+    { type: 'signEntry',   pos: [-27.8, 0.24, 10.3],  rotY: 0 },
+    { type: 'signExit',    pos: [23.8, 0.24, 10.3],   rotY: 0 },
+    { type: 'signEntry',   pos: [-22.0, 0.24, -57.2], rotY: Math.PI },
+    { type: 'signExit',    pos: [-33.5, 0.24, -57.2], rotY: Math.PI },
+    { type: 'signParking', pos: [-19.8, 0.20, 0.6],   rotY: 0 },
+    { type: 'signParking', pos: [24.2, 0.14, -4.2],   rotY: -Math.PI / 2 },
+    { type: 'signPwd',     pos: [-4.2, 0.20, 0.6],    rotY: 0 },
+
+    // Vehicles: MOPH Vans under 4F Ground Floor Parking & Front Bay
+    { type: 'van',   pos: [-33.2, 0.22, -42.5], rotY: Math.PI },
+    { type: 'van',   pos: [-29.2, 0.22, -42.5], rotY: Math.PI },
+    // Front Lawn Parking Stalls
+    { type: 'sedan', pos: [-16.3, 0.10, -2.0],  rotY: Math.PI },
+    { type: 'sedan', pos: [-12.0, 0.10, -2.0],  rotY: Math.PI },
+    { type: 'sedan', pos: [-7.7, 0.10, -2.0],   rotY: Math.PI },
+    // Left Wing Front Stalls
+    { type: 'sedan', pos: [-34.1, 0.10, 7.6],   rotY: 0 },
+    { type: 'sedan', pos: [-29.1, 0.10, 7.6],   rotY: 0 },
+    // East Carport Vehicles (Cars & Motorcycles)
+    { type: 'sedan', pos: [26.4, 0.14, -22.8],  rotY: -Math.PI / 2 },
+    { type: 'sedan', pos: [26.4, 0.14, -17.6],  rotY: -Math.PI / 2 },
+    { type: 'sedan', pos: [26.4, 0.14, -12.3],  rotY: -Math.PI / 2 },
+    { type: 'moto',  pos: [26.8, 0.14, -7.4],   rotY: -Math.PI / 2 },
+    { type: 'moto',  pos: [26.8, 0.14, -6.2],   rotY: -Math.PI / 2 },
+    { type: 'moto',  pos: [26.8, 0.14, -5.0],   rotY: -Math.PI / 2 },
+
+    // Streetlights along South road, East driveway, West walkway, and North alley
+    { type: 'streetlight', pos: [-35.0, 0.20, 11.6],  rotY: 0 },
+    { type: 'streetlight', pos: [-15.0, 0.20, 11.6],  rotY: 0 },
+    { type: 'streetlight', pos: [12.0, 0.20, 11.6],   rotY: 0 },
+    { type: 'streetlight', pos: [23.7, 0.14, -8.0],   rotY: -Math.PI / 2 },
+    { type: 'streetlight', pos: [23.7, 0.14, -24.0],  rotY: -Math.PI / 2 },
+    { type: 'streetlight', pos: [23.7, 0.14, -36.0],  rotY: -Math.PI / 2 },
+    { type: 'streetlight', pos: [-41.8, 0.20, -28.0], rotY: Math.PI / 2 },
+    { type: 'streetlight', pos: [-41.8, 0.20, -45.0], rotY: Math.PI / 2 },
+    { type: 'streetlight', pos: [-12.0, 0.14, -55.8], rotY: Math.PI },
+    { type: 'streetlight', pos: [10.0, 0.14, -55.8],  rotY: Math.PI },
+
+    // Large, Medium, Flowering & Topiary Trees around perimeters & front garden
+    { type: 'tree1', pos: [-40.5, 0.10, -26.0], rotY: 0.4,  scale: 0.95 },
+    { type: 'tree1', pos: [-40.5, 0.10, -52.5], rotY: 1.8,  scale: 0.95 },
+    { type: 'tree1', pos: [27.5, 0.10, 6.5],    rotY: 2.3,  scale: 0.9 },
+    { type: 'tree2', pos: [-18.0, 0.18, 8.2],   rotY: 0.8,  scale: 0.95 },
+    { type: 'tree2', pos: [14.5, 0.18, 7.8],    rotY: 2.1,  scale: 0.95 },
+    { type: 'tree2', pos: [28.2, 0.10, -35.0],  rotY: 1.1,  scale: 0.95 },
+    { type: 'tree3', pos: [8.5, 0.18, 7.2],     rotY: 0.3,  scale: 0.9 },
+    { type: 'tree3', pos: [-7.5, 0.18, 7.8],    rotY: 1.9,  scale: 0.9 },
+    { type: 'tree3', pos: [27.2, 0.10, -54.5],  rotY: 2.7,  scale: 0.9 },
+    { type: 'tree4', pos: [-4.0, 0.18, 2.2],    rotY: 0.2,  scale: 0.85 },
+    { type: 'tree4', pos: [4.0, 0.18, 2.2],     rotY: 1.5,  scale: 0.85 },
+    { type: 'tree4', pos: [-37.0, 0.15, 2.5],   rotY: 0.9,  scale: 0.85 },
+
+    // Decorative Shrubs & Tire Planters (Front lawn, 2F walkway, Guardhouse, Shrine, TTM)
+    { type: 'shrub1', pos: [-9.0, 0.18, 9.2],   rotY: 0 },
+    { type: 'shrub1', pos: [-5.5, 0.18, 9.2],   rotY: 0 },
+    { type: 'shrub1', pos: [5.5, 0.18, 9.2],    rotY: 0 },
+    { type: 'shrub1', pos: [9.0, 0.18, 9.2],    rotY: 0 },
+    { type: 'shrub2', pos: [22.2, 0.12, -11.0], rotY: 0 },
+    { type: 'shrub2', pos: [22.2, 0.12, -13.0], rotY: 0.8 },
+    { type: 'shrub2', pos: [22.2, 0.12, -15.0], rotY: 1.6 },
+    { type: 'shrub2', pos: [22.2, 0.12, -17.0], rotY: 2.4 },
+    { type: 'shrub3', pos: [-3.2, 0.18, -1.0],  rotY: 0.5 },
+    { type: 'shrub3', pos: [3.2, 0.18, -1.0],   rotY: 2.1 },
+    { type: 'shrub3', pos: [-16.0, 0.18, 3.0],  rotY: 1.2 },
+    { type: 'shrub4', pos: [-2.2, 0.18, 4.5],   rotY: 0.4 },
+    { type: 'shrub4', pos: [2.2, 0.18, 4.5],    rotY: 2.5 },
+    { type: 'shrub4', pos: [14.5, 0.18, 2.8],   rotY: 1.1 },
+    { type: 'shrub5', pos: [-37.5, 0.18, 7.2],  rotY: 0.7 },
+    { type: 'shrub5', pos: [11.5, 0.18, 3.5],   rotY: 1.8 },
+    { type: 'shrub5', pos: [18.5, 0.18, -3.5],  rotY: 0.3 }
+];
+
+let blenderPropsGroup = null;
+
+function normalizePropTemplate(sceneRoot, cfg) {
+    const wrapper = new THREE.Group();
+    const box = new THREE.Box3().setFromObject(sceneRoot);
+    const center = new THREE.Vector3();
+    box.getCenter(center);
+
+    const offX = cfg.keepXZOrigin ? 0 : -center.x;
+    const offY = -box.min.y;
+    const offZ = (cfg.keepXZOrigin || cfg.keepZOrigin) ? 0 : -center.z;
+
+    sceneRoot.traverse(obj => {
+        if (!obj.isMesh) return;
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+    });
+
+    sceneRoot.position.set(offX, offY, offZ);
+    wrapper.add(sceneRoot);
+    return wrapper;
+}
+
+function loadBlenderCampusProps(loader) {
+    blenderPropsGroup = new THREE.Group();
+    blenderPropsGroup.name = 'Blender_Campus_Props';
+    scene.add(blenderPropsGroup);
+
+    const byType = new Map();
+    BLENDER_PROP_PLACEMENTS.forEach(p => {
+        if (!byType.has(p.type)) byType.set(p.type, []);
+        byType.get(p.type).push(p);
+    });
+
+    byType.forEach((instances, type) => {
+        const cfg = BLENDER_PROP_TEMPLATES[type];
+        if (!cfg) return;
+        loader.load(cfg.url, (gltf) => {
+            const template = normalizePropTemplate(gltf.scene, cfg);
+            instances.forEach((inst, idx) => {
+                const clone = (idx === 0) ? template : template.clone();
+                clone.position.set(inst.pos[0], inst.pos[1], inst.pos[2]);
+                clone.rotation.y = inst.rotY || 0;
+                if (inst.scale) clone.scale.setScalar(inst.scale);
+                blenderPropsGroup.add(clone);
+            });
+            requestRender();
+        }, undefined, (err) => {
+            console.warn(`[3D] Failed to load prop ${cfg.url}:`, err);
+        });
+    });
 }
 
 function updateBlenderCampusVisibility() {
@@ -981,10 +1137,10 @@ function focusSkybridge3D() {
 
 function focusBackExitRoute() {
     setExteriorMode('realistic');
-    camTargetState.radius = 26;
-    camTargetState.theta = 2.95;
-    camTargetState.phi = 1.18;
-    camTargetState.target.set(0.0, 4.0, -52.0);
+    camTargetState.radius = 28;
+    camTargetState.theta = 3.05;
+    camTargetState.phi = 1.15;
+    camTargetState.target.set(-26.0, 3.5, -48.0);
     if (typeof requestRender === 'function') requestRender();
 }
 
