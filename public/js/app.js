@@ -99,88 +99,88 @@ const REAL_PHOTO_SPOTS = [
         title: '📸 1. โฉมหน้าตึก 4 ชั้น (4F) • ระแนงบังแดด • แอร์เรียงตามคาน • ใต้ถุนจอดรถตู้',
         img: 'assets/20854.jpg',
         desc: 'มุมมองด้านทิศเหนือของตึก 4 ชั้น เห็นระแนงเหล็กบังแดดแนวนอนทุกชั้น คอมเพรสเซอร์แอร์วางบนคานยื่น โครงระแนงเหล็กดาดฟ้า (OSSC) และใต้ถุนชั้น 1 โล่งจอดรถตู้ สสจ.มุกดาหาร',
-        pinPos: new THREE.Vector3(-4.5, 2.8, -16.2),
-        cam: { radius: 22, theta: 3.05, phi: 1.22, targetX: -3.5, targetY: 6.8, targetZ: -8.0 }
+        pinPos: new THREE.Vector3(-23.0, 5.5, -45.5),
+        cam: { radius: 34, theta: -2.80, phi: 1.35, targetX: -22.5, targetY: 5.5, targetZ: -42.0 }
     },
     {
         id: 1,
         title: '📸 2. ประตูรั้วเสาปูนหัวโค้ง • ป้าย OSSC สสจ.มห ← • ป้ายหมวกนิรภัย 100%',
         img: 'assets/20863.jpg',
         desc: 'ประตูทางเข้า-ออกด้านหลัง มีเสารั้วปูนสีอิฐหัวโค้งมน ป้ายสีน้ำเงิน "OSSC สสจ.มห ←" และป้ายพื้นที่สวมหมวกนิรภัย/คาดเข็มขัดนิรภัย 100%',
-        pinPos: new THREE.Vector3(-10.5, 2.8, -16.5),
-        cam: { radius: 16, theta: 3.10, phi: 1.20, targetX: -9.5, targetY: 4.5, targetZ: -11.5 }
+        pinPos: new THREE.Vector3(-27.5, 2.8, -56.5),
+        cam: { radius: 26, theta: -2.95, phi: 1.32, targetX: -26.0, targetY: 4.0, targetZ: -48.0 }
     },
     {
         id: 2,
         title: '📸 3. ซุ้ม OSSC ครีบเหล็ก 4 ชั้น • ผนังทึบข้างตึก • รั้วไวนิล "ดื่มไม่ขับ"',
         img: 'assets/20855.jpg',
         desc: 'มุมเฉียงฝั่งตะวันออกเฉียงเหนือ เห็นผนังปูนทึบ 4 ชั้น โซน OSSC ที่มีครีบเหล็กสีเทาเข้มและระแนงดาดฟ้า กันสาดคอนกรีตยื่นชั้น 1 และป้ายไวนิล "ดื่มไม่ขับ"',
-        pinPos: new THREE.Vector3(6.5, 2.8, -17.5),
-        cam: { radius: 24, theta: 2.52, phi: 1.22, targetX: 2.5, targetY: 6.8, targetZ: -9.5 }
+        pinPos: new THREE.Vector3(-7.0, 4.5, -45.5),
+        cam: { radius: 28, theta: 2.35, phi: 1.32, targetX: -12.0, targetY: 6.2, targetZ: -39.5 }
     },
     {
         id: 3,
         title: '📸 4. ทางเชื่อมชั้น 2 • ป้ายจราจรคู่ [↱ / ↑] • รางระบายน้ำ • กรวยส้มหน้าบันไดไม้',
         img: 'assets/20847.jpg',
         desc: 'ช่องทางเดินรถกลางระหว่างตึกฟ้า (ซ้าย) และตึก 4 ชั้น (ขวา) เสาทางเชื่อมติดป้ายบังคับเลี้ยวขวาและตรงไป พื้นมีรางระบายน้ำตะแกรงเหล็ก และกรวยส้มข้างบันไดไม้ประตูขาว',
-        pinPos: new THREE.Vector3(-5.5, 2.5, 0.2),
-        cam: { radius: 21, theta: -1.35, phi: 1.24, targetX: 0.5, targetY: 4.8, targetZ: -0.5 }
+        pinPos: new THREE.Vector3(-12.5, 3.8, -28.0),
+        cam: { radius: 17, theta: 1.57, phi: 1.45, targetX: -16.0, targetY: 3.5, targetZ: -27.2 }
     },
     {
         id: 4,
         title: '📸 5. เสาเขียวสูง 4 ชั้นฝั่งใต้ • กระถางต้นบอนกระดาษ • รถกระบะจอดใต้ถุน',
         img: 'assets/20858.jpg',
-        desc: 'มุมมองย้อนจากฝั่งตะวันออกผ่านช่องกลางตึก เห็นเสาโครงสร้างสีเขียวตั้งยาวถึงชั้น 4 กระถางต้นไม้ใบใหญ่เรียงรายตามโคนเสา และรถจอดใต้ถุน',
-        pinPos: new THREE.Vector3(8.5, 2.5, -1.2),
-        cam: { radius: 20, theta: 1.38, phi: 1.22, targetX: -2.0, targetY: 5.5, targetZ: -2.2 }
+        desc: 'มุมมองย้อนจากฝั่งตะวันตกผ่านช่องกลางตึก เห็นเสาโครงสร้างสีเขียวตั้งยาวถึงชั้น 4 กระถางต้นไม้เรียงรายตามโคนเสา และรถจอดใต้ถุน',
+        pinPos: new THREE.Vector3(-24.0, 3.5, -31.5),
+        cam: { radius: 18, theta: -1.55, phi: 1.44, targetX: -20.0, targetY: 3.2, targetZ: -27.5 }
     },
     {
         id: 5,
         title: '📸 6. ทางวิ่งออกประตูหลัง • เส้นจอดรถสีเหลือง • ขอบเหลือง-ดำ • ป้ายรวิญศิริ mini mall',
         img: 'assets/20846.jpg',
-        desc: 'ทางวิ่งฝั่งตะวันออกมุ่งหน้าออกถนนชาภูบาล พื้นปูนตีเส้นช่องจอดรถสีเหลือง ขวาเป็นฟุตบาทเหลือง-ดำพร้อมกระถางล้อยาง มองตรงไปเห็นป้าย "รวิญศิริ mini mall"',
-        pinPos: new THREE.Vector3(11.8, 2.5, -10.5),
-        cam: { radius: 22, theta: 0.04, phi: 1.22, targetX: 11.8, targetY: 3.5, targetZ: -22.0 }
+        desc: 'ทางวิ่งฝั่งตะวันออกมุ่งหน้าออกสู่โซนหลัง พื้นปูนตีเส้นช่องจอดรถ ขวาเป็นขอบโรงจอดรถฝั่งตะวันออก มุ่งหน้าไปทางด้านหลังสำนักงาน',
+        pinPos: new THREE.Vector3(20.5, 2.5, -22.0),
+        cam: { radius: 20, theta: 0.02, phi: 1.44, targetX: 20.5, targetY: 2.5, targetZ: -26.0 }
     },
     {
         id: 6,
         title: '📸 7. ด้านข้างตึก 4 ชั้น • หน้าต่างบานกระทุ้ง 3 ช่อง • ประตูบานเกล็ดขาว',
         img: 'assets/20261109_163722.jpg',
         desc: 'ตัวอาคาร 4 ชั้นทาสีขาวอมเขียวตัดขอบเสา-คานสีเขียวมีน หน้าต่างบานกระทุ้งเรียง 3 ช่อง ชั้น 1 มีประตูบานเกล็ดสีขาวพร้อมบันไดไม้',
-        pinPos: new THREE.Vector3(3.5, 2.5, 0.5),
-        cam: { radius: 24, theta: 0.12, phi: 1.20, targetX: 2.5, targetY: 6.2, targetZ: -7.5 }
+        pinPos: new THREE.Vector3(-6.5, 4.5, -36.0),
+        cam: { radius: 15, theta: 1.25, phi: 1.38, targetX: -8.0, targetY: 5.0, targetZ: -35.0 }
     },
     {
         id: 7,
         title: '📸 8. คลินิกบริการแพทย์แผนไทย @ สสจ.มุกดาหาร (ใกล้ทางออกหลัง)',
         img: 'assets/20261109_163704.jpg',
         desc: 'หลังคาเมทัลชีทโค้งสีน้ำเงินสด ฉากระแนงไม้สีน้ำตาลติดป้าย "@ สสจ.มุกดาหาร" เสาลายฉลุสีเหลืองคู่ ราวเหล็กสีน้ำเงิน และม้านั่งหินอ่อนขาว',
-        pinPos: new THREE.Vector3(16.5, 2.5, -8.5),
-        cam: { radius: 21, theta: -0.42, phi: 1.24, targetX: 19.0, targetY: 2.4, targetZ: -13.5 }
+        pinPos: new THREE.Vector3(14.5, 2.5, -46.0),
+        cam: { radius: 22, theta: -0.35, phi: 1.28, targetX: 14.5, targetY: 2.5, targetZ: -46.0 }
     },
     {
         id: 8,
         title: '📸 9. โฉมหน้าตึก 1 (ตึกหน้า 2 ชั้น สีฟ้า) & ซุ้มมุขทางเข้าหลัก',
         img: 'assets/f122.jpg',
-        desc: 'หน้าตึก 2 ชั้นสีฟ้าสด ป้ายชื่อสำนักงานสีน้ำเงินยาวตลอดแนวชั้น 2 ตรากระทรวงสาธารณสุข พระบรมฉายาลักษณ์ ซุ้มมุขหน้าจั่วทางเข้า และสวนหย่อมเสาธงชาติ',
-        pinPos: new THREE.Vector3(-2.0, 2.5, 12.5),
-        cam: { radius: 26, theta: 0.05, phi: 1.25, targetX: -2.0, targetY: 3.2, targetZ: 7.5 }
+        desc: 'หน้าตึก 2 ชั้นสีฟ้าสด ป้ายชื่อสำนักงานสีน้ำเงินยาวตลอดแนวชั้น 2 ตรากระทรวงสาธารณสุข ซุ้มมุขหน้าจั่วทางเข้า และสวนหย่อมเสาธงชาติ',
+        pinPos: new THREE.Vector3(-4.0, 2.8, -6.5),
+        cam: { radius: 30, theta: 0.08, phi: 1.35, targetX: -5.0, targetY: 3.5, targetZ: -10.5 }
     },
     {
         id: 9,
         title: '📸 10. หอพระพุทธรูปประจำ สสจ. & ลานจอดรถตึกหน้า',
         img: 'assets/f12.jpg',
-        desc: 'หอพระพุทธรูปยอดมณฑปสีทอง ฐานปูนสีฟ้า 3 ชั้น ลานจอดรถตึกหน้าตีเส้นสีเหลือง และปีกอาคารทิศตะวันตกที่มีกันสาดลูกฟูกโค้งพร้อมสลิงดึง',
-        pinPos: new THREE.Vector3(-14.5, 2.5, 9.5),
-        cam: { radius: 25, theta: -0.42, phi: 1.22, targetX: -10.5, targetY: 3.0, targetZ: 8.5 }
+        desc: 'หอพระพุทธรูปยอดมณฑปสีทอง ฐานปูนสีฟ้า 3 ชั้น ลานจอดรถตึกหน้าตีเส้นสีเหลือง และปีกอาคารทิศตะวันตกที่มีกันสาดลูกฟูกโค้ง',
+        pinPos: new THREE.Vector3(-38.0, 2.5, 2.0),
+        cam: { radius: 25, theta: -0.35, phi: 1.32, targetX: -34.5, targetY: 2.5, targetZ: -1.5 }
     },
     {
         id: 10,
         title: '📸 11. ปีกอาคารตึก 1 & ม้านั่งสวนหย่อม',
         img: 'assets/f1.jpg',
-        desc: 'มุมมองด้านหน้าทางเข้าตึก 1 ม้านั่งเหล็กดัดสีขาวบนลานอิฐ ทางลาดขึ้นอาคาร กันสาดลูกฟูกสีเงิน และพระบรมฉายาลักษณ์บนผนังชั้น 2',
-        pinPos: new THREE.Vector3(-5.5, 2.2, 13.5),
-        cam: { radius: 22, theta: 0.18, phi: 1.24, targetX: -4.5, targetY: 3.2, targetZ: 8.5 }
+        desc: 'มุมมองด้านหน้าทางเข้าตึก 1 ม้านั่งเหล็กดัดสีขาวบนลานหน้าอาคาร กันสาดลูกฟูกสีเงิน และโถงเชื่อมระหว่างปีกซ้ายกับตัวอาคารหลัก',
+        pinPos: new THREE.Vector3(-21.0, 2.5, -2.0),
+        cam: { radius: 24, theta: -0.35, phi: 1.32, targetX: -22.5, targetY: 3.2, targetZ: -6.0 }
     }
 ];
 
@@ -200,7 +200,6 @@ let scene, camera, renderer, raycaster, mouse;
 let roomMeshes = [];
 let roomMeshMap = {};
 let wayfindingGroup = null;
-let satellitePlane = null;
 let skyDomeMesh = null;
 let htmlPins = [];
 let siteGroundGroup = null;
@@ -286,7 +285,6 @@ function init3DScene() {
     scene.add(sunLight);
 
     createAfternoonSkyDome();
-    initSatelliteOverlayPlane();
     loadBlenderCampusModels();
     buildHTMLPins();
     setupMouseTouchControls();
@@ -343,24 +341,6 @@ const BLENDER_CAMPUS_LAYOUT = {
     carport: { url: 'assets/bld_carport_model.glb?v=20261201v2', pos: [26.6, 0.1, -15.25], rotY: 0 },
     shrine:  { url: 'assets/bld_shrine_model.glb?v=20261201v2',  pos: [-40.35, 0.1, 3.55], rotY: 0 }
 };
-
-function initSatelliteOverlayPlane() {
-    satellitePlane = new THREE.Mesh(
-        new THREE.PlaneGeometry(110, 100),
-        new THREE.MeshStandardMaterial({
-            color: 0xffffff,
-            roughness: 0.88,
-            metalness: 0.05,
-            transparent: true,
-            opacity: 0.72
-        })
-    );
-    satellitePlane.rotation.x = -Math.PI / 2;
-    satellitePlane.position.set(-7, 0.28, -22);
-    satellitePlane.receiveShadow = true;
-    satellitePlane.visible = false; // Off by default so Blender site_ground.glb shows cleanly
-    scene.add(satellitePlane);
-}
 
 function refreshShadows() {
     if (renderer && renderer.shadowMap) {
@@ -1382,26 +1362,6 @@ function showToast(message, duration = 4000) {
 }
 window.showToast = showToast;
 
-function toggleSatelliteGround() {
-    if (!satellitePlane) return;
-    satellitePlane.visible = !satellitePlane.visible;
-    const btn = document.getElementById('btn-satellite-toggle');
-    if (btn) {
-        const textSpan = btn.querySelector('span');
-        if (satellitePlane.visible) {
-            btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-400');
-            btn.classList.remove('bg-slate-800/80', 'text-slate-300', 'border-slate-600');
-            if (textSpan) textSpan.textContent = 'ดาวเทียม: เปิด';
-        } else {
-            btn.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-400');
-            btn.classList.add('bg-slate-800/80', 'text-slate-300', 'border-slate-600');
-            if (textSpan) textSpan.textContent = 'ดาวเทียม';
-        }
-    }
-    showToast(satellitePlane.visible ? '🛰️ เปิดแสดงผังภาพถ่ายดาวเทียมจริง (สสจ.มุกดาหาร)' : 'ปิดการแสดงผังดาวเทียม (โหมดโครงร่าง)');
-    forceRender = true;
-}
-
 // ==========================================
 // REAL-TIME GPS GEOLOCATION & BEACON
 // Mukdahan Provincial Public Health Office
@@ -1519,23 +1479,13 @@ function locateUserGPS() {
 }
 window.locateUserGPS = locateUserGPS;
 
-function setTopDownSatelliteView() {
-    if (satellitePlane) {
-        satellitePlane.visible = true;
-        const btn = document.getElementById('btn-satellite-toggle');
-        if (btn) {
-            btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-400');
-            btn.classList.remove('bg-slate-800/80', 'text-slate-300', 'border-slate-600');
-            const textSpan = btn.querySelector('span');
-            if (textSpan) textSpan.textContent = 'ดาวเทียม: เปิด';
-        }
-    }
-    camTargetState.radius = 95;
+function setTopDownCampusView() {
+    camTargetState.radius = 96;
     camTargetState.theta = 0;
     camTargetState.phi = 0.08;
-    camTargetState.target.set(-7, 0, -22);
+    camTargetState.target.set(-8, 0, -24);
     forceRender = true;
-    showToast('🛰️ มุมมองผังดาวเทียมแนวตั้ง 90° (Top-Down Ortho View)');
+    showToast('มุมมองผังภาพรวม 90° (Top-Down View)');
 }
 
 function toggleDaylightTheme() {
