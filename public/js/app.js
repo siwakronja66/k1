@@ -582,6 +582,7 @@ const BLENDER_PROP_TEMPLATES = {
     sedan:       { url: 'assets/prop_sedan.glb?v=20261201v2',        castShadow: true },
     moto:        { url: 'assets/prop_moto.glb?v=20261201v2',         castShadow: true },
     streetlight: { url: 'assets/prop_streetlight.glb?v=20261201v2',  keepZOrigin: true, castShadow: true },
+    transformer: { url: 'assets/prop_transformer.glb?v=20261201v2',  castShadow: true },
     tree1:       { url: 'assets/prop_tree1.glb?v=20261201v2',        castShadow: false },
     tree2:       { url: 'assets/prop_tree2.glb?v=20261201v2',        castShadow: false },
     tree3:       { url: 'assets/prop_tree3.glb?v=20261201v2',        castShadow: false },
@@ -636,8 +637,10 @@ const BLENDER_PROP_PLACEMENTS = [
     { type: 'streetlight', pos: [-16.0, 0.14, -55.8], rotY: Math.PI },
     { type: 'streetlight', pos: [-2.5, 0.14, -55.8],  rotY: Math.PI },
 
+    // Electrical Transformer & Utility Pole in NW corner behind 4F
+    { type: 'transformer', pos: [-39.5, 0.14, -54.3], rotY: 0 },
+
     // Large, Medium, Flowering & Topiary Trees on open lawns & perimeters (clear of all buildings & roads)
-    { type: 'tree1', pos: [-40.5, 0.10, -52.5], rotY: 1.8,  scale: 0.95 },
     { type: 'tree1', pos: [27.5, 0.19, 6.5],    rotY: 2.3,  scale: 0.9 },
     { type: 'tree2', pos: [-18.0, 0.19, 8.2],   rotY: 0.8,  scale: 0.95 },
     { type: 'tree2', pos: [14.5, 0.19, 7.8],    rotY: 2.1,  scale: 0.95 },
