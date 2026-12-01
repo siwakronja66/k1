@@ -7,10 +7,10 @@ const BUILDINGS_META = {
         name: 'อาคาร 1 (ตึกหน้า 2 ชั้น สีฟ้า)',
         shortName: 'ตึกหน้า 2 ชั้น (2F)',
         floors: 2,
-        centerX: -1.5,
-        centerZ: 8.5,
-        width: 24.0,
-        depth: 9.5,
+        centerX: -13.4,
+        centerZ: -14.8,
+        width: 56.0,
+        depth: 24.0,
         rotY: 0,
         color: 0x0284c7
     },
@@ -19,10 +19,10 @@ const BUILDINGS_META = {
         name: 'อาคาร 2 (ตึกหลัง 4 ชั้น สีขาว-เขียว & OSSC)',
         shortName: 'ตึกหลัง 4 ชั้น (4F)',
         floors: 4,
-        centerX: -3.2,
-        centerZ: -8.2,
-        width: 26.0,
-        depth: 10.5,
+        centerX: -22.6,
+        centerZ: -39.0,
+        width: 38.0,
+        depth: 16.0,
         rotY: 0,
         color: 0x10b981
     },
@@ -31,11 +31,11 @@ const BUILDINGS_META = {
         name: 'คลินิกบริการแพทย์แผนไทย @ สสจ.มุกดาหาร',
         shortName: 'คลินิกแพทย์แผนไทย',
         floors: 1,
-        centerX: 19.2,
-        centerZ: -13.5,
-        width: 11.0,
-        depth: 6.5,
-        rotY: -0.32,
+        centerX: 14.5,
+        centerZ: -47.0,
+        width: 28.0,
+        depth: 17.0,
+        rotY: 0,
         color: 0x2563eb
     }
 };
@@ -1975,6 +1975,27 @@ function applySnapshot(s) {
     SERVICES_BY_ROOM = {};
     (s.services || []).forEach(sv => (SERVICES_BY_ROOM[sv.roomId] ||= []).push(sv.keyword));
     NAV = s.nav && Array.isArray(s.nav.nodes) && s.nav.nodes.length && Array.isArray(s.nav.edges) ? s.nav : null;
+    if (Array.isArray(s.photos)) {
+        const photosByKey = new Map(s.photos.map(p => [p.photoKey, p]));
+        s.photos.forEach(p => {
+            if (p.category === 'spot' && p.spotIndex !== null && REAL_PHOTO_SPOTS[p.spotIndex] && p.fileName) {
+                const src = `assets/${p.fileName}`;
+                REAL_PHOTO_SPOTS[p.spotIndex].img = src;
+                if (p.title) REAL_PHOTO_SPOTS[p.spotIndex].title = p.title;
+                document.querySelectorAll(`button[onclick*="inspectRealPhotoSpot(${p.spotIndex})"] img`).forEach(img => {
+                    img.src = src;
+                    if (p.title) img.alt = p.title;
+                });
+            }
+        });
+        const dr = photosByKey.get('dr-narong');
+        if (dr && dr.fileName) {
+            const drSrc = `assets/${dr.fileName}`;
+            document.querySelectorAll('img[alt="นพ.ณรงค์ จันทร์แก้ว"], .pin-executive img').forEach(img => {
+                img.src = drSrc;
+            });
+        }
+    }
     renderBuildingFocusButtons();
 }
 

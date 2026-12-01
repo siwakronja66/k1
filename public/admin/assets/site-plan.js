@@ -138,16 +138,16 @@
                 previewGroup.setAttribute('transform', `rotate(${rotDeg}, ${cx}, ${cz})`);
             }
             if (previewCrossX) {
-                previewCrossX.setAttribute('x1', -33);
-                previewCrossX.setAttribute('x2', 33);
+                previewCrossX.setAttribute('x1', -48);
+                previewCrossX.setAttribute('x2', 36);
                 previewCrossX.setAttribute('y1', cz);
                 previewCrossX.setAttribute('y2', cz);
             }
             if (previewCrossZ) {
                 previewCrossZ.setAttribute('x1', cx);
                 previewCrossZ.setAttribute('x2', cx);
-                previewCrossZ.setAttribute('y1', -28);
-                previewCrossZ.setAttribute('y2', 26);
+                previewCrossZ.setAttribute('y1', -60);
+                previewCrossZ.setAttribute('y2', 16);
             }
 
             // Sync Rotation text
@@ -236,8 +236,8 @@
             const p = toFormSvg(e);
             const w = parseFloat(inputW?.value || '16') || 16;
             const d = parseFloat(inputD?.value || '10') || 10;
-            const newX = snap(clamp(p.x, -33 + w / 2, 33 - w / 2), formStep);
-            const newZ = snap(clamp(p.y, -28 + d / 2, 25 - d / 2), formStep);
+            const newX = snap(clamp(p.x, -48 + w / 2, 36 - w / 2), formStep);
+            const newZ = snap(clamp(p.y, -60 + d / 2, 16 - d / 2), formStep);
 
             if (inputCx) inputCx.value = newX;
             if (inputCz) inputCz.value = newZ;
@@ -269,8 +269,8 @@
                 const w = parseFloat(inputW?.value || '16') || 16;
                 const d = parseFloat(inputD?.value || '10') || 10;
 
-                const newX = snap(clamp(orig.cx + dx, -33 + w / 2, 33 - w / 2), formStep);
-                const newZ = snap(clamp(orig.cz + dz, -28 + d / 2, 25 - d / 2), formStep);
+                const newX = snap(clamp(orig.cx + dx, -48 + w / 2, 36 - w / 2), formStep);
+                const newZ = snap(clamp(orig.cz + dz, -60 + d / 2, 16 - d / 2), formStep);
 
                 if (inputCx) inputCx.value = newX;
                 if (inputCz) inputCz.value = newZ;
@@ -313,8 +313,8 @@
             const curX = parseFloat(inputCx?.value || '0') || 0;
             const curZ = parseFloat(inputCz?.value || '0') || 0;
 
-            const newX = snap(clamp(curX + dx * formStep, -33 + w / 2, 33 - w / 2), formStep);
-            const newZ = snap(clamp(curZ + dz * formStep, -28 + d / 2, 25 - d / 2), formStep);
+            const newX = snap(clamp(curX + dx * formStep, -48 + w / 2, 36 - w / 2), formStep);
+            const newZ = snap(clamp(curZ + dz * formStep, -60 + d / 2, 16 - d / 2), formStep);
 
             if (inputCx) inputCx.value = newX;
             if (inputCz) inputCz.value = newZ;
@@ -517,8 +517,8 @@
             activePinText.textContent = `📍 กำลังเลือก: ${b.name}`;
         }
         if (guideX) {
-            guideX.setAttribute('x1', -33);
-            guideX.setAttribute('x2', 33);
+            guideX.setAttribute('x1', -48);
+            guideX.setAttribute('x2', 36);
             guideX.setAttribute('y1', b.cz);
             guideX.setAttribute('y2', b.cz);
             guideX.classList.remove('hidden');
@@ -526,8 +526,8 @@
         if (guideZ) {
             guideZ.setAttribute('x1', b.cx);
             guideZ.setAttribute('x2', b.cx);
-            guideZ.setAttribute('y1', -28);
-            guideZ.setAttribute('y2', 26);
+            guideZ.setAttribute('y1', -60);
+            guideZ.setAttribute('y2', 16);
             guideZ.classList.remove('hidden');
         }
 
@@ -632,8 +632,8 @@
     const nudge = (dx, dz) => {
         const b = buildings[selectedId];
         if (!b) return;
-        b.cx = snap(clamp(b.cx + dx * mainStep, -32 + b.w / 2, 32 - b.w / 2), mainStep);
-        b.cz = snap(clamp(b.cz + dz * mainStep, -28 + b.d / 2, 24 - b.d / 2), mainStep);
+        b.cx = snap(clamp(b.cx + dx * mainStep, -48 + b.w / 2, 36 - b.w / 2), mainStep);
+        b.cz = snap(clamp(b.cz + dz * mainStep, -60 + b.d / 2, 16 - b.d / 2), mainStep);
         drawBuilding(b);
         updateUI();
     };
@@ -789,13 +789,13 @@
             const dz = p.y - start.y;
 
             if (mode === 'move') {
-                b.cx = snap(clamp(orig.cx + dx, -32 + b.w / 2, 32 - b.w / 2), mainStep);
-                b.cz = snap(clamp(orig.cz + dz, -28 + b.d / 2, 24 - b.d / 2), mainStep);
+                b.cx = snap(clamp(orig.cx + dx, -48 + b.w / 2, 36 - b.w / 2), mainStep);
+                b.cz = snap(clamp(orig.cz + dz, -60 + b.d / 2, 16 - b.d / 2), mainStep);
             } else if (mode === 'resize') {
                 const left = orig.cx - orig.w / 2;
                 const top = orig.cz - orig.d / 2;
-                b.w = snap(clamp(orig.w + dx, 3, 34 - left), mainStep);
-                b.d = snap(clamp(orig.d + dz, 3, 25 - top), mainStep);
+                b.w = snap(clamp(orig.w + dx, 3, 36 - left), mainStep);
+                b.d = snap(clamp(orig.d + dz, 3, 16 - top), mainStep);
                 b.cx = snap(left + b.w / 2, mainStep);
                 b.cz = snap(top + b.d / 2, mainStep);
             }

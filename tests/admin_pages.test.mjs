@@ -76,12 +76,14 @@ check('room assign', res.flash.includes('เปลี่ยนกลุ่มง
 res = await admin.post('/admin/rooms.php?b=4F&f=4', { action: 'assign', room_id: 'R441', department_id: '16' });
 res = await admin.post('/admin/rooms.php?b=4F&f=4', { action: 'move', room_id: 'R441', lx: '-7.5', lz: '0', w: '7.5', d: '7.2' });
 check('room move', res.flash.includes('ตำแหน่ง'), res.flash);
+await admin.post('/admin/rooms.php?b=4F&f=4', { action: 'move', room_id: 'R441', lx: '14.5', lz: '0.5', w: '4.5', d: '8.5' });
 res = await admin.post('/admin/rooms.php?b=4F&f=4', { action: 'move', room_id: 'R441', lx: '999', lz: '0', w: '7.5', d: '7.2' });
 check('room move out of range rejected', res.flash.includes('ต้องอยู่ระหว่าง'), res.flash);
 
 // --- buildings move & rotate
 res = await admin.post('/admin/buildings.php', { action: 'move', id: '2F', center_x: '-8.5', center_z: '8.0', width: '24.0', depth: '9.5', rot_y: '0.0' });
 check('building move and rotate', res.flash.includes('บันทึกตำแหน่ง'), res.flash);
+await admin.post('/admin/buildings.php', { action: 'move', id: '2F', center_x: '-13.4', center_z: '-14.8', width: '56.0', depth: '24.0', rot_y: '0.0' });
 
 // --- services
 res = await admin.post('/admin/services.php', { action: 'create', keyword: 'ทดสอบคำค้น', department_id: '16' });

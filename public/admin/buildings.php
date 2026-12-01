@@ -68,156 +68,119 @@ function render_site_plan_background_svg(bool $isForm = false): string {
         </marker>
     </defs>
 
-    <!-- 0. Base Compound Background Canvas -->
-    <rect x="-35" y="-30" width="70" height="58" fill="#090d16"/>
+    <!-- 0. Base Compound Background Canvas (Blender Campus X:-50..38, Z:-62..18) -->
+    <rect x="-50" y="-62" width="88" height="80" fill="#090d16"/>
 
     <!-- 1. Real Satellite Aerial Imagery Layer (Toggled via button / opacity slider) -->
     <image id="<?= $p ?>satellite-img"
            href="../assets/satellite-4f.jpg"
-           x="-65" y="-55" width="130" height="110"
+           x="-56" y="-68" width="98" height="90"
            preserveAspectRatio="none"
-           opacity="0.65"
+           opacity="0.55"
            class="transition-opacity duration-300 pointer-events-none" />
 
     <!-- 2. Grid lines every 5m & Axes -->
     <g id="<?= $p ?>grid-layer" opacity="0.32">
-        <?php for ($gx = -30; $gx <= 30; $gx += 5): ?>
-            <line x1="<?= $gx ?>" y1="-28" x2="<?= $gx ?>" y2="26" stroke="#334155" stroke-width="0.08" stroke-dasharray="0.3,0.3"/>
+        <?php for ($gx = -45; $gx <= 35; $gx += 5): ?>
+            <line x1="<?= $gx ?>" y1="-60" x2="<?= $gx ?>" y2="16" stroke="#334155" stroke-width="0.1" stroke-dasharray="0.4,0.4"/>
         <?php endfor; ?>
-        <?php for ($gz = -25; $gz <= 25; $gz += 5): ?>
-            <line x1="-33" y1="<?= $gz ?>" x2="33" y2="<?= $gz ?>" stroke="#334155" stroke-width="0.08" stroke-dasharray="0.3,0.3"/>
+        <?php for ($gz = -60; $gz <= 15; $gz += 5): ?>
+            <line x1="-48" y1="<?= $gz ?>" x2="36" y2="<?= $gz ?>" stroke="#334155" stroke-width="0.1" stroke-dasharray="0.4,0.4"/>
         <?php endfor; ?>
         <!-- Center Origin axes (0, 0) -->
-        <line x1="-33" y1="0" x2="33" y2="0" stroke="#475569" stroke-width="0.14"/>
-        <line x1="0" y1="-28" x2="0" y2="26" stroke="#475569" stroke-width="0.14"/>
+        <line x1="-48" y1="0" x2="36" y2="0" stroke="#475569" stroke-width="0.16"/>
+        <line x1="0" y1="-60" x2="0" y2="16" stroke="#475569" stroke-width="0.16"/>
     </g>
 
-    <!-- 3. REAL CAMPUS ROAD NETWORK (Asphalt #1e293b, Edge lines #f8fafc, Centerlines #facc15) -->
+    <!-- 3. REAL BLENDER CAMPUS ROAD NETWORK & STRUCTURES (Asphalt #1e293b, Edge lines #f8fafc) -->
     <g id="<?= $p ?>roads-layer">
-        <!-- South Public Road (ถนนพิทักษ์พนมเขต) Z = 33.0 (edge at Z = 28.5) -->
-        <rect x="-35" y="28.5" width="70" height="4.5" fill="#1e293b" opacity="0.95"/>
-        <line x1="-35" y1="28.5" x2="35" y2="28.5" stroke="#f8fafc" stroke-width="0.14"/>
+        <!-- South Public Road (ถนนพิทักษ์พนมเขต) Z = 11.5 to 18.0 -->
+        <rect x="-50" y="11.5" width="88" height="6.5" fill="#1e293b" opacity="0.95"/>
+        <line x1="-50" y1="11.5" x2="38" y2="11.5" stroke="#f8fafc" stroke-width="0.16"/>
 
-        <!-- North Public Road (ถนนชาภูบาล) Z = -25.5, width 7.5 -->
-        <rect x="-35" y="-29.25" width="70" height="7.5" fill="#1e293b" opacity="0.95"/>
-        <line x1="-35" y1="-25.5" x2="35" y2="-25.5" stroke="#facc15" stroke-width="0.14" stroke-dasharray="1.2,1.2"/>
-        <line x1="-35" y1="-21.8" x2="35" y2="-21.8" stroke="#f8fafc" stroke-width="0.12"/>
+        <!-- North Public Road (ถนนชาภูบาล) Z = -62.0 to -57.0 -->
+        <rect x="-50" y="-62.0" width="88" height="5.0" fill="#1e293b" opacity="0.95"/>
+        <line x1="-50" y1="-57.0" x2="38" y2="-57.0" stroke="#f8fafc" stroke-width="0.16"/>
 
-        <!-- West Entrance Road (X = -17.0 to -10.0, Z = 22.0 to 28.5) -->
-        <rect x="-17.0" y="22.0" width="7.0" height="6.5" fill="#1e293b" opacity="0.95"/>
-        <line x1="-17.0" y1="22.0" x2="-17.0" y2="28.5" stroke="#f8fafc" stroke-width="0.14"/>
-        <line x1="-10.0" y1="22.0" x2="-10.0" y2="28.5" stroke="#f8fafc" stroke-width="0.14"/>
+        <!-- Main SW Gate Road + Front Bay (X = -32 to -23, Z = -2 to 11.5) -->
+        <rect x="-32.0" y="-2.5" width="9.0" height="14.0" fill="#1e293b" opacity="0.95"/>
+        <!-- Front Driveway East-West (Z = -4.5 to 0.5, X = -26 to 22) -->
+        <rect x="-26.0" y="-4.5" width="48.0" height="5.0" fill="#1e293b" opacity="0.95"/>
+        <line x1="-26.0" y1="-2.0" x2="22.0" y2="-2.0" stroke="#facc15" stroke-width="0.14" stroke-dasharray="1.2,1.2"/>
 
-        <!-- Front Driveway of Building 2F (Z = 14.8 to 22.0, X = -24.0 to 12.5) -->
-        <rect x="-24.0" y="14.8" width="36.5" height="7.2" fill="#1e293b" opacity="0.95"/>
-        <line x1="-24.0" y1="14.8" x2="12.5" y2="14.8" stroke="#f8fafc" stroke-width="0.14"/>
-        <line x1="-24.0" y1="22.0" x2="-9.8" y2="22.0" stroke="#f8fafc" stroke-width="0.14"/>
-        <line x1="6.5" y1="22.0" x2="12.5" y2="22.0" stroke="#f8fafc" stroke-width="0.14"/>
-        <line x1="-24.0" y1="18.4" x2="12.5" y2="18.4" stroke="#facc15" stroke-width="0.14" stroke-dasharray="1.2,1.2"/>
+        <!-- East Gate & Driveway (X = 18.0 to 23.5, Z = -39.0 to 11.5) -->
+        <rect x="18.0" y="-39.0" width="5.5" height="50.5" fill="#1e293b" opacity="0.95"/>
+        <line x1="20.7" y1="-39.0" x2="20.7" y2="11.5" stroke="#facc15" stroke-width="0.12" stroke-dasharray="1.2,1.2"/>
 
-        <!-- Zebra Pedestrian Crosswalk (X = -2.5 to 0.5, Z = 14.8 to 22.0) -->
-        <g opacity="0.8">
-            <?php for ($cz = 15.2; $cz <= 21.6; $cz += 1.0): ?>
-                <rect x="-2.5" y="<?= $cz ?>" width="3.0" height="0.45" fill="#ffffff"/>
-            <?php endfor; ?>
-        </g>
+        <!-- East Covered Carport (X: 22.9 to 29.8, Z: -26.8 to 0.2) -->
+        <rect x="22.9" y="-26.8" width="6.9" height="27.0" rx="0.3" fill="#334155" fill-opacity="0.7" stroke="#94a3b8" stroke-width="0.15"/>
+        <text x="26.35" y="-13.0" font-size="0.9" fill="#cbd5e1" font-weight="bold" text-anchor="middle" transform="rotate(-90 26.35 -13.0)">โรงจอดรถฝั่งตะวันออก</text>
 
-        <!-- East Driveway & Dead-End Parking Lot (X = 6.6 to 13.4, Z = -19.5 to 22.0) -->
-        <rect x="6.6" y="-19.5" width="6.8" height="41.5" fill="#1e293b" opacity="0.95"/>
-        <line x1="13.4" y1="-19.5" x2="13.4" y2="22.0" stroke="#f8fafc" stroke-width="0.14"/>
-        <!-- Dead-end red marker at north end of east drive -->
-        <line x1="6.6" y1="-19.5" x2="13.4" y2="-19.5" stroke="#ef4444" stroke-width="0.25" stroke-dasharray="0.6,0.3"/>
+        <!-- Courtyard Road under Skybridge (Z = -31.0 to -25.0, X = -40 to 22) -->
+        <rect x="-40.0" y="-31.0" width="62.0" height="6.0" fill="#1e293b" opacity="0.95"/>
+        <line x1="-40.0" y1="-28.0" x2="22.0" y2="-28.0" stroke="#facc15" stroke-width="0.12" stroke-dasharray="1.2,1.2"/>
 
-        <!-- Yellow Parking Bays on East Lot (X: 6.6 to 9.8, Z: -2.0 to -19.5) -->
-        <line x1="9.8" y1="-2.0" x2="9.8" y2="-19.5" stroke="#facc15" stroke-width="0.12"/>
-        <?php foreach ([-2.0, -6.5, -11.0, -15.5, -19.5] as $py): ?>
-            <line x1="6.6" y1="<?= $py ?>" x2="9.8" y2="<?= $py ?>" stroke="#facc15" stroke-width="0.12"/>
-        <?php endforeach; ?>
-
-        <!-- Courtyard Road under Skybridge (Z = -4.0 to 4.0, X = -10.0 to 10.0) -->
-        <rect x="-10.0" y="-4.0" width="20.0" height="8.0" fill="#1e293b" opacity="0.95"/>
-        <line x1="-10.0" y1="4.0" x2="6.6" y2="4.0" stroke="#64748b" stroke-width="0.08" stroke-dasharray="0.4,0.4"/>
-        <line x1="-10.0" y1="-4.0" x2="6.6" y2="-4.0" stroke="#64748b" stroke-width="0.08" stroke-dasharray="0.4,0.4"/>
-
-        <!-- Drive-Through Corridor under Building 4F (X = -11.6 to -4.4, Z = -22.0 to -4.0) -->
-        <rect x="-11.6" y="-22.0" width="7.2" height="18.0" fill="#0f172a" opacity="0.98"/>
-        <!-- Road strip through underbelly -->
-        <rect x="-11.0" y="-22.0" width="6.0" height="18.0" fill="#1e293b" opacity="0.95"/>
-        <line x1="-11.0" y1="-22.0" x2="-11.0" y2="-4.0" stroke="#f8fafc" stroke-width="0.12"/>
-        <line x1="-5.0" y1="-22.0" x2="-5.0" y2="-4.0" stroke="#f8fafc" stroke-width="0.12"/>
-        <!-- Stop line before entering ถนนชาภูบาล -->
-        <line x1="-11.0" y1="-21.8" x2="-5.0" y2="-21.8" stroke="#f8fafc" stroke-width="0.25"/>
+        <!-- West Alley & Drive-Through under 4F to North Exit (X = -32 to -22, Z = -57 to -26) -->
+        <rect x="-32.0" y="-57.0" width="9.5" height="31.0" fill="#1e293b" opacity="0.95"/>
+        <line x1="-27.2" y1="-57.0" x2="-27.2" y2="-26.0" stroke="#facc15" stroke-width="0.14" stroke-dasharray="1.2,1.2"/>
     </g>
 
-    <!-- 4. RED-WHITE CURB ISLAND & LAWN (X: -9.8 to 6.5, Z: 22.0 to 28.5) -->
+    <!-- 4. FRONT LAWN ISLAND & SHRINE -->
     <g id="<?= $p ?>lawn-curb-island">
-        <!-- Lawn Area -->
-        <rect x="-9.8" y="22.0" width="16.3" height="6.5" rx="0.4" fill="#14532d" fill-opacity="0.85" stroke="#f8fafc" stroke-width="0.1"/>
-        <!-- Red-White striped border curb -->
-        <rect x="-9.8" y="22.0" width="16.3" height="6.5" rx="0.4" fill="none" stroke="#dc2626" stroke-width="0.25" stroke-dasharray="1.2,1.2"/>
-        <!-- Flagpole (🚩 เสาธงชาติ) -->
-        <circle cx="-1.6" cy="25.2" r="0.6" fill="#facc15" stroke="#000" stroke-width="0.08"/>
-        <text x="-1.6" y="25.5" font-size="0.6" fill="#000" font-weight="bold" text-anchor="middle">🚩</text>
-        <text x="-1.6" y="26.8" font-size="0.6" fill="#facc15" font-weight="bold" text-anchor="middle">เสาธงชาติ</text>
+        <!-- Main Front Lawn (X: -19 to 15.5, Z: 0.2 to 10.2) -->
+        <rect x="-19.0" y="0.2" width="34.5" height="10.0" rx="0.4" fill="#14532d" fill-opacity="0.85" stroke="#dc2626" stroke-width="0.25" stroke-dasharray="1.2,1.2"/>
+        <!-- Guardhouse East Lawn (X: 24.0 to 29.8, Z: 0.5 to 10.2) -->
+        <rect x="24.0" y="0.5" width="5.8" height="9.7" rx="0.3" fill="#14532d" fill-opacity="0.8" stroke="#dc2626" stroke-width="0.2"/>
+        <!-- Shrine / Buddha Pavilion (X: -42.9 to -38.2, Z: -1.2 to 8.6) -->
+        <rect x="-42.9" y="-1.2" width="4.7" height="9.8" rx="0.3" fill="#78350f" fill-opacity="0.65" stroke="#f59e0b" stroke-width="0.2"/>
+        <text x="-40.5" y="4.0" font-size="0.8" fill="#fde68a" font-weight="bold" text-anchor="middle">หอพระ</text>
+        <!-- Flagpole at World Origin (0, 0) -->
+        <circle cx="0" cy="0" r="0.8" fill="#facc15" stroke="#000" stroke-width="0.1"/>
+        <text x="0" y="2.2" font-size="0.9" fill="#facc15" font-weight="bold" text-anchor="middle">🚩 เสาธงชาติ</text>
     </g>
 
-    <!-- 5. SKYBRIDGE 2F-4F (5.2m wide, X: -4.9 to 0.3, Z: -4.0 to 3.4) -->
+    <!-- 5. SKYBRIDGE 2F-4F (X: -15.5 to -10.5, Z: -31.0 to -26.0) -->
     <g id="<?= $p ?>skybridge-layer">
-        <rect x="-4.9" y="-4.0" width="5.2" height="7.4" rx="0.3"
-              fill="#047857" fill-opacity="0.35" stroke="#10b981" stroke-width="0.14" stroke-dasharray="0.6,0.3"/>
-        <text x="-2.3" y="0.2" font-size="0.75" fill="#6ee7b7" font-weight="bold" text-anchor="middle">ทางเชื่อมชั้น 2</text>
-        <text x="-2.3" y="1.2" font-size="0.5" fill="#a7f3d0" text-anchor="middle">(กว้าง 5.2 ม. รถลอดผ่านได้)</text>
+        <rect x="-15.5" y="-31.0" width="5.0" height="5.0" rx="0.3"
+              fill="#047857" fill-opacity="0.45" stroke="#10b981" stroke-width="0.2" stroke-dasharray="0.6,0.3"/>
+        <text x="-13.0" y="-28.2" font-size="0.85" fill="#6ee7b7" font-weight="bold" text-anchor="middle">ทางเชื่อม</text>
     </g>
 
-    <!-- 6. RED PERIMETER FENCES & GATES (เส้นสีแดงตามภาพสเก็ตช์ของผู้ใช้) -->
+    <!-- 6. PERIMETER FENCES & GATES -->
     <g id="<?= $p ?>fences-layer">
-        <!-- West Perimeter Fence (X = -24.5, Z: -21.8 to 28.5) -->
-        <line x1="-24.5" y1="-21.8" x2="-24.5" y2="28.5" stroke="#ef4444" stroke-width="0.3" stroke-linecap="round"/>
-        <text x="-25.0" y="3.0" font-size="0.65" fill="#f87171" font-weight="bold" text-anchor="middle" transform="rotate(-90 -25.0 3.0)">รั้วทิศตะวันตก</text>
-
-        <!-- North Perimeter Fence (Z = -21.8, X: -24.5 to 24.5, with North Exit Gate at X: -11.5 to -4.5) -->
-        <line x1="-24.5" y1="-21.8" x2="-11.5" y2="-21.8" stroke="#ef4444" stroke-width="0.3" stroke-linecap="round"/>
-        <!-- North Gate Opening (ขับลอดใต้ตึก 4 ชั้น ทะลุออก ถ.ชาภูบาล) -->
-        <line x1="-11.5" y1="-21.8" x2="-4.5" y2="-21.8" stroke="#22c55e" stroke-width="0.25" stroke-dasharray="0.5,0.4"/>
-        <text x="-8.0" y="-22.6" font-size="0.75" fill="#4ade80" font-weight="bold" text-anchor="middle">ประตูออก ถ.ชาภูบาล ▶</text>
-        <!-- East side of North Fence is 100% CLOSED (ลานจอดรถด้านตะวันออกเป็นทางตัน) -->
-        <line x1="-4.5" y1="-21.8" x2="24.5" y2="-21.8" stroke="#ef4444" stroke-width="0.3" stroke-linecap="round"/>
-
-        <!-- South Perimeter Fence (Z = 28.5, with SW Entrance Gate at X: -17.0 to -10.0) -->
-        <line x1="-24.5" y1="28.5" x2="-17.0" y2="28.5" stroke="#ef4444" stroke-width="0.3" stroke-linecap="round"/>
-        <!-- Main SW Entrance Gate Opening -->
-        <line x1="-17.0" y1="28.5" x2="-10.0" y2="28.5" stroke="#22c55e" stroke-width="0.25" stroke-dasharray="0.5,0.4"/>
-        <text x="-13.5" y="29.7" font-size="0.75" fill="#4ade80" font-weight="bold" text-anchor="middle">▲ ทางเข้าหลัก สสจ.</text>
-        <line x1="-10.0" y1="28.5" x2="24.5" y2="28.5" stroke="#ef4444" stroke-width="0.3" stroke-linecap="round"/>
-
-        <!-- East Boundary (X = 24.5) -->
-        <line x1="24.5" y1="-21.8" x2="24.5" y2="28.5" stroke="#ef4444" stroke-width="0.3" stroke-dasharray="0.8,0.4"/>
+        <!-- West Fence X = -44.2 -->
+        <line x1="-44.2" y1="-56.7" x2="-44.2" y2="10.5" stroke="#ef4444" stroke-width="0.35" stroke-linecap="round"/>
+        <!-- East Fence X = 30.2 -->
+        <line x1="30.2" y1="-56.7" x2="30.2" y2="10.5" stroke="#ef4444" stroke-width="0.35" stroke-linecap="round"/>
+        <!-- North Fence Z = -56.7 with Back Gate at X = -34 to -21 -->
+        <line x1="-44.2" y1="-56.7" x2="-34.0" y2="-56.7" stroke="#ef4444" stroke-width="0.35"/>
+        <line x1="-34.0" y1="-56.7" x2="-21.0" y2="-56.7" stroke="#22c55e" stroke-width="0.35" stroke-dasharray="0.7,0.4"/>
+        <text x="-27.5" y="-57.8" font-size="1.0" fill="#4ade80" font-weight="bold" text-anchor="middle">▲ ประตูออกหลัง (ถ.ชาภูบาล)</text>
+        <line x1="-21.0" y1="-56.7" x2="30.2" y2="-56.7" stroke="#ef4444" stroke-width="0.35"/>
+        <!-- South Fence Z = 10.5 with Main Entrance & East Gate -->
+        <line x1="-44.2" y1="10.5" x2="-32.0" y2="10.5" stroke="#ef4444" stroke-width="0.35"/>
+        <line x1="-32.0" y1="10.5" x2="-23.0" y2="10.5" stroke="#22c55e" stroke-width="0.35" stroke-dasharray="0.7,0.4"/>
+        <text x="-27.5" y="13.2" font-size="1.0" fill="#4ade80" font-weight="bold" text-anchor="middle">▲ ประตูเข้าหลัก</text>
+        <line x1="-23.0" y1="10.5" x2="18.0" y2="10.5" stroke="#ef4444" stroke-width="0.35"/>
+        <line x1="18.0" y1="10.5" x2="23.8" y2="10.5" stroke="#22c55e" stroke-width="0.35" stroke-dasharray="0.7,0.4"/>
+        <line x1="23.8" y1="10.5" x2="30.2" y2="10.5" stroke="#ef4444" stroke-width="0.35"/>
     </g>
 
-    <!-- 7. GREEN CIRCULATION ARROWS (ตามเส้นทางเดินรถจริงของผู้ใช้) -->
+    <!-- 7. CIRCULATION ARROWS -->
     <g id="<?= $p ?>circulation-layer" opacity="0.9">
-        <!-- Arrow 1: Enter from SW Gate driving North into front apron -->
-        <path d="M -13.5 27.5 L -13.5 19.5" stroke="#22c55e" stroke-width="0.35" fill="none" marker-end="url(#<?= $p ?>arrow-green)" stroke-dasharray="0.8,0.4"/>
-        <!-- Arrow 2: Turn East along Front Road -->
-        <path d="M -12.0 17.5 L 8.0 17.5" stroke="#22c55e" stroke-width="0.35" fill="none" marker-end="url(#<?= $p ?>arrow-green)" stroke-dasharray="0.8,0.4"/>
-        <!-- Arrow 3: Turn North into East Parking driveway -->
-        <path d="M 10.0 16.0 L 10.0 3.0" stroke="#22c55e" stroke-width="0.35" fill="none" marker-end="url(#<?= $p ?>arrow-green)" stroke-dasharray="0.8,0.4"/>
-        <!-- Text for East Parking (ที่จอดรถ ทางตัน) -->
-        <text x="10.0" y="-12.0" font-size="0.65" fill="#facc15" font-weight="bold" text-anchor="middle">ที่จอดรถ (ทางตัน)</text>
-        <!-- Arrow 4: Turn West into Courtyard Road under Skybridge -->
-        <path d="M 9.0 0.0 L -6.0 0.0" stroke="#22c55e" stroke-width="0.35" fill="none" marker-end="url(#<?= $p ?>arrow-green)" stroke-dasharray="0.8,0.4"/>
-        <!-- Arrow 5: Turn North into Under-4F Driveway -->
-        <path d="M -8.0 -2.0 L -8.0 -19.5" stroke="#22c55e" stroke-width="0.4" fill="none" marker-end="url(#<?= $p ?>arrow-green)" stroke-dasharray="0.8,0.4"/>
-        <!-- Text for Under-4F Driveway -->
-        <text x="-8.0" y="-12.0" font-size="0.65" fill="#4ade80" font-weight="bold" text-anchor="middle">ทางลอดใต้ตึก 4F</text>
+        <path d="M -27.5 10.0 L -27.5 -1.5" stroke="#22c55e" stroke-width="0.45" fill="none" marker-end="url(#<?= $p ?>arrow-green)" stroke-dasharray="0.9,0.5"/>
+        <path d="M -25.0 -2.0 L 18.0 -2.0" stroke="#22c55e" stroke-width="0.45" fill="none" marker-end="url(#<?= $p ?>arrow-green)" stroke-dasharray="0.9,0.5"/>
+        <path d="M 20.5 -3.0 L 20.5 -27.0" stroke="#22c55e" stroke-width="0.45" fill="none" marker-end="url(#<?= $p ?>arrow-green)" stroke-dasharray="0.9,0.5"/>
+        <path d="M 19.0 -28.0 L -25.0 -28.0" stroke="#22c55e" stroke-width="0.45" fill="none" marker-end="url(#<?= $p ?>arrow-green)" stroke-dasharray="0.9,0.5"/>
+        <path d="M -27.2 -29.0 L -27.2 -55.0" stroke="#22c55e" stroke-width="0.45" fill="none" marker-end="url(#<?= $p ?>arrow-green)" stroke-dasharray="0.9,0.5"/>
     </g>
 
     <!-- 8. Boundary Landmark Labels -->
     <g id="<?= $p ?>landmarks-layer" pointer-events="none">
-        <text x="0" y="-27.0" font-size="0.9" fill="#94a3b8" text-anchor="middle" font-weight="bold">▲ ทิศเหนือ (ถนนชาภูบาล)</text>
-        <text x="0" y="32.0" font-size="0.9" fill="#94a3b8" text-anchor="middle" font-weight="bold">▼ ทิศใต้ (ถนนพิทักษ์พนมเขต)</text>
-        <text x="-33.5" y="0" font-size="0.75" fill="#64748b" text-anchor="start" transform="rotate(-90 -33.5 0)">◀ ทิศตะวันตก</text>
-        <text x="33.5" y="0" font-size="0.75" fill="#64748b" text-anchor="start" transform="rotate(90 33.5 0)">ทิศตะวันออก ▶</text>
+        <text x="0" y="-59.2" font-size="1.3" fill="#94a3b8" text-anchor="middle" font-weight="bold">▲ ทิศเหนือ (ถนนชาภูบาล)</text>
+        <text x="0" y="16.2" font-size="1.3" fill="#94a3b8" text-anchor="middle" font-weight="bold">▼ ทิศใต้ (ถนนพิทักษ์พนมเขต)</text>
+        <text x="-47.5" y="-22" font-size="1.1" fill="#64748b" text-anchor="middle" transform="rotate(-90 -47.5 -22)">◀ ทิศตะวันตก</text>
+        <text x="34.5" y="-22" font-size="1.1" fill="#64748b" text-anchor="middle" transform="rotate(90 34.5 -22)">ทิศตะวันออก ▶</text>
     </g>
 <?php
     return ob_get_clean();
@@ -445,7 +408,7 @@ if ($edit || $creating):
 
             <!-- SVG Map -->
             <div class="relative w-full overflow-hidden rounded-xl border border-slate-800 bg-slate-950 p-2 flex items-center justify-center">
-                <svg id="form-site-plan" viewBox="-35 -30 70 58" class="w-full h-auto max-h-[440px] touch-none select-none" role="img" aria-label="แผนที่จัดวางตำแหน่งอาคาร">
+                <svg id="form-site-plan" viewBox="-50 -62 88 80" class="w-full h-auto max-h-[440px] touch-none select-none" role="img" aria-label="แผนที่จัดวางตำแหน่งอาคาร">
                     <?= render_site_plan_background_svg(true) ?>
 
                     <!-- Existing Buildings (Muted background references) -->
@@ -461,13 +424,13 @@ if ($edit || $creating):
                     <g opacity="0.45" transform="rotate(<?= $odeg ?>, <?= $ocx ?>, <?= $ocz ?>)">
                         <rect x="<?= $ocx - $ow / 2 ?>" y="<?= $ocz - $od / 2 ?>" width="<?= $ow ?>" height="<?= $od ?>" rx="0.4"
                               fill="#1e293b" stroke="#64748b" stroke-width="0.15"/>
-                        <text x="<?= $ocx ?>" y="<?= $ocz + 0.3 ?>" font-size="0.75" fill="#94a3b8" text-anchor="middle" font-weight="bold"><?= e($ob['short_name']) ?></text>
+                        <text x="<?= $ocx ?>" y="<?= $ocz + 0.3 ?>" font-size="1.1" fill="#94a3b8" text-anchor="middle" font-weight="bold"><?= e($ob['short_name']) ?></text>
                     </g>
                     <?php endforeach; ?>
 
                     <!-- Crosshair guide lines for Preview Building -->
-                    <line id="preview-cross-x" x1="-33" y1="<?= (float)$b['center_z'] ?>" x2="33" y2="<?= (float)$b['center_z'] ?>" stroke="#f59e0b" stroke-width="0.1" stroke-dasharray="0.4,0.3" opacity="0.6"/>
-                    <line id="preview-cross-z" x1="<?= (float)$b['center_x'] ?>" y1="-28" x2="<?= (float)$b['center_x'] ?>" y2="26" stroke="#f59e0b" stroke-width="0.1" stroke-dasharray="0.4,0.3" opacity="0.6"/>
+                    <line id="preview-cross-x" x1="-48" y1="<?= (float)$b['center_z'] ?>" x2="36" y2="<?= (float)$b['center_z'] ?>" stroke="#f59e0b" stroke-width="0.12" stroke-dasharray="0.5,0.3" opacity="0.6"/>
+                    <line id="preview-cross-z" x1="<?= (float)$b['center_x'] ?>" y1="-60" x2="<?= (float)$b['center_x'] ?>" y2="16" stroke="#f59e0b" stroke-width="0.12" stroke-dasharray="0.5,0.3" opacity="0.6"/>
 
                     <!-- The Building Being Created / Edited -->
                     <?php
@@ -507,16 +470,16 @@ if ($edit || $creating):
                 </span>
                 <div class="grid grid-cols-2 gap-2 text-xs font-heading">
                     <button type="button" class="btn-preset py-2 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-left transition border border-slate-700 flex items-center gap-1.5" data-x="0" data-z="0">
-                        <span>🌿 ลานกลาง (0, 0)</span>
+                        <span>🌿 เสาธงกลาง (0, 0)</span>
                     </button>
-                    <button type="button" class="btn-preset py-2 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-left transition border border-slate-700 flex items-center gap-1.5" data-x="-8.5" data-z="8.0">
-                        <span>🏢 ลานหน้า (ตึก 2 ชั้น)</span>
+                    <button type="button" class="btn-preset py-2 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-left transition border border-slate-700 flex items-center gap-1.5" data-x="-13.4" data-z="-14.8">
+                        <span>🏢 ตึกหน้า 2 ชั้น (2F)</span>
                     </button>
-                    <button type="button" class="btn-preset py-2 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-left transition border border-slate-700 flex items-center gap-1.5" data-x="-3.0" data-z="-8.0">
-                        <span>🏢 ตึก 4 ชั้น & ทางลอด</span>
+                    <button type="button" class="btn-preset py-2 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-left transition border border-slate-700 flex items-center gap-1.5" data-x="-22.6" data-z="-39.0">
+                        <span>🏢 ตึกหลัง 4 ชั้น (4F)</span>
                     </button>
-                    <button type="button" class="btn-preset py-2 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-left transition border border-slate-700 flex items-center gap-1.5" data-x="26.5" data-z="-14.5">
-                        <span>🌿 ฝั่งตะวันออก (แพทย์แผนไทย)</span>
+                    <button type="button" class="btn-preset py-2 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-left transition border border-slate-700 flex items-center gap-1.5" data-x="14.5" data-z="-47.0">
+                        <span>🌿 คลินิกแพทย์แผนไทย</span>
                     </button>
                 </div>
             </div>
@@ -670,12 +633,12 @@ if ($edit || $creating):
 
             <!-- SVG Map Canvas -->
             <div class="relative w-full overflow-hidden rounded-xl border border-slate-800 bg-slate-950 flex items-center justify-center p-2">
-                <svg id="site-plan" viewBox="-35 -30 70 58" class="w-full h-auto max-h-[520px] touch-none select-none" role="img" aria-label="ผังรวม สสจ.มุกดาหาร">
+                <svg id="site-plan" viewBox="-50 -62 88 80" class="w-full h-auto max-h-[520px] touch-none select-none" role="img" aria-label="ผังรวม สสจ.มุกดาหาร">
                     <?= render_site_plan_background_svg(false) ?>
 
                     <!-- Dynamic Guide Crosshairs for Active Building -->
-                    <line id="site-guide-x" x1="-33" y1="0" x2="33" y2="0" stroke="#facc15" stroke-width="0.1" stroke-dasharray="0.4,0.3" opacity="0.6" class="hidden"/>
-                    <line id="site-guide-z" x1="0" y1="-28" x2="0" y2="26" stroke="#facc15" stroke-width="0.1" stroke-dasharray="0.4,0.3" opacity="0.6" class="hidden"/>
+                    <line id="site-guide-x" x1="-48" y1="0" x2="36" y2="0" stroke="#facc15" stroke-width="0.12" stroke-dasharray="0.5,0.3" opacity="0.6" class="hidden"/>
+                    <line id="site-guide-z" x1="0" y1="-60" x2="0" y2="16" stroke="#facc15" stroke-width="0.12" stroke-dasharray="0.5,0.3" opacity="0.6" class="hidden"/>
 
                     <!-- Buildings -->
                     <?php foreach ($buildings as $b):
@@ -710,10 +673,10 @@ if ($edit || $creating):
                                  fill="#facc15"/>
 
                         <!-- Building Labels -->
-                        <text class="bld-label" x="<?= $cx ?>" y="<?= $cz - 0.3 ?>" font-size="0.88" font-weight="bold" fill="#ffffff" text-anchor="middle" pointer-events="none">
+                        <text class="bld-label" x="<?= $cx ?>" y="<?= $cz - 0.5 ?>" font-size="1.4" font-weight="bold" fill="#ffffff" text-anchor="middle" pointer-events="none">
                             <?= e($b['short_name']) ?>
                         </text>
-                        <text class="bld-sub" x="<?= $cx ?>" y="<?= $cz + 0.8 ?>" font-size="0.58" fill="#e2e8f0" text-anchor="middle" pointer-events="none">
+                        <text class="bld-sub" x="<?= $cx ?>" y="<?= $cz + 1.2 ?>" font-size="0.95" fill="#e2e8f0" text-anchor="middle" pointer-events="none">
                             <?= $w ?>×<?= $d ?> ม. (<?= (int)$b['floors'] ?> ชั้น)
                         </text>
 
@@ -890,15 +853,15 @@ if ($edit || $creating):
                     <span class="text-[11px] text-slate-400 font-medium block">จัดตำแหน่งด่วน:</span>
                     <div class="grid grid-cols-2 gap-1.5 text-xs font-heading">
                         <button type="button" class="btn-main-preset py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-left" data-x="0" data-z="0">
-                            🌿 กึ่งกลางลาน (0, 0)
+                            🌿 เสาธงกลาง (0, 0)
                         </button>
-                        <button type="button" class="btn-main-preset py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-left" data-x="-8.5" data-z="8.0">
-                            🏢 ลานหน้า (2F)
+                        <button type="button" class="btn-main-preset py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-left" data-x="-13.4" data-z="-14.8">
+                            🏢 ตึกหน้า (2F)
                         </button>
-                        <button type="button" class="btn-main-preset py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-left" data-x="-3.0" data-z="-8.0">
+                        <button type="button" class="btn-main-preset py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-left" data-x="-22.6" data-z="-39.0">
                             🏢 ตึกหลัง (4F)
                         </button>
-                        <button type="button" class="btn-main-preset py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-left" data-x="26.5" data-z="-14.5">
+                        <button type="button" class="btn-main-preset py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-left" data-x="14.5" data-z="-47.0">
                             🌿 แพทย์แผนไทย
                         </button>
                     </div>

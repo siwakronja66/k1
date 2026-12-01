@@ -112,8 +112,8 @@ $W = $bld['width']; $D = $bld['depth']; $pad = 1.2;
                data-lx="<?= $r['lx'] ?>" data-lz="<?= $r['lz'] ?>" data-w="<?= $r['w'] ?>" data-d="<?= $r['d'] ?>">
                 <title><?= e($r['room_no'] . ' ' . ($dept['name'] ?? $r['label'])) ?></title>
                 <rect class="plan-body" x="<?= $r['lx'] - $r['w'] / 2 ?>" y="<?= $r['lz'] - $r['d'] / 2 ?>" width="<?= $r['w'] ?>" height="<?= $r['d'] ?>"
-                      rx="0.15" fill="<?= e($colors[$dept['type'] ?? ''] ?? '#475569') ?>" fill-opacity="0.75" stroke="#e2e8f0" stroke-width="0.06"/>
-                <text x="<?= $r['lx'] ?>" y="<?= $r['lz'] + 0.18 ?>" font-size="0.5" fill="#fff" text-anchor="middle" pointer-events="none"><?= e($r['room_no']) ?></text>
+                      rx="0.15" fill="<?= e($colors[$dept['type'] ?? ''] ?? '#475569') ?>" fill-opacity="0.75" stroke="#e2e8f0" stroke-width="0.08"/>
+                <text x="<?= $r['lx'] ?>" y="<?= $r['lz'] + 0.25 ?>" font-size="<?= round(max(0.55, $W / 44), 2) ?>" fill="#fff" text-anchor="middle" pointer-events="none"><?= e($r['room_no']) ?></text>
 <?php if (is_admin($user)): ?>
                 <rect class="plan-handle cursor-nwse-resize" x="<?= $r['lx'] + $r['w'] / 2 - 0.6 ?>" y="<?= $r['lz'] + $r['d'] / 2 - 0.6 ?>" width="0.6" height="0.6" fill="#facc15"/>
 <?php endif; ?>
