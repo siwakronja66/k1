@@ -70,6 +70,7 @@
             }
 
             #sidebar-panel.is-collapsed {
+                flex: 0 0 0px !important;
                 height: 0 !important;
                 min-height: 0 !important;
                 border-top-width: 0 !important;
@@ -227,7 +228,7 @@
     </style>
     <script src="vendor/three.min.js" defer></script>
     <script src="vendor/GLTFLoader.js" defer></script>
-    <script src="js/app.js?v=20261204a" defer></script>
+    <script src="js/app.js?v=20261205b" defer></script>
 </head>
 <body class="bg-slate-950 text-slate-100 h-screen flex flex-col overflow-hidden">
 
@@ -347,7 +348,7 @@
                 </div>
             </div>
 
-            <!-- Group 2: Environment Button (ท้องฟ้า) -->
+            <!-- Group 2: Environment & Showcase Buttons (ท้องฟ้า, หมุนโชว์) -->
             <div class="hidden lg:flex items-center bg-slate-900/90 p-1 rounded-2xl border border-slate-700/80 gap-1 shadow-sm">
                 <!-- Sky Mode Button -->
                 <button onclick="toggleDaylightTheme()" id="btn-sky-mode" type="button"
@@ -355,6 +356,14 @@
                         title="สลับโหมดท้องฟ้า (กลางวัน / กลางคืน)">
                     <i class="fa-solid fa-cloud-sun text-amber-300"></i>
                     <span class="hidden 2xl:inline" id="sky-mode-label">ท้องฟ้าจริง</span>
+                </button>
+
+                <!-- Auto-Rotate Showcase Button -->
+                <button onclick="toggleAutoRotate()" id="btn-auto-rotate" type="button"
+                        class="px-2.5 py-1.5 rounded-xl text-xs font-heading font-medium bg-slate-800/80 hover:bg-slate-700 border border-slate-600 text-slate-300 hover:text-white flex items-center gap-1.5 transition cursor-pointer"
+                        title="หมุนมุมกล้องรอบอาคารอัตโนมัติ">
+                    <i id="icon-auto-rotate" class="fa-solid fa-rotate text-emerald-400"></i>
+                    <span class="hidden 2xl:inline" data-i18n="orbit.label">หมุนโชว์</span>
                 </button>
             </div>
 
@@ -398,6 +407,15 @@
         <!-- 3D WEBGL VIEWPORT (FULL-SCREEN BACKGROUND ON DESKTOP) -->
         <div id="canvas-container" class="flex-1 md:absolute md:inset-0 md:w-full md:h-full relative min-h-0">
             <div id="pins-container" class="absolute inset-0 pointer-events-none overflow-hidden z-10"></div>
+
+            <!-- 3D Model Loading Progress Indicator -->
+            <div id="model-loading-pill" class="pointer-events-none absolute bottom-16 left-1/2 -translate-x-1/2 z-30 glass-panel px-3.5 py-1.5 rounded-full border border-emerald-500/40 shadow-xl flex items-center gap-2.5 transition-opacity duration-300">
+                <i class="fa-solid fa-circle-notch fa-spin text-emerald-400 text-xs"></i>
+                <span id="model-loading-text" class="text-[11px] font-heading font-medium text-slate-200 whitespace-nowrap" data-i18n="loading.init">กำลังโหลดโมเดล 3D...</span>
+                <div class="w-16 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="model-loading-bar" class="h-full bg-emerald-400 transition-all duration-200" style="width: 10%"></div>
+                </div>
+            </div>
 
             <!-- Floating button to reopen top bar when collapsed -->
             <button id="btn-expand-topbar" type="button" onclick="toggleTopBar(true)"
@@ -447,17 +465,17 @@
                     </div>
                 </div>
 
-                <!-- Floating button to reopen left spots panel when collapsed -->
+                <!-- Floating button to reopen left spots panel when collapsed (default visible so 3D view stays clean) -->
                 <button id="btn-expand-left-panel" type="button" onclick="toggleLeftPanel(true)"
-                        class="hidden btn-hidden bg-slate-900/95 hover:bg-slate-800 text-emerald-300 hover:text-white font-heading font-semibold text-xs px-3 py-2 rounded-xl shadow-2xl border border-emerald-500/40 cursor-pointer pointer-events-auto flex items-center gap-2 transition w-fit"
+                        class="btn-visible bg-slate-900/95 hover:bg-slate-800 text-emerald-300 hover:text-white font-heading font-semibold text-xs px-3 py-2 rounded-xl shadow-2xl border border-emerald-500/40 cursor-pointer pointer-events-auto flex items-center gap-2 transition w-fit"
                         title="เปิดจุดเทียบภาพจริง & ทางเข้า-ออก">
                     <i class="fa-solid fa-camera-retro text-amber-400"></i>
-                    <span>จุดเทียบภาพจริง 11 มุม</span>
+                    <span data-i18n="spots.btn">จุดเทียบภาพจริง 11 มุม</span>
                     <i class="fa-solid fa-angles-right text-[10px] text-emerald-400"></i>
                 </button>
 
-                <!-- 11 Real Photo Spots Switcher (Collapsible to left) -->
-                <div id="left-spots-panel" class="glass-panel rounded-2xl p-2.5 shadow-2xl border border-emerald-500/30 pointer-events-auto">
+                <!-- 11 Real Photo Spots Switcher (Default collapsed to keep 3D viewport clean) -->
+                <div id="left-spots-panel" class="is-collapsed glass-panel rounded-2xl p-2.5 shadow-2xl border border-emerald-500/30 pointer-events-auto">
                     <div class="flex items-center justify-between text-[11px] font-heading font-semibold text-emerald-300 mb-1.5 gap-1">
                         <span class="truncate"><i class="fa-solid fa-camera-retro text-amber-400 mr-1"></i>จุดเทียบภาพจริง 11 มุม</span>
                         <div class="flex items-center gap-1 shrink-0">
@@ -573,9 +591,9 @@
                 <p id="photo-compare-desc" class="text-[11px] text-slate-300 mt-1.5 leading-snug"></p>
             </div>
 
-            <!-- BOTTOM CENTER CONTROLS: Camera & Explode Slider -->
-            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 w-[95%] max-w-2xl pointer-events-none">
-                <div class="glass-panel rounded-2xl px-2.5 md:px-3.5 py-2 md:py-2.5 shadow-2xl pointer-events-auto flex flex-wrap items-center justify-between gap-2">
+            <!-- BOTTOM CENTER CONTROLS: Camera & Contextual Explode Slider -->
+            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 w-[95%] max-w-fit pointer-events-none">
+                <div class="glass-panel rounded-2xl px-2.5 md:px-3.5 py-2 md:py-2.5 shadow-2xl pointer-events-auto flex flex-wrap items-center justify-center gap-2">
                     <div id="building-focus-buttons" class="flex items-center gap-1.5 flex-nowrap md:flex-wrap overflow-x-auto whitespace-nowrap max-w-full">
                         <button onclick="focusBuilding3D('ALL')" class="bldg-btn bg-emerald-600 text-white text-xs font-heading font-semibold px-2.5 py-1.5 rounded-xl shadow">
                             <i class="fa-solid fa-kaaba mr-1"></i><span data-i18n="bld.all">ภาพรวม</span>
@@ -594,7 +612,7 @@
                         </button>
                     </div>
 
-                    <div class="flex items-center gap-2 ml-auto">
+                    <div id="explode-control-wrap" class="hidden items-center gap-2 pl-2 border-l border-slate-700/80">
                         <span class="text-[11px] font-heading text-slate-300 whitespace-nowrap">
                             <i class="fa-solid fa-arrows-up-down text-amber-400 mr-1"></i><span data-i18n="explode">แยกชั้น:</span>
                         </span>
@@ -656,22 +674,61 @@
                                 ห้องปฏิบัติราชการผู้บริหารสูงสุด สำนักงานสาธารณสุขจังหวัดมุกดาหาร สามารถเดินจากตึกหน้า 2 ชั้น ผ่านสะพานทางเชื่อมชั้น 2 แล้วขึ้นชั้น 3 ได้ทันที
                             </p>
 
-                            <div class="mt-3">
-                                <button onclick="setExteriorMode('interior')" class="w-full bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-300 border border-emerald-500/40 font-heading font-semibold text-xs py-2 px-3 rounded-xl transition flex items-center justify-center gap-2 shadow-sm" title="เปิดดูผังห้องภายใน">
-                                    <i class="fa-solid fa-cubes"></i> <span>ดูผังห้องภายใน (Floor Plan)</span>
+                            <div id="detail-walk-hint" class="mt-2 px-2.5 py-1.5 rounded-xl bg-slate-950/75 border border-slate-800 text-[11px] text-amber-200/95 flex items-start gap-1.5 leading-snug">
+                                <i class="fa-solid fa-person-walking text-emerald-400 mt-0.5 shrink-0"></i>
+                                <span id="detail-walk-text">เข้าตึกหน้า 2 ชั้น (สีฟ้า) → ขึ้นบันไดกลางไปชั้น 2</span>
+                            </div>
+
+                            <div class="mt-2.5 flex items-center gap-1.5">
+                                <button type="button" onclick="setExteriorMode('interior')" class="flex-1 bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-300 border border-emerald-500/40 font-heading font-semibold text-xs py-2 px-2.5 rounded-xl transition flex items-center justify-center gap-1.5 shadow-sm cursor-pointer" title="เปิดดูผังห้องภายใน">
+                                    <i class="fa-solid fa-cubes"></i> <span data-i18n="room.floorplan">ดูผังห้องภายใน</span>
+                                </button>
+                                <button type="button" id="btn-share-room" onclick="shareSelectedRoom()" data-hide-in-kiosk
+                                        class="bg-slate-800 hover:bg-slate-700 text-sky-300 hover:text-white border border-sky-500/30 font-heading font-semibold text-xs py-2 px-2.5 rounded-xl transition flex items-center justify-center gap-1.5 shadow-sm shrink-0 cursor-pointer"
+                                        title="คัดลอกลิงก์พิกัดห้องนี้เพื่อส่งต่อ">
+                                    <i id="icon-share-room" class="fa-solid fa-share-nodes"></i>
+                                    <span id="text-share-room" data-i18n="room.share">แชร์พิกัด</span>
                                 </button>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Search & Building Filter -->
+                <!-- Search, Quick Service Chips & Building Filter -->
                 <div class="p-3 border-b border-slate-800 space-y-2 shrink-0">
                     <div class="relative">
                         <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
                         <input id="dir-search" type="text" oninput="renderDirectoryList()"
                                placeholder="ค้นหากลุ่มงาน, ชื่อห้อง, เบอร์ต่อ, OSSC..." data-i18n-placeholder="search.ph" aria-label="ค้นหา"
-                               class="w-full bg-slate-900/90 border border-slate-700 focus:border-emerald-500 rounded-xl pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-400 outline-none">
+                               class="w-full bg-slate-900/90 border border-slate-700 focus:border-emerald-500 rounded-xl pl-8 pr-8 py-1.5 text-xs text-white placeholder-slate-400 outline-none">
+                        <button type="button" id="btn-clear-search" onclick="clearDirSearch()"
+                                class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white text-[10px] items-center justify-center cursor-pointer"
+                                title="ล้างคำค้นหา" aria-label="Clear search">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <!-- Quick Service Chips for common visitor tasks -->
+                    <div id="quick-service-chips" class="flex items-center gap-1 overflow-x-auto pb-0.5 whitespace-nowrap">
+                        <button type="button" data-chip-query="ร้านยา" onclick="selectQuickServiceChip('ร้านยา')"
+                                class="quick-chip px-2 py-1 rounded-lg text-[11px] font-heading font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer shrink-0">
+                            💊 <span data-i18n="chip.ossc">ร้านยา/อย.</span>
+                        </button>
+                        <button type="button" data-chip-query="บัตรทอง" onclick="selectQuickServiceChip('บัตรทอง')"
+                                class="quick-chip px-2 py-1 rounded-lg text-[11px] font-heading font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer shrink-0">
+                            🪪 <span data-i18n="chip.gold">บัตรทอง</span>
+                        </button>
+                        <button type="button" data-chip-query="ส่งหนังสือ" onclick="selectQuickServiceChip('ส่งหนังสือ')"
+                                class="quick-chip px-2 py-1 rounded-lg text-[11px] font-heading font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer shrink-0">
+                            📄 <span data-i18n="chip.doc">ส่งหนังสือ</span>
+                        </button>
+                        <button type="button" data-chip-query="แพทย์แผนไทย" onclick="selectQuickServiceChip('แพทย์แผนไทย')"
+                                class="quick-chip px-2 py-1 rounded-lg text-[11px] font-heading font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer shrink-0">
+                            🌿 <span data-i18n="chip.ttm">แพทย์แผนไทย</span>
+                        </button>
+                        <button type="button" data-chip-query="ห้องประชุม" onclick="selectQuickServiceChip('ห้องประชุม')"
+                                class="quick-chip px-2 py-1 rounded-lg text-[11px] font-heading font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer shrink-0">
+                            👥 <span data-i18n="chip.meet">ห้องประชุม</span>
+                        </button>
                     </div>
                     <div class="flex items-center justify-between text-[11px] text-slate-400 font-heading">
                         <span data-i18n="dir.title">รายการกลุ่มงาน/จุดบริการทั้งหมด</span>
@@ -719,7 +776,7 @@
                     <h4 class="text-xs font-heading font-bold text-white truncate mt-0.5">นพ.ณรงค์ จันทร์แก้ว</h4>
                     <p class="text-[10px] text-emerald-300 truncate">นายแพทย์สาธารณสุขจังหวัดมุกดาหาร</p>
                 </div>
-                <button onclick="focusRoom3D('R431'); toggleMobileSpotsModal(false);" class="text-[10px] font-heading font-medium bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1.5 rounded-lg shadow shrink-0 flex items-center gap-1 cursor-pointer">
+                <button onclick="focusRoom3D('R221'); toggleMobileSpotsModal(false);" class="text-[10px] font-heading font-medium bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1.5 rounded-lg shadow shrink-0 flex items-center gap-1 cursor-pointer">
                     <i class="fa-solid fa-location-crosshairs"></i> ห้องทำงาน
                 </button>
             </div>

@@ -290,6 +290,9 @@ function init3DScene() {
     setupMouseTouchControls();
 
     window.addEventListener('resize', onWindowResize);
+    if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(() => onWindowResize()).observe(container);
+    }
     document.addEventListener('visibilitychange', () => { if (!document.hidden) requestRender(); });
     renderer.domElement.addEventListener('webglcontextlost', (e) => {
         e.preventDefault();          // allow the browser to restore the context
@@ -525,12 +528,34 @@ function loadStaticStructureGlb(key, cfg, loader) {
     });
 }
 
+function hideModelLoadingPill() {
+    const pill = document.getElementById('model-loading-pill');
+    if (!pill || pill.dataset.done === '1') return;
+    pill.dataset.done = '1';
+    const bar = document.getElementById('model-loading-bar');
+    if (bar) bar.style.width = '100%';
+    pill.style.opacity = '0';
+    setTimeout(() => pill.classList.add('hidden'), 320);
+}
+
 function loadBlenderCampusModels() {
     if (typeof THREE.GLTFLoader === 'undefined') {
         console.error('GLTFLoader not available.');
+        hideModelLoadingPill();
         return;
     }
-    const loader = new THREE.GLTFLoader();
+    const loadingManager = new THREE.LoadingManager();
+    loadingManager.onProgress = (_url, loaded, total) => {
+        const bar = document.getElementById('model-loading-bar');
+        const txt = document.getElementById('model-loading-text');
+        const pct = Math.min(100, Math.max(10, Math.round((loaded / Math.max(1, total)) * 100)));
+        if (bar) bar.style.width = `${pct}%`;
+        if (txt && typeof t === 'function') txt.textContent = t('loading.progress', { pct });
+    };
+    loadingManager.onLoad = hideModelLoadingPill;
+    setTimeout(hideModelLoadingPill, 12000);
+
+    const loader = new THREE.GLTFLoader(loadingManager);
 
     // 1. Load Site Ground (Roads, curbs, sidewalks, lawns, fences)
     loader.load(BLENDER_CAMPUS_LAYOUT.ground.url, (gltf) => {
@@ -909,6 +934,7 @@ function setupMouseTouchControls() {
     };
 
     dom.addEventListener('pointerdown', (e) => {
+        if (isAutoRotate) toggleAutoRotate(false);
         try { dom.setPointerCapture(e.pointerId); } catch (_) { /* pointer already gone */ }
         pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
         isDragging = true;
@@ -986,7 +1012,26 @@ let rafId = 0;
 let lastIdleRender = 0;
 let forceRender = true;
 let glContextLost = false;
+let isAutoRotate = false;
+let lastOrbitTick = 0;
 const IDLE_FRAME_MS = 66;
+
+function toggleAutoRotate(forceState) {
+    isAutoRotate = (typeof forceState === 'boolean') ? forceState : !isAutoRotate;
+    lastOrbitTick = performance.now();
+    const btn = document.getElementById('btn-auto-rotate');
+    const icon = document.getElementById('icon-auto-rotate');
+    if (btn) {
+        btn.className = isAutoRotate
+            ? 'px-2.5 py-1.5 rounded-xl text-xs font-heading font-semibold bg-emerald-600 hover:bg-emerald-500 border border-emerald-400 text-white shadow flex items-center gap-1.5 transition cursor-pointer'
+            : 'px-2.5 py-1.5 rounded-xl text-xs font-heading font-medium bg-slate-800/80 hover:bg-slate-700 border border-slate-600 text-slate-300 hover:text-white flex items-center gap-1.5 transition cursor-pointer';
+    }
+    if (icon) {
+        icon.className = isAutoRotate ? 'fa-solid fa-rotate fa-spin text-white' : 'fa-solid fa-rotate text-emerald-400';
+    }
+    if (isAutoRotate) requestRender();
+}
+window.toggleAutoRotate = toggleAutoRotate;
 
 function requestRender() {
     forceRender = true;
@@ -994,7 +1039,8 @@ function requestRender() {
 }
 
 function cameraSettled() {
-    return Math.abs(camTargetState.radius - camState.radius) < 0.002 &&
+    return !isAutoRotate &&
+           Math.abs(camTargetState.radius - camState.radius) < 0.002 &&
            Math.abs(camTargetState.theta - camState.theta) < 0.0002 &&
            Math.abs(camTargetState.phi - camState.phi) < 0.0002 &&
            camState.target.distanceToSquared(camTargetState.target) < 0.000004;
@@ -1005,6 +1051,15 @@ function animate3D(now) {
     if (document.hidden || glContextLost) return;
     rafId = requestAnimationFrame(animate3D);
     now = now || performance.now();
+
+    if (isAutoRotate && !isDragging) {
+        const dt = Math.min(0.1, (now - (lastOrbitTick || now)) / 1000);
+        lastOrbitTick = now;
+        camTargetState.theta += dt * 0.22;
+        forceRender = true;
+    } else {
+        lastOrbitTick = now;
+    }
 
     const settled = cameraSettled() && !isDragging;
     if (settled && !forceRender && now - lastIdleRender < IDLE_FRAME_MS) return;
@@ -1073,6 +1128,19 @@ function setExteriorMode(mode) {
                 : 'px-2.5 py-1 rounded-lg text-xs font-heading font-semibold text-slate-300 hover:bg-slate-800 flex items-center gap-1';
         }
     });
+
+    const explodeWrap = document.getElementById('explode-control-wrap');
+    if (explodeWrap) {
+        if (mode === 'realistic') {
+            explodeWrap.classList.remove('md:flex');
+            explodeWrap.classList.add('hidden');
+            explodeFactor = 0;
+            const slider = document.getElementById('explode-slider');
+            if (slider) slider.value = '0';
+        } else {
+            explodeWrap.classList.add('hidden', 'md:flex');
+        }
+    }
 
     updateBlenderCampusVisibility();
 }
@@ -1227,6 +1295,7 @@ function focusBackExitRoute() {
 function inspectRealPhotoSpot(spotIndex) {
     const spot = REAL_PHOTO_SPOTS[spotIndex];
     if (!spot) return;
+    if (isAutoRotate) toggleAutoRotate(false);
     setExteriorMode('realistic');
     select3DFloor('ALL');
 
@@ -1250,6 +1319,7 @@ function closePhotoCompareCard() {
 function focusRoom3D(roomId) {
     const room = ROOMS_DB.find(r => r.id === roomId);
     if (!room) return;
+    if (isAutoRotate) toggleAutoRotate(false);
     selectedRoomId = roomId;
 
     if (currentBuildingFilter !== 'ALL' && currentBuildingFilter !== room.building) {
@@ -1301,6 +1371,57 @@ function focusRoom3D(roomId) {
     if (typeof requestRender === 'function') requestRender();
 }
 
+function getWalkingHint(room) {
+    if (!room) return '';
+    if (room.building === '2F') {
+        return room.floor <= 1 ? t('walk.2f1') : t('walk.2f2', { n: room.floor });
+    }
+    if (room.building === '4F') {
+        if (room.floor <= 1) return t('walk.4f1');
+        if (room.floor === 2) return t('walk.4f2');
+        return t('walk.4fn', { n: room.floor });
+    }
+    if (room.building === 'TTM') return t('walk.ttm');
+    return t('walk.generic', { bld: bldShort(room.building), n: room.floor });
+}
+
+let shareResetTimer = 0;
+async function shareSelectedRoom() {
+    if (!selectedRoomId) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set('room', selectedRoomId);
+    const shareUrl = url.toString();
+
+    let copied = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+            await navigator.clipboard.writeText(shareUrl);
+            copied = true;
+        } catch (_) { /* fallback below */ }
+    }
+    if (!copied) {
+        const ta = document.createElement('textarea');
+        ta.value = shareUrl;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { copied = document.execCommand('copy'); } catch (_) { /* ignore */ }
+        ta.remove();
+    }
+
+    const txtEl = document.getElementById('text-share-room');
+    const iconEl = document.getElementById('icon-share-room');
+    if (txtEl) txtEl.textContent = t('room.copied');
+    if (iconEl) iconEl.className = 'fa-solid fa-check text-emerald-400';
+    clearTimeout(shareResetTimer);
+    shareResetTimer = setTimeout(() => {
+        if (txtEl) txtEl.textContent = t('room.share');
+        if (iconEl) iconEl.className = 'fa-solid fa-share-nodes';
+    }, 2000);
+}
+window.shareSelectedRoom = shareSelectedRoom;
+
 function renderRoomDetail(room) {
     document.getElementById('detail-badge').textContent =
         `${bldShort(room.building)} • ${t('floor.n', { n: room.floor })} • ${t('room.n', { n: room.roomNo })}`;
@@ -1309,6 +1430,8 @@ function renderRoomDetail(room) {
     document.getElementById('detail-title').textContent = roomName(room);
     document.getElementById('detail-head').textContent = room.head;
     document.getElementById('detail-desc').textContent = roomDesc(room);
+    const walkText = document.getElementById('detail-walk-text');
+    if (walkText) walkText.textContent = getWalkingHint(room);
     renderBookingStatus(room);
 }
 
@@ -1553,7 +1676,7 @@ function toggleSidebar(forceState) {
     }
 }
 
-let isLeftPanelOpen = true;
+let isLeftPanelOpen = false;
 
 function toggleLeftPanel(forceState) {
     const panel = document.getElementById('left-spots-panel');
@@ -1659,9 +1782,54 @@ function toggleRoomDetailBody(forceState) {
 window.toggleSidebar = toggleSidebar;
 window.toggleRoomDetailBody = toggleRoomDetailBody;
 
+function clearDirSearch() {
+    const input = document.getElementById('dir-search');
+    if (!input) return;
+    input.value = '';
+    renderDirectoryList();
+}
+window.clearDirSearch = clearDirSearch;
+
+function selectQuickServiceChip(keyword) {
+    const input = document.getElementById('dir-search');
+    if (!input) return;
+    const current = (input.value || '').trim();
+    input.value = (current === keyword) ? '' : keyword;
+    const matches = renderDirectoryList();
+    if (input.value && Array.isArray(matches) && matches.length > 0) {
+        if (matches.length === 1) {
+            focusRoom3D(matches[0].id);
+        } else {
+            const firstBld = matches[0].building;
+            const cfg = BLENDER_CAMPUS_LAYOUT[firstBld];
+            if (cfg && cfg.focus) {
+                if (isAutoRotate) toggleAutoRotate(false);
+                camTargetState.radius = cfg.focus.radius;
+                camTargetState.theta = cfg.focus.theta;
+                camTargetState.phi = cfg.focus.phi;
+                camTargetState.target.set(cfg.focus.target[0], cfg.focus.target[1], cfg.focus.target[2]);
+                requestRender();
+            }
+        }
+    }
+}
+window.selectQuickServiceChip = selectQuickServiceChip;
+
 function renderDirectoryList() {
     const listEl = document.getElementById('directory-list');
     const q = (document.getElementById('dir-search').value || '').trim().toLowerCase();
+
+    const clearBtn = document.getElementById('btn-clear-search');
+    if (clearBtn) {
+        if (q) { clearBtn.classList.remove('hidden'); clearBtn.classList.add('flex'); }
+        else { clearBtn.classList.add('hidden'); clearBtn.classList.remove('flex'); }
+    }
+    document.querySelectorAll('.quick-chip').forEach(chip => {
+        const active = q && (chip.dataset.chipQuery || '').toLowerCase() === q;
+        chip.className = active
+            ? 'quick-chip px-2 py-1 rounded-lg text-[11px] font-heading font-semibold bg-emerald-600 text-white border border-emerald-400 shadow transition cursor-pointer shrink-0'
+            : 'quick-chip px-2 py-1 rounded-lg text-[11px] font-heading font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer shrink-0';
+    });
 
     // While searching, ignore floor/building filters: visitors expect search to find everything.
     const hitService = {};
@@ -1696,6 +1864,7 @@ function renderDirectoryList() {
             </div>
         `;
     }).join('') || `<div class="text-xs text-slate-400 p-3 text-center">${escapeHtml(t('dir.empty'))}</div>`;
+    return filtered;
 }
 
 // Directory list: one delegated handler (click + Enter/Space) instead of inline onclick
@@ -1739,6 +1908,17 @@ const I18N = {
         staff: 'เจ้าหน้าที่', 'sky.day': 'ท้องฟ้าจริง', 'sky.night': 'โหมดมืด',
         'sidebar.title': 'ข้อมูลห้อง & บริการ', 'sidebar.open': 'เปิดข้อมูลห้อง & ค้นหา', 'sidebar.close': 'พับแถบข้าง',
         'topbar.collapse': 'พับ', 'topbar.expand': 'แสดงแถบด้านบน',
+        'orbit.label': 'หมุนโชว์', 'spots.btn': 'จุดเทียบภาพจริง 11 มุม',
+        'loading.init': 'กำลังโหลดโมเดล 3D...', 'loading.progress': 'กำลังโหลดโมเดล 3D ({pct}%)',
+        'room.floorplan': 'ดูผังห้องภายใน', 'room.share': 'แชร์พิกัด', 'room.copied': 'คัดลอกแล้ว!',
+        'chip.ossc': 'ร้านยา/อย.', 'chip.gold': 'บัตรทอง', 'chip.doc': 'ส่งหนังสือ', 'chip.ttm': 'แพทย์แผนไทย', 'chip.meet': 'ห้องประชุม',
+        'walk.2f1': 'เข้าประตูหน้าตึก 2 ชั้น (สีฟ้า) เดินเข้าโถงชั้น 1 ได้ทันที',
+        'walk.2f2': 'เข้าตึกหน้า 2 ชั้น (สีฟ้า) → ขึ้นบันไดกลางไปชั้น {n}',
+        'walk.4f1': 'อยู่ชั้น 1 ตึกหลัง 4 ชั้น (เข้าทางลานกลาง หรือประตูหลังถนนชาภูบาล)',
+        'walk.4f2': 'ตึกหลัง 4 ชั้น: ขึ้นลิฟต์/บันไดไปชั้น 2 (หรือเดินข้ามสะพานเชื่อมจากตึกหน้า)',
+        'walk.4fn': 'เข้าตึกหลัง 4 ชั้น → ขึ้นลิฟต์หรือบันไดไปชั้น {n} (เชื่อมสะพานชั้น 2 ได้)',
+        'walk.ttm': 'อาคารชั้นเดียวฝั่งตะวันออก ติดลานจอดรถในร่ม เดินเข้าชั้น 1 ได้เลย',
+        'walk.generic': 'อาคาร {bld} • ชั้น {n}',
         'room.toggle': 'ย่อ/ขยายเนื้อหาห้อง', 'room.expand': 'ขยาย', 'room.minimize': 'ย่อ',
         'bld.all': 'ภาพรวม', 'bld.2F': 'ตึกหน้า 2F (สีฟ้า)', 'bld.4F': 'ตึกหลัง 4F (สีขาว-เขียว)', 'bld.bridge': 'ทางเชื่อมชั้น 2', 'bld.TTM': 'แพทย์แผนไทย',
         explode: 'แยกชั้น:', 'route.clear': 'ปิดนำทาง', 'route.go': 'นำทาง 3D ไปห้องนี้', 'route.from': 'เริ่มจาก',
@@ -1765,6 +1945,17 @@ const I18N = {
         staff: 'Staff', 'sky.day': 'Daylight', 'sky.night': 'Dark',
         'sidebar.title': 'Room Info & Services', 'sidebar.open': 'Open Room Info & Directory', 'sidebar.close': 'Hide sidebar',
         'topbar.collapse': 'Hide', 'topbar.expand': 'Show top bar',
+        'orbit.label': 'Auto-orbit', 'spots.btn': '11 Real Photo Spots',
+        'loading.init': 'Loading 3D models...', 'loading.progress': 'Loading 3D ({pct}%)',
+        'room.floorplan': 'Floor Plan', 'room.share': 'Share Link', 'room.copied': 'Copied!',
+        'chip.ossc': 'FDA / OSSC', 'chip.gold': 'Health Card', 'chip.doc': 'Documents', 'chip.ttm': 'Thai Med', 'chip.meet': 'Meeting',
+        'walk.2f1': 'Enter front 2-storey blue building (1st floor lobby)',
+        'walk.2f2': 'Enter front 2F building → take main stairs to Floor {n}',
+        'walk.4f1': '1st floor of rear 4F building (via courtyard or Chaphubal Rd gate)',
+        'walk.4f2': 'Rear 4F building: elevator/stairs to Floor 2 (or via Floor-2 bridge)',
+        'walk.4fn': 'Enter rear 4F building → take elevator or stairs to Floor {n}',
+        'walk.ttm': 'Single-storey clinic on the east side next to covered parking',
+        'walk.generic': '{bld} • Floor {n}',
         'room.toggle': 'Toggle room detail', 'room.expand': 'Expand', 'room.minimize': 'Minimize',
         'bld.all': 'Overview', 'bld.2F': 'Front bldg (2F)', 'bld.4F': 'Rear bldg (4F)', 'bld.bridge': 'Floor-2 bridge', 'bld.TTM': 'Thai medicine',
         explode: 'Separate floors:', 'route.clear': 'Clear route', 'route.go': 'Show route to this room', 'route.from': 'From',

@@ -172,4 +172,28 @@ test.describe('3D Public Viewer & Directory', () => {
     await expect(expandBtn).not.toBeVisible();
   });
 
+  test('Quick service chips filter directory, walking hint updates, and share link works', async ({ page }) => {
+    await page.goto('/?room=R441');
+
+    // Walking hint should describe Rear 4F Building Floor 4
+    const walkText = page.locator('#detail-walk-text');
+    await expect(walkText).toBeVisible();
+    await expect(walkText).toContainText('4');
+
+    // Share room button updates label to copied confirmation
+    const shareBtn = page.locator('#btn-share-room');
+    await expect(shareBtn).toBeVisible();
+    await shareBtn.click();
+    await expect(page.locator('#text-share-room')).toContainText(/คัดลอกแล้ว|Copied/);
+
+    // Quick service chip ("บัตรทอง") filters directory and can be cleared
+    const goldChip = page.locator('.quick-chip[data-chip-query="บัตรทอง"]');
+    await goldChip.click();
+    await expect(page.locator('#dir-search')).toHaveValue('บัตรทอง');
+    await expect(page.locator('#directory-list')).toContainText('ประกันสุขภาพ');
+
+    await page.locator('#btn-clear-search').click();
+    await expect(page.locator('#dir-search')).toHaveValue('');
+  });
+
 });
