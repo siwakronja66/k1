@@ -151,4 +151,25 @@ test.describe('3D Public Viewer & Directory', () => {
     await expect(icon).toHaveClass(/fa-chevron-up/);
   });
 
+  test('Top bar has no satellite button and can be collapsed and expanded', async ({ page }) => {
+    await page.goto('/');
+
+    await expect(page.locator('#btn-satellite-toggle')).toHaveCount(0);
+
+    const topBar = page.locator('#top-bar');
+    const collapseBtn = page.locator('#btn-collapse-topbar');
+    const expandBtn = page.locator('#btn-expand-topbar');
+
+    await expect(topBar).toBeVisible();
+    await expect(expandBtn).not.toBeVisible();
+
+    await collapseBtn.click();
+    await expect(topBar).not.toBeVisible();
+    await expect(expandBtn).toBeVisible();
+
+    await expandBtn.click();
+    await expect(topBar).toBeVisible();
+    await expect(expandBtn).not.toBeVisible();
+  });
+
 });

@@ -207,15 +207,32 @@
             pointer-events: auto;
             transform: translateX(0) scale(1);
         }
+
+        /* Floating expand button for top bar */
+        #btn-expand-topbar {
+            transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                        visibility 0.2s;
+            will-change: opacity;
+        }
+        #btn-expand-topbar.btn-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        #btn-expand-topbar.btn-visible {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
     </style>
     <script src="vendor/three.min.js" defer></script>
     <script src="vendor/GLTFLoader.js" defer></script>
-    <script src="js/app.js?v=20261201h" defer></script>
+    <script src="js/app.js?v=20261204a" defer></script>
 </head>
 <body class="bg-slate-950 text-slate-100 h-screen flex flex-col overflow-hidden">
 
     <!-- ================= TOP BAR ================= -->
-    <header class="h-20 glass-panel z-30 px-3 sm:px-4 lg:px-6 flex items-center justify-between border-b border-emerald-500/30 shrink-0 gap-3 shadow-lg relative">
+    <header id="top-bar" class="h-20 glass-panel z-30 px-3 sm:px-4 lg:px-6 flex items-center justify-between border-b border-emerald-500/30 shrink-0 gap-3 shadow-lg relative">
         <!-- LEFT: Brand, Logo & Title -->
         <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
             <!-- Enlarged Official MOPH Emblem -->
@@ -330,16 +347,8 @@
                 </div>
             </div>
 
-            <!-- Group 2: Environment Buttons (ดาวเทียม, ท้องฟ้า) -->
+            <!-- Group 2: Environment Button (ท้องฟ้า) -->
             <div class="hidden lg:flex items-center bg-slate-900/90 p-1 rounded-2xl border border-slate-700/80 gap-1 shadow-sm">
-                <!-- Satellite Ground Toggle -->
-                <button onclick="toggleSatelliteGround()" id="btn-satellite-toggle" type="button"
-                        class="px-2.5 py-1.5 rounded-xl text-xs font-heading font-semibold bg-emerald-600 hover:bg-emerald-500 border border-emerald-400 text-white shadow-sm flex items-center gap-1.5 transition cursor-pointer"
-                        title="เปิด/ปิด แผนที่ภาพถ่ายดาวเทียมจริง">
-                    <i class="fa-solid fa-satellite text-emerald-200"></i>
-                    <span class="hidden 2xl:inline">ดาวเทียม</span>
-                </button>
-
                 <!-- Sky Mode Button -->
                 <button onclick="toggleDaylightTheme()" id="btn-sky-mode" type="button"
                         class="px-2.5 py-1.5 rounded-xl text-xs font-heading font-medium bg-sky-600/30 hover:bg-sky-600/50 border border-sky-400/40 text-sky-200 flex items-center gap-1.5 transition cursor-pointer"
@@ -349,7 +358,7 @@
                 </button>
             </div>
 
-            <!-- Group 3: Utility & Staff (เต็มจอ, ภาษา, หลังบ้าน) -->
+            <!-- Group 3: Utility, Staff & Top Bar Collapse -->
             <div class="flex items-center bg-slate-900/90 p-1 rounded-2xl border border-slate-700/80 gap-1 shadow-sm">
                 <!-- Fullscreen Button -->
                 <button onclick="toggleAppFullscreen()" id="btn-fullscreen" type="button"
@@ -370,6 +379,14 @@
                     <i class="fa-solid fa-user-gear"></i>
                     <span class="hidden xl:inline" data-i18n="staff">เจ้าหน้าที่</span>
                 </a>
+
+                <!-- Collapse Top Bar Button -->
+                <button id="btn-collapse-topbar" type="button" onclick="toggleTopBar(false)"
+                        class="px-2 h-8 rounded-xl text-xs font-heading font-semibold bg-slate-800/80 hover:bg-slate-700 border border-slate-600 text-slate-300 hover:text-white flex items-center gap-1 transition cursor-pointer"
+                        title="พับแถบด้านบน">
+                    <i class="fa-solid fa-angles-up text-[11px]"></i>
+                    <span class="hidden xl:inline text-[11px]" data-i18n="topbar.collapse">พับ</span>
+                </button>
             </div>
 
         </div>
@@ -381,6 +398,14 @@
         <!-- 3D WEBGL VIEWPORT (FULL-SCREEN BACKGROUND ON DESKTOP) -->
         <div id="canvas-container" class="flex-1 md:absolute md:inset-0 md:w-full md:h-full relative min-h-0">
             <div id="pins-container" class="absolute inset-0 pointer-events-none overflow-hidden z-10"></div>
+
+            <!-- Floating button to reopen top bar when collapsed -->
+            <button id="btn-expand-topbar" type="button" onclick="toggleTopBar(true)"
+                    class="hidden btn-hidden absolute top-14 left-3 md:top-3 md:left-1/2 md:-translate-x-1/2 z-30 bg-slate-900/95 hover:bg-slate-800 text-emerald-300 hover:text-white font-heading font-semibold text-xs px-3.5 py-1.5 rounded-full shadow-2xl border border-emerald-500/40 flex items-center gap-1.5 cursor-pointer pointer-events-auto"
+                    title="แสดงแถบด้านบน">
+                <i class="fa-solid fa-angles-down text-[11px]"></i>
+                <span data-i18n="topbar.expand">แสดงแถบด้านบน</span>
+            </button>
 
             <!-- Floating button to reopen sidebar when collapsed -->
             <button id="btn-expand-sidebar" type="button" onclick="toggleSidebar(true)"

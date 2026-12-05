@@ -1547,6 +1547,10 @@ function toggleSidebar(forceState) {
             openBtn.classList.add('btn-visible');
         }
     }
+    if (typeof onWindowResize === 'function') {
+        requestAnimationFrame(onWindowResize);
+        setTimeout(onWindowResize, 240);
+    }
 }
 
 let isLeftPanelOpen = true;
@@ -1585,6 +1589,40 @@ function toggleLeftPanel(forceState) {
 }
 
 window.toggleLeftPanel = toggleLeftPanel;
+
+let isTopBarOpen = true;
+
+function toggleTopBar(forceState) {
+    const header = document.getElementById('top-bar');
+    const openBtn = document.getElementById('btn-expand-topbar');
+    if (!header) return;
+
+    isTopBarOpen = (typeof forceState === 'boolean') ? forceState : !isTopBarOpen;
+
+    if (isTopBarOpen) {
+        header.classList.remove('hidden');
+        if (openBtn) {
+            openBtn.classList.remove('btn-visible');
+            openBtn.classList.add('btn-hidden');
+            setTimeout(() => {
+                if (isTopBarOpen && openBtn) openBtn.classList.add('hidden');
+            }, 200);
+        }
+    } else {
+        header.classList.add('hidden');
+        if (openBtn) {
+            openBtn.classList.remove('hidden');
+            void openBtn.offsetWidth;
+            openBtn.classList.remove('btn-hidden');
+            openBtn.classList.add('btn-visible');
+        }
+    }
+    if (typeof onWindowResize === 'function') {
+        requestAnimationFrame(onWindowResize);
+    }
+}
+
+window.toggleTopBar = toggleTopBar;
 
 function toggleMobileSpotsModal(forceState) {
     const modal = document.getElementById('mobile-spots-modal');
@@ -1700,6 +1738,7 @@ const I18N = {
         'mode.exterior': 'นอกอาคารจริง', 'mode.hybrid': 'กึ่งโปร่งใส', 'mode.interior': 'ผังห้องภายใน',
         staff: 'เจ้าหน้าที่', 'sky.day': 'ท้องฟ้าจริง', 'sky.night': 'โหมดมืด',
         'sidebar.title': 'ข้อมูลห้อง & บริการ', 'sidebar.open': 'เปิดข้อมูลห้อง & ค้นหา', 'sidebar.close': 'พับแถบข้าง',
+        'topbar.collapse': 'พับ', 'topbar.expand': 'แสดงแถบด้านบน',
         'room.toggle': 'ย่อ/ขยายเนื้อหาห้อง', 'room.expand': 'ขยาย', 'room.minimize': 'ย่อ',
         'bld.all': 'ภาพรวม', 'bld.2F': 'ตึกหน้า 2F (สีฟ้า)', 'bld.4F': 'ตึกหลัง 4F (สีขาว-เขียว)', 'bld.bridge': 'ทางเชื่อมชั้น 2', 'bld.TTM': 'แพทย์แผนไทย',
         explode: 'แยกชั้น:', 'route.clear': 'ปิดนำทาง', 'route.go': 'นำทาง 3D ไปห้องนี้', 'route.from': 'เริ่มจาก',
@@ -1725,6 +1764,7 @@ const I18N = {
         'mode.exterior': 'Exterior', 'mode.hybrid': 'See-through', 'mode.interior': 'Floor plan',
         staff: 'Staff', 'sky.day': 'Daylight', 'sky.night': 'Dark',
         'sidebar.title': 'Room Info & Services', 'sidebar.open': 'Open Room Info & Directory', 'sidebar.close': 'Hide sidebar',
+        'topbar.collapse': 'Hide', 'topbar.expand': 'Show top bar',
         'room.toggle': 'Toggle room detail', 'room.expand': 'Expand', 'room.minimize': 'Minimize',
         'bld.all': 'Overview', 'bld.2F': 'Front bldg (2F)', 'bld.4F': 'Rear bldg (4F)', 'bld.bridge': 'Floor-2 bridge', 'bld.TTM': 'Thai medicine',
         explode: 'Separate floors:', 'route.clear': 'Clear route', 'route.go': 'Show route to this room', 'route.from': 'From',
