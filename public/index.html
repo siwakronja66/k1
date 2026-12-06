@@ -25,7 +25,7 @@
         @media (min-width: 768px) {
             #sidebar-panel {
                 position: absolute;
-                top: 0.75rem;
+                top: 5.75rem;
                 right: 0.75rem;
                 bottom: 0.75rem;
                 width: 20rem; /* 320px */
@@ -36,9 +36,13 @@
                 box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(16, 185, 129, 0.15);
                 overflow: hidden;
                 transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                            top 0.38s cubic-bezier(0.22, 1, 0.36, 1),
                             opacity 0.22s ease,
                             visibility 0.28s;
                 will-change: transform, opacity;
+            }
+            body.topbar-collapsed #sidebar-panel {
+                top: 0.75rem;
             }
 
             #sidebar-panel.is-collapsed {
@@ -88,10 +92,15 @@
 
         /* Floating expand button with matching aesthetic */
         #btn-expand-sidebar {
+            top: 5.75rem;
             transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
                         transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                        top 0.38s cubic-bezier(0.22, 1, 0.36, 1),
                         visibility 0.2s;
             will-change: transform, opacity;
+        }
+        body.topbar-collapsed #btn-expand-sidebar {
+            top: 0.75rem;
         }
         #btn-expand-sidebar.btn-hidden {
             opacity: 0;
@@ -209,31 +218,63 @@
             transform: translateX(0) scale(1);
         }
 
+        /* Top Header Bar - Pure GPU Transform Slide Collapse (Zero Canvas Resize) */
+        #top-bar {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.28s ease,
+                        visibility 0.38s;
+            will-change: transform, opacity;
+        }
+        #top-bar.is-collapsed {
+            transform: translateY(-100%);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Floating cards below top bar smoothly follow top bar collapse */
+        .topbar-offset-el {
+            top: 5.75rem;
+            transform: translateY(0);
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+        body.topbar-collapsed .topbar-offset-el {
+            transform: translateY(-5rem);
+        }
+
         /* Floating expand button for top bar */
         #btn-expand-topbar {
-            transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-                        visibility 0.2s;
-            will-change: opacity;
+            margin-top: 0;
+            transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        margin-top 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        visibility 0.3s;
+            will-change: opacity, margin-top;
         }
         #btn-expand-topbar.btn-hidden {
             opacity: 0;
+            margin-top: -10px;
             visibility: hidden;
             pointer-events: none;
         }
         #btn-expand-topbar.btn-visible {
             opacity: 1;
+            margin-top: 0;
             visibility: visible;
             pointer-events: auto;
         }
     </style>
     <script src="vendor/three.min.js" defer></script>
     <script src="vendor/GLTFLoader.js" defer></script>
-    <script src="js/app.js?v=20261205b" defer></script>
+    <script src="js/app.js?v=20261206a" defer></script>
 </head>
-<body class="bg-slate-950 text-slate-100 h-screen flex flex-col overflow-hidden">
+<body class="bg-slate-950 text-slate-100 h-screen flex flex-col overflow-hidden relative">
 
     <!-- ================= TOP BAR ================= -->
-    <header id="top-bar" class="h-20 glass-panel z-30 px-3 sm:px-4 lg:px-6 flex items-center justify-between border-b border-emerald-500/30 shrink-0 gap-3 shadow-lg relative">
+    <header id="top-bar" class="absolute top-0 inset-x-0 h-20 glass-panel z-40 px-3 sm:px-4 lg:px-6 flex items-center justify-between border-b border-emerald-500/30 gap-3 shadow-lg">
         <!-- LEFT: Brand, Logo & Title -->
         <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
             <!-- Enlarged Official MOPH Emblem -->
@@ -427,7 +468,7 @@
 
             <!-- Floating button to reopen sidebar when collapsed -->
             <button id="btn-expand-sidebar" type="button" onclick="toggleSidebar(true)"
-                    class="hidden btn-hidden absolute top-3 right-3 z-30 bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-semibold text-xs px-3.5 py-2 rounded-xl shadow-2xl flex items-center gap-2 border border-white/20 cursor-pointer"
+                    class="hidden btn-hidden absolute right-3 z-30 bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-semibold text-xs px-3.5 py-2 rounded-xl shadow-2xl flex items-center gap-2 border border-white/20 cursor-pointer"
                     title="เปิดแถบข้อมูลห้องและค้นหา" data-i18n-title="sidebar.open">
                 <i class="fa-solid fa-angles-left"></i>
                 <span data-i18n="sidebar.open">เปิดข้อมูลห้อง & ค้นหา</span>
@@ -435,14 +476,14 @@
 
             <!-- Mobile Floating Button: Photo Spots & Executive Modal Trigger -->
             <button type="button" onclick="toggleMobileSpotsModal(true)" id="btn-mobile-spots"
-                    class="md:hidden absolute top-3 left-3 z-20 bg-slate-900/95 hover:bg-slate-800 text-emerald-300 hover:text-white font-heading font-semibold text-xs px-3 py-2 rounded-xl shadow-2xl border border-emerald-500/40 flex items-center gap-1.5 backdrop-blur-md cursor-pointer pointer-events-auto transition active:scale-95"
+                    class="topbar-offset-el md:hidden absolute left-3 z-20 bg-slate-900/95 hover:bg-slate-800 text-emerald-300 hover:text-white font-heading font-semibold text-xs px-3 py-2 rounded-xl shadow-2xl border border-emerald-500/40 flex items-center gap-1.5 backdrop-blur-md cursor-pointer pointer-events-auto active:scale-95"
                     title="ดูภาพสถานที่จริง 11 จุด และข้อมูลผู้บริหาร">
                 <i class="fa-solid fa-camera-retro text-amber-400"></i>
                 <span>ภาพจริง 11 จุด & ผู้บริหาร</span>
             </button>
 
-            <!-- LEFT FLOATING OVERLAY: Executive Card + 8 Real Photo Spots -->
-            <div class="absolute top-3 left-3 z-20 hidden md:flex flex-col gap-2.5 w-72 sm:w-80 pointer-events-none">
+            <!-- LEFT FLOATING OVERLAY: Executive Card + 11 Real Photo Spots -->
+            <div class="topbar-offset-el absolute left-3 z-20 hidden md:flex flex-col gap-2.5 w-72 sm:w-80 pointer-events-none">
                 <!-- Executive Card -->
                 <div id="executive-card" class="glass-panel rounded-2xl p-3 shadow-2xl pointer-events-auto border-l-4 border-l-emerald-500">
                     <div class="flex items-center gap-3">
@@ -578,7 +619,7 @@
             </div>
 
             <!-- Photo Comparison Floating Card -->
-            <div id="photo-compare-card" class="hidden absolute top-3 z-40 w-72 sm:w-80 glass-panel rounded-2xl p-3 border-2 border-amber-400/80 shadow-2xl" style="right: clamp(1rem, 25rem, calc(100vw - 22rem));">
+            <div id="photo-compare-card" class="topbar-offset-el hidden absolute z-40 w-72 sm:w-80 glass-panel rounded-2xl p-3 border-2 border-amber-400/80 shadow-2xl" style="right: clamp(1rem, 25rem, calc(100vw - 22rem));">
                 <div class="flex items-center justify-between mb-1.5">
                     <span id="photo-compare-title" class="text-xs font-heading font-bold text-amber-300 truncate">📸 ภาพสถานที่จริง</span>
                     <button onclick="closePhotoCompareCard()" class="text-slate-400 hover:text-white text-xs px-1.5 py-0.5 rounded bg-slate-800">

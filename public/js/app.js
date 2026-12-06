@@ -247,10 +247,15 @@ function init3DScene() {
     camera = new THREE.PerspectiveCamera(44, w / h, 0.5, 450);
 
     renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    renderer.setSize(w, h);
+    renderer.setSize(w, h, false);
     const isMobileViewport = (window.innerWidth < 768) || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileViewport ? 1.0 : 1.35));
-    renderer.shadowMap.enabled = true;
+    const gl = renderer.getContext();
+    const dbgInfo = gl && gl.getExtension('WEBGL_debug_renderer_info');
+    const gpuRenderer = dbgInfo ? String(gl.getParameter(dbgInfo.UNMASKED_RENDERER_WEBGL) || '') : '';
+    const isSoftwareGl = /SwiftShader|llvmpipe|Software|Basic Render/i.test(gpuRenderer);
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, (isMobileViewport || isSoftwareGl) ? 1.0 : 1.35));
+    renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.shadowMap.autoUpdate = false;
     renderer.shadowMap.needsUpdate = true;
@@ -291,7 +296,11 @@ function init3DScene() {
 
     window.addEventListener('resize', onWindowResize);
     if (typeof ResizeObserver !== 'undefined') {
-        new ResizeObserver(() => onWindowResize()).observe(container);
+        let resizeTimer = 0;
+        new ResizeObserver(() => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(onWindowResize, 100);
+        }).observe(container);
     }
     document.addEventListener('visibilitychange', () => { if (!document.hidden) requestRender(); });
     renderer.domElement.addEventListener('webglcontextlost', (e) => {
@@ -345,10 +354,15 @@ const BLENDER_CAMPUS_LAYOUT = {
     shrine:  { url: 'assets/bld_shrine_model.glb?v=20261201v2',  pos: [-40.35, 0.1, 3.55], rotY: 0 }
 };
 
+let shadowRefreshTimer = 0;
 function refreshShadows() {
-    if (renderer && renderer.shadowMap) {
-        renderer.shadowMap.needsUpdate = true;
-    }
+    clearTimeout(shadowRefreshTimer);
+    shadowRefreshTimer = setTimeout(() => {
+        if (renderer && renderer.shadowMap) {
+            renderer.shadowMap.needsUpdate = true;
+            requestRender();
+        }
+    }, 120);
 }
 
 function mapBlenderNodeToRoomId(bldId, name) {
@@ -1093,9 +1107,10 @@ function onWindowResize() {
     if (!container || !renderer || !camera) return;
     const w = container.clientWidth;
     const h = container.clientHeight;
+    if (!w || !h) return;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
+    renderer.setSize(w, h, false);
     requestRender();
 }
 
@@ -1671,8 +1686,7 @@ function toggleSidebar(forceState) {
         }
     }
     if (typeof onWindowResize === 'function') {
-        requestAnimationFrame(onWindowResize);
-        setTimeout(onWindowResize, 240);
+        setTimeout(onWindowResize, 260);
     }
 }
 
@@ -1723,25 +1737,25 @@ function toggleTopBar(forceState) {
     isTopBarOpen = (typeof forceState === 'boolean') ? forceState : !isTopBarOpen;
 
     if (isTopBarOpen) {
-        header.classList.remove('hidden');
+        header.classList.remove('is-collapsed');
+        document.body.classList.remove('topbar-collapsed');
         if (openBtn) {
             openBtn.classList.remove('btn-visible');
             openBtn.classList.add('btn-hidden');
             setTimeout(() => {
                 if (isTopBarOpen && openBtn) openBtn.classList.add('hidden');
-            }, 200);
+            }, 300);
         }
     } else {
-        header.classList.add('hidden');
+        if (typeof closeFloorDropdown === 'function') closeFloorDropdown();
+        header.classList.add('is-collapsed');
+        document.body.classList.add('topbar-collapsed');
         if (openBtn) {
             openBtn.classList.remove('hidden');
             void openBtn.offsetWidth;
             openBtn.classList.remove('btn-hidden');
             openBtn.classList.add('btn-visible');
         }
-    }
-    if (typeof onWindowResize === 'function') {
-        requestAnimationFrame(onWindowResize);
     }
 }
 
