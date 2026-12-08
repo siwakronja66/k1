@@ -109,7 +109,7 @@ const ADMIN_MENU = [
     'photos.php'      => ['รูปภาพ', true],
     'qr.php'          => ['QR ห้อง', false],
     'stats.php'       => ['สถิติคำค้น', true],
-    'users.php'       => ['ผู้ใช้', true],
+    'users.php'       => ['ผู้ดูแล & ผู้ใช้', true],
     'audit.php'       => ['บันทึกการแก้ไข', true],
 ];
 

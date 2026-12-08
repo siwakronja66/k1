@@ -505,6 +505,13 @@ function user_row(int $id): ?array
     return $st->fetch() ?: null;
 }
 
+function active_admin_count(int $excludeId = 0): int
+{
+    $st = db()->prepare("SELECT COUNT(*) FROM users WHERE role = 'admin' AND is_active = 1 AND id <> ?");
+    $st->execute([$excludeId]);
+    return (int)$st->fetchColumn();
+}
+
 function user_input(array $in, bool $creating): array
 {
     $role = v_enum($in, 'role', ['admin', 'editor']);
@@ -519,6 +526,9 @@ function user_input(array $in, bool $creating): array
     if ($pw !== '' && mb_strlen($pw) < 6) {
         throw new HttpError(422, 'รหัสผ่านต้องยาวอย่างน้อย 6 ตัวอักษร');
     }
+    if (array_key_exists('password_confirm', $in) && $pw !== '' && $pw !== (string)$in['password_confirm']) {
+        throw new HttpError(422, 'รหัสผ่านและยืนยันรหัสผ่านไม่ตรงกัน');
+    }
     return ['role' => $role, 'department_id' => $role === 'admin' ? null : $dept, 'password' => $pw];
 }
 
@@ -528,6 +538,11 @@ function user_create(array $user, array $in): int
     $username = v_str($in, 'username', 64);
     if (!preg_match('/^[a-zA-Z0-9._-]{3,64}$/', $username)) {
         throw new HttpError(422, 'ชื่อผู้ใช้ใช้ได้เฉพาะ a-z 0-9 . _ - (3-64 ตัว)');
+    }
+    $exists = db()->prepare('SELECT id FROM users WHERE username = ?');
+    $exists->execute([$username]);
+    if ($exists->fetch()) {
+        throw new HttpError(422, "ชื่อผู้ใช้ '$username' มีอยู่ในระบบแล้ว");
     }
     $u = user_input($in, true);
     db()->prepare('INSERT INTO users (username, password_hash, role, department_id) VALUES (?, ?, ?, ?)')
@@ -546,6 +561,9 @@ function user_update(array $user, int $id, array $in): void
     if ($id === $user['id'] && ($u['role'] !== 'admin' || !$active)) {
         throw new HttpError(422, 'ไม่สามารถลดสิทธิ์หรือปิดบัญชีของตนเอง');
     }
+    if ($before['role'] === 'admin' && (int)$before['is_active'] === 1 && ($u['role'] !== 'admin' || !$active) && active_admin_count($id) < 1) {
+        throw new HttpError(422, 'ต้องมีผู้ดูแลระบบ (Admin) ที่เปิดใช้งานอย่างน้อย 1 บัญชี');
+    }
     db()->prepare('UPDATE users SET role = ?, department_id = ?, is_active = ?, failed_logins = 0, locked_until = NULL WHERE id = ?')
         ->execute([$u['role'], $u['department_id'], $active, $id]);
     if ($u['password'] !== '') {
@@ -553,6 +571,37 @@ function user_update(array $user, int $id, array $in): void
     }
     audit($user, 'user.update', 'user', $id, $before,
         ['role' => $u['role'], 'department_id' => $u['department_id'], 'is_active' => $active, 'password_reset' => $u['password'] !== '']);
+}
+
+function user_toggle_active(array $user, int $id): bool
+{
+    require_admin($user);
+    $before = user_row($id) ?? throw new HttpError(404, 'ไม่พบผู้ใช้');
+    if ($id === $user['id']) {
+        throw new HttpError(422, 'ไม่สามารถปิดบัญชีของตนเอง');
+    }
+    $nextActive = (int)$before['is_active'] ? 0 : 1;
+    if ($before['role'] === 'admin' && !$nextActive && active_admin_count($id) < 1) {
+        throw new HttpError(422, 'ต้องมีผู้ดูแลระบบ (Admin) ที่เปิดใช้งานอย่างน้อย 1 บัญชี');
+    }
+    db()->prepare('UPDATE users SET is_active = ?, failed_logins = 0, locked_until = NULL WHERE id = ?')
+        ->execute([$nextActive, $id]);
+    audit($user, 'user.toggle', 'user', $id, $before, ['is_active' => $nextActive]);
+    return (bool)$nextActive;
+}
+
+function user_delete(array $user, int $id): void
+{
+    require_admin($user);
+    $before = user_row($id) ?? throw new HttpError(404, 'ไม่พบผู้ใช้');
+    if ($id === $user['id']) {
+        throw new HttpError(422, 'ไม่สามารถลบบัญชีของตนเองได้');
+    }
+    if ($before['role'] === 'admin' && (int)$before['is_active'] === 1 && active_admin_count($id) < 1) {
+        throw new HttpError(422, 'ต้องมีผู้ดูแลระบบ (Admin) อย่างน้อย 1 บัญชี');
+    }
+    db()->prepare('DELETE FROM users WHERE id = ?')->execute([$id]);
+    audit($user, 'user.delete', 'user', $id, $before, null);
 }
 
 // ============================ AUDIT / STATS ============================

@@ -359,6 +359,20 @@ page_start('ภาพรวมระบบ', 'dashboard.php', $user);
                     <span class="text-xs font-heading font-semibold text-white">พิมพ์ป้าย QR Code</span>
                     <span class="text-[10px] text-slate-400 leading-tight">ป้ายติดหน้าห้องจริง</span>
                 </a>
+                <?php if (is_admin($user)): ?>
+                <a href="users.php?new=1&amp;role=admin" class="col-span-2 p-3 rounded-xl bg-amber-950/40 hover:bg-amber-900/40 border border-amber-500/40 hover:border-amber-400 flex items-center justify-between gap-2 transition group">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-heading font-bold text-amber-200">+ เพิ่มผู้ดูแลระบบ (Admin)</div>
+                            <div class="text-[10px] text-slate-400 leading-tight">สร้างบัญชีแอดมินใหม่หรือจัดการสิทธิ์ผู้ใช้</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-amber-400/70 text-xs group-hover:translate-x-0.5 transition"></i>
+                </a>
+                <?php endif; ?>
             </div>
         </div>
 
